@@ -1,0 +1,98 @@
+name: memory_training_processor
+description: Processes human operator responses to train the AI memory system. Extracts valuable examples and stores them in the vector database for future reference.
+metadata:
+  category: data_processing
+  complexity: medium
+  runs_on: schedule
+version: "1.0.0"
+last_tested: "2026-02-19"
+compatibility:
+  - convex
+  - pinecone
+  - weaviate
+  - openai_embeddings
+inputs:
+  - name: conversation_batch
+    type: array
+    description: Batch of completed conversations with human responses
+    structure:
+      - conversationId: string
+        websiteId: string
+        messages: array
+        humanResponseCount: number
+        metadata: object
+  - name: processing_rules
+    type: object
+    description: Rules for what constitutes valuable training data
+    structure:
+      minResponseLength: number
+      requiredConfidenceScore: number
+      excludeSensitivePatterns: array
+outputs:
+  - name: training_examples
+    type: array
+    description: Processed examples ready for vector storage
+    structure:
+      - id: string
+        websiteId: string
+        query: string
+        response: string
+        embedding: array
+        metadata: object
+  - name: processing_report
+    type: object
+    description: Summary of processing results
+    structure:
+      totalProcessed: number
+      examplesCreated: number
+      examplesFiltered: number
+      errors: array
+behavior:
+  - step: Filter conversations with human responses
+    action: Select conversations where human operators participated
+    file_path: convex/scheduled/memoryProcessor.ts
+  - step: Extract query-response pairs
+    action: Identify human responses and their preceding user queries
+    file_path: convex/scheduled/memoryProcessor.ts
+  - step: Apply quality filters
+    action: Remove short, low-quality, or sensitive responses
+    file_path: convex/scheduled/memoryProcessor.ts
+  - type: mcp_tool_call
+    tool: mcp__openai__embeddings_create
+    params:
+      model: "text-embedding-3-small"
+      input: "{{extracted_query_response_pairs}}"
+  - step: Store in vector database
+    action: Upsert embeddings with metadata to Pinecone/Weaviate
+    file_path: convex/scheduled/memoryProcessor.ts
+  - step: Update conversation metadata
+    action: Mark conversations as processed in Convex
+    file_path: convex/scheduled/memoryProcessor.ts
+  - step: Generate processing report
+    action: Create summary for admin dashboard
+    file_path: convex/scheduled/memoryProcessor.ts
+test_scenarios:
+  happy_path:
+    - description: Process batch with valid human responses
+      input: { conversation_batch: [{ humanResponseCount: 3, messages: [...] }], processing_rules: { minResponseLength: 10 } }
+      expected_output: training_examples with 3 examples
+  edge_case:
+    - description: Responses contain sensitive information patterns
+      input: { conversation_batch: [{ messages: [{ text: "My credit card is 4111..." }] }], processing_rules: { excludeSensitivePatterns: ["credit card"] } }
+      expected_output: training_examples with 0 examples (filtered out)
+  error_case:
+    - description: Vector database connection fails
+      input: { conversation_batch: [{ humanResponseCount: 2 }] }
+      expected_output: processing_report with errors array containing connection failure
+error_handling:
+  embedding_failure:
+    recovery_action: "Skip failed examples, log error, continue with remaining batch"
+  vector_db_full:
+    recovery_action: "Trigger cleanup of old examples based on LRU policy, then retry"
+  batch_too_large:
+    recovery_action: "Split batch into smaller chunks and process sequentially"
+safety_guidelines:
+  - "Never store PII, passwords, or sensitive data in vector embeddings"
+  - "Implement data retention policies (auto-delete after 90 days)"
+  - "Anonymize all user identifiers before storage"
+  - "Regularly audit stored examples for compliance"

@@ -1,0 +1,5 @@
+{
+  "name": "Skill Factory",
+  "description": "Convert architectural Markdown specs into AI-ready Skill definitions and project skeletons.",
+  "requestFramePermissions": []
+}

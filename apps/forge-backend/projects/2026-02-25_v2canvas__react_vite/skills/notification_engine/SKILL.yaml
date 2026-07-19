@@ -1,0 +1,75 @@
+name: notification_engine
+description: Manages real-time push notifications with user preferences, delivery optimization, and interaction tracking. Implements WebSocket connections for live updates and localStorage for offline support.
+metadata:
+  version: "1.0.0"
+  last_tested: "2026-02-25"
+  compatibility: ["WebSocket API", "NextAuth.js 4.0+", "IndexedDB", "localStorage"]
+inputs:
+  - name: notification_payload
+    type: PushNotification
+    description: Notification data including title, body, type, and action
+    required: true
+  - name: user_preferences
+    type: NotificationPreferences
+    description: User's notification preferences and delivery settings
+    required: false
+    default: "src/microgrid/store/slices/notificationSlice.ts"
+  - name: delivery_context
+    type: DeliveryContext
+    description: Context including connection status and device capabilities
+    required: false
+outputs:
+  - name: delivery_result
+    type: DeliveryResult
+    description: Result of notification delivery attempt
+  - name: user_notification
+    type: UserNotification
+    description: Notification stored in user's notification history
+  - name: analytics_event
+    type: AnalyticsEvent
+    description: Analytics event for notification tracking
+behavior:
+  - type: preference_check
+    description: Check user preferences for notification type
+    file: "src/transmission/notification-service/preference-checker.ts"
+  - type: delivery_strategy
+    description: Select delivery strategy based on context
+    file: "src/transmission/notification-service/delivery-strategies.ts"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "prisma/schema.prisma"
+  - type: realtime_delivery
+    description: Deliver via WebSocket if user is online
+    file: "src/transmission/websocket/notification-handler.ts"
+  - type: persistence
+    description: Store notification in IndexedDB for offline users
+    file: "src/microgrid/indexedDB/notification-store.ts"
+  - type: ui_presentation
+    description: Present notification in UI using NextUI components
+    file: "src/enduser/components/notifications/NotificationToast.tsx"
+  - type: interaction_tracking
+    description: Track user interaction with notification
+    file: "src/transmission/notification-service/interaction-tracker.ts"
+test_scenarios:
+  - happy_path:
+      description: Deliver notification to online user with preferences enabled
+      expected: Notification appears in UI, WebSocket delivery confirmed
+  - edge_case:
+      description: Deliver notification to offline user
+      expected: Notification stored in IndexedDB, delivered on reconnect
+  - error_case:
+      description: Deliver notification when storage quota exceeded
+      expected: Graceful degradation, notification queued in memory
+error_handling:
+  websocket_error:
+    recovery_action: Fall back to polling with exponential backoff
+  storage_error:
+    recovery_action: Use in-memory queue with periodic persistence attempts
+  delivery_error:
+    recovery_action: Retry with increasing delays, eventually mark as failed
+safety_guidelines:
+  - Respect user notification preferences at all times
+  - Encrypt sensitive notification content
+  - Implement rate limiting to prevent notification spam
+  - Clear old notifications based on retention policy

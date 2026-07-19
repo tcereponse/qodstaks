@@ -1,0 +1,50 @@
+name: theme_state_manager
+description: A Substation-level service that manages the application's visual theme (light/dark). It synchronizes user preference, system preference, persisted local storage, and applies the theme consistently across all EndUser UI components.
+metadata:
+  architecture_level: Level 3 - Substation (Business Logic)
+  complexity: low
+  critical_path: false
+inputs:
+  - name: user_theme_toggle
+    type: CustomEvent ('theme:toggle')
+    source: ThemeToggle UI component (EndUser Level)
+  - name: system_theme_preference
+    type: String ('light' | 'dark')
+    source: window.matchMedia('(prefers-color-scheme: dark)')
+  - name: persisted_theme
+    type: String ('light' | 'dark')
+    source: LocalStorage (Microgrid Level)
+outputs:
+  - name: active_theme
+    type: String ('light' | 'dark')
+    description: The resolved theme to apply, published to the ApplicationState.
+  - name: dom_attribute_update
+    action: Sets attribute
+    target: document.documentElement
+    value: 'data-theme="light"' or 'data-theme="dark"'
+  - name: theme_change_event
+    type: CustomEvent ('theme:changed')
+    description: Notifies all components of a theme change.
+behavior:
+  - step: 1
+    action: On initialization, determine the initial theme. Priority: 1) persisted_theme, 2) system_theme_preference, 3) default ('light').
+  - step: 2
+    action: Apply the initial theme by setting the `data-theme` attribute on the document element and updating the ApplicationState.
+  - step: 3
+    action: Subscribe to the 'theme:toggle' event from the UI.
+  - step: 4
+    action: When a toggle event is received, calculate the new theme (light -> dark, dark -> light).
+  - step: 5
+    action: Persist the new theme choice to LocalStorage in the Microgrid.
+  - step: 6
+    action: Update the `data-theme` attribute on the document element.
+  - step: 7
+    action: Update the active_theme in the central ApplicationState.
+  - step: 8
+    action: Dispatch a 'theme:changed' event via the Transmission EventBus for other components to react.
+  - step: 9
+    action: Listen for changes to the system theme preference and re-evaluate the active theme if no strong user preference is persisted.
+safety_guidelines:
+  - Theme switching must be instantaneous and must not cause layout shifts (CLS). Use CSS variables for all theme-dependent values.
+  - The `data-theme` attribute should be the single source of truth for CSS selectors (e.g., `[data-theme="dark"] .header`).
+  - Must handle the case where localStorage is blocked or full gracefully, defaulting to system preference.

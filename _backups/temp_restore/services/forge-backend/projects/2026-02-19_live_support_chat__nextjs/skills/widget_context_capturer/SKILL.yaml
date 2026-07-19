@@ -1,0 +1,96 @@
+name: widget_context_capturer
+description: Captures and processes user context (URL, screenshots, events) from the embedded widget. Enriches conversation data for AI and human operators.
+metadata:
+  category: client_side
+  complexity: medium
+  runs_in: browser
+version: "1.0.0"
+last_tested: "2026-02-19"
+compatibility:
+  - react
+  - typescript
+  - convex_client
+  - html2canvas
+inputs:
+  - name: user_interaction
+    type: object
+    description: Browser events and state changes
+    structure:
+      eventType: string
+      timestamp: number
+      elementPath: string
+      metadata: object
+  - name: capture_config
+    type: object
+    description: Website-specific context capture settings
+    structure:
+      captureScreenshots: boolean
+      captureUrlChanges: boolean
+      captureEvents: array
+      screenshotQuality: number
+outputs:
+  - name: enriched_context
+    type: object
+    description: Compiled context data ready for server submission
+    structure:
+      url: string
+      screenshot: string (base64)
+      viewport: object
+      events: array
+      userAgent: string
+      timestamp: number
+  - name: context_update
+    type: object
+    description: Real-time context update for active conversation
+    structure:
+      conversationId: string
+      contextDelta: object
+      priority: string
+behavior:
+  - step: Monitor URL changes
+    action: Listen to history API and pushState events
+    file_path: apps/widget/lib/contextCapture.ts
+  - step: Capture screenshot on significant events
+    action: Use html2canvas when configured events occur
+    file_path: apps/widget/lib/contextCapture.ts
+  - step: Buffer and batch events
+    action: Collect events and send in batches to reduce load
+    file_path: apps/widget/lib/contextCapture.ts
+  - step: Compile context package
+    action: Combine URL, screenshot, events into single object
+    file_path: apps/widget/lib/contextCapture.ts
+  - type: mcp_tool_call
+    tool: mcp__convex__mutation
+    params:
+      function: "updateConversationContext"
+      args:
+        conversationId: "{{activeConversationId}}"
+        context: "{{enriched_context}}"
+  - step: Handle offline scenario
+    action: Store context locally and sync when connection restored
+    file_path: apps/widget/lib/contextCapture.ts
+test_scenarios:
+  happy_path:
+    - description: User clicks help button, context captured and sent
+      input: { user_interaction: { eventType: "click", elementPath: "button.help" }, capture_config: { captureEvents: ["click"] } }
+      expected_output: enriched_context with screenshot and events
+  edge_case:
+    - description: Very large DOM (10k+ elements) screenshot capture
+      input: { user_interaction: { eventType: "submit" }, capture_config: { captureScreenshots: true } }
+      expected_output: enriched_context with optimized screenshot (reduced quality)
+  error_case:
+    - description: html2canvas fails due to CORS restrictions
+      input: { user_interaction: { eventType: "click" }, capture_config: { captureScreenshots: true } }
+      expected_output: enriched_context without screenshot, error logged
+error_handling:
+  screenshot_timeout:
+    recovery_action: "Cancel screenshot, use fallback context (URL + events only)"
+  storage_quota_exceeded:
+    recovery_action: "Clear old local data, retry with smaller payload"
+  network_unavailable:
+    recovery_action: "Queue context updates in IndexedDB, sync on reconnect"
+safety_guidelines:
+  - "Never capture password fields or sensitive form data in screenshots"
+  - "Respect 'do-not-track' browser settings"
+  - "Implement opt-out mechanism for context capture"
+  - "Compress screenshots to under 500KB before transmission"

@@ -1,0 +1,69 @@
+{
+  "version": "nucleus-v2",
+  "forgeVersion": "2.0.0",
+  "generatedAt": "2026-02-21T01:04:15.051Z",
+  "projectName": "gzmre",
+  "sourcePromptPreview": "cree un projet  html css js pour referencer des jeux video \n\n--- FULL PROJECT SCOPE ---\nProject Name: gzmre\nBusiness & Technical Objective: Deliver a production-ready implementation for gzmre on stack vanilla-web. Primary directive: cree un projet html css js pour referencer des jeux video\nExternal Documentation:\n- none\n\nIMPORTANT: Generate the COMPLETE product as described above. Do NOT limit to a foundation or MVP only. Cover ALL features explicitly mentioned: UI, backend, integrations, auth, ",
+  "targetEngine": "vanilla-web",
+  "stackLabel": "HTML/CSS/JS",
+  "isComplex": true,
+  "canonicalStructure": {
+    "monorepo": false,
+    "apps": [
+      "gzmre-web"
+    ],
+    "packages": [],
+    "services": [],
+    "rootFiles": [
+      "package.json",
+      "index.html",
+      "router.js",
+      "app-controller.js",
+      "ui-manager.js",
+      "keyboard-shortcuts.js",
+      "theme-manager.js",
+      "event-bus.js",
+      "websocket-client.js",
+      "sync-manager.js",
+      "notification-center.js",
+      "telegram-bot.js",
+      "discord-webhook.js",
+      "game-manager.js",
+      "collection-logic.js",
+      "search-engine.js",
+      "recommendation-engine.js",
+      "image-generator.js",
+      "review-system.js",
+      "import-export.js",
+      "local-database.js",
+      "cache-manager.js",
+      "state-store.js",
+      "file-upload.js",
+      "cron-scheduler.js",
+      "analytics-tracker.js"
+    ],
+    "dbEngine": "none",
+    "authStrategy": "none"
+  },
+  "meta": {
+    "tokensUsed": 87562
+  },
+  "artifactRoots": {
+    "specs": "specs/",
+    "tiger": ".tiger/",
+    "skills": "skills/",
+    "buildOutput": "e:/Qodstaks/staks-build/gzmre__vanilla_web"
+  },
+  "requiredArtifacts": [
+    "specs/BLUEPRINT.md",
+    "specs/IMPLEMENTATION_PLAN.md",
+    "blueprint.md",
+    "implementation_plan.md",
+    "nuclear_manifest.json",
+    "README.md",
+    ".tiger/LLMDOC/01_CONTEXT.md",
+    ".tiger/LLMDOC/02_ARCHITECTURE.md",
+    ".tiger/LLMDOC/03_IMPLEMENTATION.md",
+    ".tiger/LLMDOC/04_SKILLS_ROUTING.md"
+  ]
+}

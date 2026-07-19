@@ -1,0 +1,242 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize monorepo structure with apps, services, and packages",
+    "status": "pending",
+    "file_ref": "/package.json & /turbo.json",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Set up Level 1 Central Controller (Gateway) with Hono and authentication",
+    "status": "pending",
+    "file_ref": "/apps/gateway",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Configure Level 4 Microgrid with PostgreSQL and Drizzle ORM",
+    "status": "pending",
+    "file_ref": "/services/gateway/src/Level4_Microgrid",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Create shared TypeScript configuration and UI package",
+    "status": "pending",
+    "file_ref": "/packages/shared & /packages/ui",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Implement basic authentication flow with Clerk/Supabase",
+    "status": "pending",
+    "file_ref": "/apps/web/src/Level1_CentralController/AuthGateway.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Build Canvas Parser to convert JSON specs to React Native components",
+    "status": "pending",
+    "file_ref": "/packages/canvas-parser",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Implement Interaction Engine for mapping canvas interactions",
+    "status": "pending",
+    "file_ref": "/packages/interaction-engine",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Create Canvas Processor service with business logic",
+    "status": "pending",
+    "file_ref": "/services/canvas-processor",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Develop Multi-Tenant Manager for workspace isolation",
+    "status": "pending",
+    "file_ref": "/services/canvas-processor/src/Level3_Substation/MultiTenantManager.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Set up real-time collaboration foundation with Socket.IO",
+    "status": "pending",
+    "file_ref": "/services/realtime",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T6",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Build main web dashboard with NextUI components",
+    "status": "pending",
+    "file_ref": "/apps/web/src/Level5_EndUser/Dashboard.tsx",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Create mobile app with Expo and React Native",
+    "status": "pending",
+    "file_ref": "/apps/mobile",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Implement admin control panel with comprehensive management",
+    "status": "pending",
+    "file_ref": "/apps/admin",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Develop state management with Zustand across all apps",
+    "status": "pending",
+    "file_ref": "/packages/shared/src/StateManager.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Add real-time synchronization between apps",
+    "status": "pending",
+    "file_ref": "/apps/web/src/Level2_TransmissionNetwork/SyncEngine.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Integrate Stripe payment system with subscription management",
+    "status": "pending",
+    "file_ref": "/services/payment",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Implement media processing for images and audio transcription",
+    "status": "pending",
+    "file_ref": "/services/media",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Build notification service with push capabilities",
+    "status": "pending",
+    "file_ref": "/services/notification",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Create Widget SDK for third-party integration",
+    "status": "pending",
+    "file_ref": "/packages/sdk",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Set up automated workflows with cron scheduling",
+    "status": "pending",
+    "file_ref": "/services/canvas-processor/src/Level3_Substation/CronScheduler.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Implement Redis caching layer for performance",
+    "status": "pending",
+    "file_ref": "/services/gateway/src/Level4_Microgrid/RedisCache.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Add rate limiting and load balancing to gateway",
+    "status": "pending",
+    "file_ref": "/apps/gateway/src/Level1_CentralController",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Set up monitoring and health checks across services",
+    "status": "pending",
+    "file_ref": "/apps/gateway/src/Level1_CentralController/Monitoring.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Optimize memory usage for mobile (<50MB baseline)",
+    "status": "pending",
+    "file_ref": "/apps/mobile",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Implement offline-first capabilities with SQLite",
+    "status": "pending",
+    "file_ref": "/apps/mobile/src/Level4_Microgrid/SQLiteLocal.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

@@ -1,0 +1,51 @@
+name: vanilla_animation_engine
+description: A pure JavaScript animation orchestrator residing in the Substation layer. It manages the lifecycle of all UI animations based on scroll, hover, click, or load triggers, using the Web Animations API and Intersection Observer for optimal performance.
+metadata:
+  architecture_level: Level 3 - Substation (Business Logic)
+  complexity: medium
+  critical_path: false
+inputs:
+  - name: animation_configs
+    type: Array<AnimationConfig>
+    description: Array of animation definitions loaded from a central configuration or state.
+  - name: scroll_position
+    type: Number (0-100%)
+    source: ScrollManager (Transmission Level)
+  - name: intersection_entries
+    type: Array<IntersectionObserverEntry>
+    source: IntersectionManager (Transmission Level)
+  - name: user_preference_reduced_motion
+    type: Boolean
+    source: ApplicationState.preferences (Microgrid Level)
+outputs:
+  - name: animation_state_updates
+    type: Object
+    description: Updates to the ApplicationState for active animations (e.g., { activeAnimations: ['hero-fade-in'] }).
+  - name: css_class_triggers
+    type: String
+    description: Applies or removes CSS classes to target elements to trigger CSS-based animations.
+  - name: web_animation_instances
+    type: Animation
+    description: Direct control of Web Animations API instances for complex sequences.
+behavior:
+  - step: 1
+    action: On initialization, register all animation_configs.
+  - step: 2
+    action: Subscribe to the ScrollManager for scroll percentage updates.
+  - step: 3
+    action: Subscribe to the IntersectionManager for element visibility updates.
+  - step: 4
+    action: Check user_preference_reduced_motion. If true, disable all non-essential animations.
+  - step: 5
+    action: For each animation config, evaluate its trigger condition against incoming data (e.g., scroll position > threshold, element is intersecting).
+  - step: 6
+    action: If a trigger condition is met, execute the animation using the defined method (CSS class or Web Animations API).
+  - step: 7
+    action: Update the Microgrid StateManager with the new animation state.
+  - step: 8
+    action: Clean up finished animations and release resources.
+safety_guidelines:
+  - Must respect the 'prefers-reduced-motion' user preference and the application's own reducedMotion setting.
+  - All animations must be interruptible and reversible to ensure a responsive UI.
+  - Avoid synchronous layout thrashing; use requestAnimationFrame for visual updates.
+  - Log animation performance metrics (duration, frame rate) to the PerformanceMonitor.

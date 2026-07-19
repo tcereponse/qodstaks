@@ -1,0 +1,72 @@
+name: realtime_sync_engine
+description: Manages real-time, collaborative state for features like live inventory, collaborative wishlists, and chat using a CRDT-based sync engine over WebSockets. Ensures conflict-free eventual consistency.
+metadata:
+  category: realtime
+  complexity: high
+  critical_path: true
+version: "1.0.0"
+last_tested: "2026-03-01"
+compatibility:
+  - Socket.IO v4.7+
+  - Yjs CRDT library
+  - Redis 7+
+inputs:
+  - name: room_id
+    type: string
+    description: The unique identifier for the collaboration session (e.g., product-id, cart-id, user-session).
+    required: true
+  - name: initial_state
+    type: object
+    description: The initial data state for the room (e.g., product inventory count, wishlist items).
+    required: false
+  - name: client_update
+    type: object
+    description: A delta update from a client WebSocket connection.
+    required: false
+outputs:
+  - name: broadcast_update
+    type: object
+    description: The merged, conflict-resolved state delta to broadcast to all other clients in the room.
+  - name: persisted_state
+    type: object
+    description: The authoritative state to persist to the database after a defined quiescence period.
+  - name: connection_status
+    type: object
+    description: Map of client IDs in the room to their connection status.
+behavior:
+  - step: Create or join a collaboration room.
+    action: On WebSocket connection with `room_id`, `src/Level2_TransmissionNetwork/SyncEngine.ts` creates a Yjs document for that room or attaches to an existing one.
+  - step: Propagate client updates via CRDT.
+    action: When a `client_update` is received, it is applied as an operation to the shared Yjs document. The CRDT handles merging.
+  - step: Broadcast state changes to room participants.
+    action: The SyncEngine listens to the Yjs document's update event and emits a `state:update` event via `src/Level2_TransmissionNetwork/WebSocketManager.ts`.
+  - step: Periodically persist authoritative state.
+    action: A debounced function in SyncEngine takes the Yjs document state and calls `src/Level4_IndustrialSupply/DatabaseClient.ts` to save the `persisted_state`.
+  - step: type: mcp_tool_call
+    tool: mcp__redis__get
+    params:
+      key: "luxe:inventory:product_123"
+    purpose: Fetch the last known persisted inventory count from Redis cache to initialize the room state, ensuring low-latency startup.
+  - step: Handle connection lifecycle.
+    action: WebSocketManager notifies SyncEngine of client disconnects. After a grace period, inactive rooms are cleaned up and final state is persisted.
+test_scenarios:
+  happy_path:
+    - Two users add different items to a shared wishlist. Output `broadcast_update` reflects a merged list for both users without conflicts.
+  edge_cases:
+    - A user goes offline, makes changes, and reconnects. Changes are synced and merged upon reconnect.
+    - High-frequency updates to a product's inventory count (e.g., during a flash sale).
+  error_cases:
+    - WebSocket connection drops mid-update. The client automatically reconnects and resyncs.
+    - Malformed `client_update` received. Update is rejected, and an error is sent back to the originating client.
+error_handling:
+  network_partition:
+    recovery_action: Maintain local CRDT state. Upon reconnection, automatically sync with the server document.
+  persistence_failure:
+    recovery_action: Log error, retry with exponential backoff, and send an alert via `src/Level2_TransmissionNetwork/NotificationHub.ts`.
+  memory_overflow:
+    recovery_action: Enforce a max document size limit. Archive old room states to cold storage and initialize new rooms.
+safety_guidelines:
+  - Authenticate and authorize all WebSocket connections before allowing room join.
+  - Validate all `client_update` payloads against a strict schema.
+  - Implement rate limiting per connection/room to prevent abuse.
+  - Encrypt sensitive data within sync updates if necessary.

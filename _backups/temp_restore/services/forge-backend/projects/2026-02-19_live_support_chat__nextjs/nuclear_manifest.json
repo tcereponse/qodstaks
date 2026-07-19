@@ -1,0 +1,42 @@
+{
+  "version": "nucleus-v2",
+  "forgeVersion": "2.0.0",
+  "generatedAt": "2026-02-19T21:25:37.054Z",
+  "projectName": "live_support_chat",
+  "sourcePromptPreview": "Tu es un Lead Developer & CTO chargé de recréer un SaaS complet de chat support “IA + humain” similaire à celui présenté dans la vidéo de Melvyn sur la création d’un SaaS complexe sans coder.\n​\nTu travailles en mode workflow auto (type Apex / Now TS) : plan → archi → tâches → code → tests → review → corrections → déploiement.\n​\n\nVision Produit\nOn veut une application SaaS qui permet à un créateur / business de :\n​\n\nAjouter un widget de chat sur tous ses sites (via script ou SDK TypeScript React ",
+  "targetEngine": "nextjs",
+  "stackLabel": "Next.js (App Router)",
+  "isComplex": false,
+  "canonicalStructure": {
+    "monorepo": true,
+    "apps": [],
+    "packages": [],
+    "services": [],
+    "rootFiles": [
+      "package.json"
+    ],
+    "dbEngine": "none",
+    "authStrategy": "none"
+  },
+  "meta": {
+    "tokensUsed": 78736
+  },
+  "artifactRoots": {
+    "specs": "specs/",
+    "tiger": ".tiger/",
+    "skills": "skills/",
+    "buildOutput": "e:/Qodstaks/staks-build/live_support_chat__nextjs"
+  },
+  "requiredArtifacts": [
+    "specs/BLUEPRINT.md",
+    "specs/IMPLEMENTATION_PLAN.md",
+    "blueprint.md",
+    "implementation_plan.md",
+    "nuclear_manifest.json",
+    "README.md",
+    ".tiger/LLMDOC/01_CONTEXT.md",
+    ".tiger/LLMDOC/02_ARCHITECTURE.md",
+    ".tiger/LLMDOC/03_IMPLEMENTATION.md",
+    ".tiger/LLMDOC/04_SKILLS_ROUTING.md"
+  ]
+}

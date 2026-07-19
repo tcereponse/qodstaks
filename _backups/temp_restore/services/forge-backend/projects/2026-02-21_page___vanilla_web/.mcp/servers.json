@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "."],
+      "env": {}
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/tiger_ia"],
+      "env": {
+        "PGPASSWORD": "${env:PGPASSWORD}"
+      }
+    },
+    "web-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"],
+      "env": {
+        "SERPER_API_KEY": "${env:SERPER_API_KEY}"
+      }
+    }
+  }
+}

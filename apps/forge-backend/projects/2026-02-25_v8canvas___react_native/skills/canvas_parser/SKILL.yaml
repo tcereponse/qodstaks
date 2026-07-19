@@ -1,0 +1,89 @@
+name: canvas_parser
+description: Converts JSON Canvas specifications from Figma/Canvas into React Native component trees with pixel-perfect fidelity. Maps design tokens to NextUI components and compiles interaction dictionaries into executable code.
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["react-native", "expo", "nextui", "framer-motion", "typescript"]
+inputs:
+  - name: canvas_json
+    type: object
+    description: JSON specification from design tool (Figma/Canvas)
+    required: true
+  - name: design_system_config
+    type: object
+    description: Mapping configuration for design tokens to NextUI/Framer Motion
+    required: false
+    default: {}
+  - name: platform_target
+    type: string
+    description: Target platform (ios, android, web)
+    required: false
+    default: "ios"
+outputs:
+  - name: component_tree
+    type: object
+    description: React Native component tree with proper imports and styling
+  - name: interaction_runtime
+    type: object
+    description: Compiled interaction handlers and state management logic
+  - name: style_mapping_report
+    type: object
+    description: Report of style conversions and any unmapped properties
+behavior:
+  - step: Validate and sanitize input JSON
+    action: Validate canvas JSON structure against schema
+    path: src/Level3_Substation/CanvasParser/Validator.ts
+  - step: Parse design tokens and styles
+    action: Extract colors, typography, spacing, and other design tokens
+    path: src/Level3_Substation/CanvasParser/StyleMapper.ts
+  - step: Map to React Native/NextUI components
+    action: Convert design elements to React Native components with NextUI equivalents
+    path: src/Level3_Substation/CanvasParser/ComponentBuilder.ts
+  - step: Compile interaction dictionary
+    action: Transform triggers/bindings/targets into executable event handlers
+    path: src/Level3_Substation/CanvasParser/InteractionCompiler.ts
+  - step: Generate component tree
+    action: Assemble final React Native component structure with imports
+    path: src/Level3_Substation/CanvasParser/ComponentTreeGenerator.ts
+  - type: mcp_tool_call
+    tool: mcp__figma__extract_design_tokens
+    params:
+      path: src/Level3_Substation/CanvasParser/designTokens.json
+      format: "react-native"
+  - step: Optimize for target platform
+    action: Apply platform-specific optimizations and polyfills
+    path: src/Level3_Substation/CanvasParser/PlatformOptimizer.ts
+test_scenarios:
+  happy_path:
+    - description: Complete Figma canvas with all component types
+      input: { canvas_json: { components: [...], styles: {...}, interactions: {...} } }
+      expected: Fully functional React Native component tree
+  edge_cases:
+    - description: Canvas with nested groups and complex constraints
+      input: { canvas_json: { components: [nested groups], styles: minimal } }
+      expected: Properly flattened component hierarchy
+    - description: Design system with custom tokens not in default mapping
+      input: { canvas_json: {...}, design_system_config: { customTokens: {...} } }
+      expected: Custom token mapping applied with fallbacks
+  error_cases:
+    - description: Malformed JSON input
+      input: { canvas_json: "invalid json" }
+      expected: Validation error with specific guidance
+    - description: Missing required component properties
+      input: { canvas_json: { components: [{ type: "button" }] } }
+      expected: Graceful fallback with default properties
+error_handling:
+  validation_error:
+    recovery_action: Return detailed error with schema violations and suggestions
+    fallback: Use default component structure with placeholders
+  mapping_error:
+    recovery_action: Log unmapped properties and use nearest available equivalent
+    fallback: Apply basic styling with system defaults
+  compilation_error:
+    recovery_action: Isolate faulty interaction and continue with remaining components
+    fallback: Generate static components without interactions
+safety_guidelines:
+  - Never execute arbitrary code from design specifications
+  - Sanitize all user input before processing
+  - Validate component props against React Native/NextUI API
+  - Limit recursion depth when parsing nested structures
+  - Implement timeout for complex canvas processing

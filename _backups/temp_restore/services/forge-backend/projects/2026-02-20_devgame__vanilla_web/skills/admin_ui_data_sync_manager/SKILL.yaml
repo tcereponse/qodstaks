@@ -1,0 +1,58 @@
+name: admin_ui_data_sync_manager
+description: Manages real-time data synchronization between the backend Prisma database and the admin-ui frontend. Uses a combination of polling for baseline data and WebSocket push for immediate updates (like new payments or user signups).
+metadata:
+  category: integration
+  complexity: medium
+  stateful: true
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility:
+  - websockets
+  - prisma-orm
+  - react-query (or similar frontend library)
+inputs:
+  - name: admin_session_token
+    type: string
+    description: JWT token identifying the admin user and their permissions.
+  - name: subscribed_entities
+    type: array
+    description: List of data entities the admin UI is currently viewing (e.g., ['users', 'payments']).
+outputs:
+  - name: initial_data_payload
+    type: object
+    description: The first batch of data for each subscribed entity, fetched via API.
+  - name: real_time_update_event
+    type: object
+    description: A structured event (e.g., { entity: 'payments', type: 'created', data: {...} }) pushed via WebSocket.
+behavior:
+  - step: Establish WebSocket connection
+    action: Admin UI connects to `/admin-ws` endpoint, providing the session token for authentication.
+    file: src/modules/websocket/adminWSServer.js
+  - step: Fetch initial data
+    action: Upon connection, the server receives the `subscribed_entities` list and triggers API calls to fetch the current dataset for each.
+    file: src/modules/admin/uiSyncService.js
+  - step: Setup change listeners
+    action: The server registers Prisma middleware or database triggers to listen for CREATE/UPDATE/DELETE events on relevant models.
+    file: src/modules/admin/uiSyncService.js
+  - step: Push real-time updates
+    action: When a change is detected, the server formats an update event and pushes it to all connected admin clients subscribed to that entity.
+    file: src/modules/admin/uiSyncService.js
+  - step: Handle client-side polling fallback
+    action: The frontend also sets up a slow, incremental polling mechanism as a fallback in case the WebSocket connection drops.
+    file: apps/admin-ui/src/hooks/useAdminData.js
+  - type: mcp_tool_call
+    tool: mcp__database__execute_query
+    params:
+      connection_string: ${env.DATABASE_URL}
+      query: "SELECT COUNT(*) as new_count FROM payments WHERE created_at > '${lastSyncTime}' AND tenant_id = '${tenantId}';"
+test_scenarios:
+  - happy_path: Admin logs in, sees live list of users. New user signs up on main site, appears in admin list without refresh.
+  - edge_case: WebSocket connection temporarily drops. Admin UI seamlessly falls back to polling until connection is re-established.
+  - error_case: Admin token expires mid-session. WebSocket connection is closed by server with a 4401 status code, prompting UI to re-authenticate.
+error_handling:
+  websocket_connection_error: Log error, attempt reconnection with exponential backoff.
+  polling_api_error: Display a non-intrusive warning message in the admin UI, retry poll.
+safety_guidelines:
+  - WebSocket authentication must be as rigorous as HTTP API authentication.
+  - Ensure update events are sanitized and do not contain sensitive fields not intended for the admin's permission level.
+  - Implement rate limiting on the polling fallback API endpoints.

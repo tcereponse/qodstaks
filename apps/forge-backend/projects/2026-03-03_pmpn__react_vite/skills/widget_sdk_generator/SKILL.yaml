@@ -1,0 +1,64 @@
+name: Widget SDK Generator
+description: Creates embeddable product widgets for third-party websites with secure authentication and real-time updates
+version: "1.0.0"
+last_tested: "2026-03-03"
+compatibility: ["Web Components", "Custom Elements API", "Shadow DOM", "PostMessage API"]
+inputs:
+  - name: product_config
+    type: object
+    description: Product details and widget display options
+    required: true
+  - name: embed_site
+    type: string
+    description: Domain where widget will be embedded
+    required: true
+  - name: auth_token
+    type: string
+    description: API token for widget authentication
+    required: true
+outputs:
+  - name: widget_script
+    type: string
+    description: Minified JavaScript for widget embedding
+  - name: style_sheet
+    type: string
+    description: CSS styles with namespace isolation
+  - name: configuration_object
+    type: object
+    description: Runtime configuration for widget instance
+behavior:
+  - step: Validate embed domain against allowed list
+    action: Check domain authorization and CORS settings
+    file: apps/luxe-store-frontend/src/services/WidgetSDKService.ts
+  - step: Generate Web Component with Shadow DOM isolation
+    action: Create custom element with encapsulated styling
+    file: apps/luxe-store-frontend/src/components/widgets/ProductWidget.tsx
+  - type: mcp_tool_call
+    tool: mcp__esbuild__bundle_script
+    params:
+      entry_point: "widget-entry.js"
+      format: "iife"
+      minify: true
+      target: "es2020"
+  - step: Implement secure PostMessage communication
+    action: Set up bidirectional messaging with parent site
+    file: apps/luxe-store-frontend/src/lib/widgets/MessageBridge.ts
+  - step: Add real-time inventory updates via WebSocket
+    action: Connect widget to main platform's real-time system
+    file: apps/luxe-store-frontend/src/lib/widgets/WidgetSync.ts
+  - step: Generate embed code with installation instructions
+    action: Create HTML snippet and documentation
+    file: apps/luxe-store-frontend/src/lib/widgets/EmbedGenerator.ts
+test_scenarios:
+  - happy_path: Widget embedded on authorized third-party site
+  - edge_case: Widget loaded in iframe with restricted permissions
+  - error_case: Invalid authentication token provided
+error_handling:
+  domain_blocked: Show error message and disable widget
+  auth_failure: Redirect to authentication flow
+  network_error: Cache product data for offline display
+safety_guidelines:
+  - Implement strict CSP for widget scripts
+  - Validate all PostMessage origins
+  - Rate limit widget API requests
+  - Isolate widget state from host page

@@ -1,0 +1,91 @@
+name: canvas_parser
+version: "1.0.0"
+description: Parses JSON Canvas files into structured component specifications with validation and transformation
+last_tested: "2026-02-25"
+compatibility: ["v5canvas-web", "JSON Canvas v2.0+", "Node.js 18+"]
+metadata:
+  category: core_processing
+  complexity: high
+  atomic: true
+inputs:
+  - name: canvas_json
+    type: string
+    description: Raw JSON Canvas file content
+    required: true
+  - name: validation_mode
+    type: string
+    enum: [strict, lenient, production]
+    default: production
+    description: Validation strictness level
+outputs:
+  - name: parsed_components
+    type: array
+    description: Array of validated CanvasComponent objects
+  - name: canvas_metadata
+    type: object
+    description: Canvas-level metadata and validation results
+  - name: validation_errors
+    type: array
+    description: Array of validation errors if any
+behavior:
+  - step: Validate JSON structure
+    description: Parse and validate JSON syntax
+    file: src/gateway/canvas-parser.js
+    function: validateJsonStructure
+  - step: Extract canvas metadata
+    description: Extract canvas name, version, and global properties
+    file: src/gateway/canvas-parser.js
+    function: extractMetadata
+  - step: Parse components recursively
+    description: Recursively parse all components with hierarchy preservation
+    file: src/gateway/canvas-parser.js
+    function: parseComponents
+  - step: Validate component specifications
+    description: Validate each component against interface contracts
+    file: src/substation/validation-engine.js
+    function: validateComponents
+  - step: Transform to canonical format
+    description: Transform all components to standardized CanvasComponent interface
+    file: src/substation/transformation-logic.js
+    function: transformToCanonical
+  - step: Cache parsed structure
+    description: Store parsed canvas in memory cache for performance
+    file: src/microgrid/canvas-store.js
+    function: storeCanvas
+  - type: mcp_tool_call
+    tool: mcp__validation__schema_validate
+    params:
+      schema_path: ".tiger/LLMDOC/INTERFACE_CONTRACTS.md#CanvasComponent"
+      data_path: "$parsed_components"
+      strict_mode: "$validation_mode"
+test_scenarios:
+  happy_path:
+    - Valid JSON Canvas with 10 components
+    - Canvas with nested component hierarchy
+    - Canvas with all interaction types defined
+  edge_cases:
+    - Empty canvas (no components)
+    - Canvas with 1000+ components
+    - Malformed JSON with recovery attempt
+    - Components with circular references
+  error_cases:
+    - Invalid JSON syntax
+    - Missing required component fields
+    - Unsupported component types
+    - Style values violating CSS rules
+error_handling:
+  json_parse_error:
+    recovery_action: Return structured error with line/column position
+    fallback: Attempt recovery using JSON5 parser
+  validation_error:
+    recovery_action: Log errors and continue with valid components only
+    fallback: Use lenient mode and mark invalid components
+  memory_overflow:
+    recovery_action: Implement streaming parser for large canvases
+    fallback: Process in chunks with progress reporting
+safety_guidelines:
+  - Never execute arbitrary code from canvas specifications
+  - Sanitize all style values to prevent CSS injection
+  - Limit recursion depth to prevent stack overflow
+  - Implement size limits for canvas files (max 10MB)
+  - Validate all URLs in interactions before processing

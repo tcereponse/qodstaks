@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "gamezz-filesystem": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/yourusername/projects/gamezz"
+      ]
+    },
+    "gamezz-database": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-sqlite",
+        "/Users/yourusername/projects/gamezz/data/games.db"
+      ]
+    },
+    "gamezz-websearch": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-web-search"
+      ],
+      "env": {
+        "BING_SEARCH_API_KEY": "your_bing_api_key_here"
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+name: canvas_processor
+description: Parses and validates Canvas JSON specifications, maps them to HeroUI components with exact positioning, and handles interaction binding. This is the core engine that transforms designer JSON into functional UI.
+metadata:
+  category: core_engine
+  complexity: high
+  critical_path: true
+version: "1.0.0"
+last_tested: "2026-03-01"
+compatibility:
+  - React 19+
+  - HeroUI v2.x
+  - TypeScript 5.5+
+inputs:
+  - name: canvas_spec
+    type: object
+    description: The JSON Canvas specification object from the designer.
+    required: true
+  - name: tenant_id
+    type: string
+    description: The multi-tenant identifier for scoping component IDs and data.
+    required: true
+outputs:
+  - name: rendered_components
+    type: array
+    description: An array of instantiated, positioned, and bound HeroUI React components.
+  - name: interaction_map
+    type: object
+    description: A map of component IDs to their bound action functions (e.g., onClick, onMount).
+  - name: validation_errors
+    type: array
+    description: List of schema or semantic validation errors found in the canvas_spec.
+behavior:
+  - step: Validate the incoming Canvas JSON against the canonical schema.
+    action: Validate the `canvas_spec` input using the Zod schema defined in `src/Level3_Substation/CanvasProcessor.ts`.
+  - step: Parse the validated spec into an internal component tree.
+    action: Use the `parseCanvasSpec` function in `src/Level3_Substation/CanvasProcessor.ts` to create a normalized component graph.
+  - step: Map component types from the spec to concrete HeroUI components.
+    action: Call the `mapToHeroUI` function, which references the component registry in `src/Level3_Substation/CanvasProcessor.ts`.
+  - step: Apply exact positioning and styling from the spec.
+    action: For each component node, apply the `style`, `layout`, and `position` properties directly to the React component props.
+  - step: Process interaction bindings (onClick, onMount, etc.).
+    action: For each interaction defined in the spec, call `src/Level3_Substation/InteractionMapper.ts` to resolve the binding to a concrete function (e.g., navigation, API call).
+  - step: type: mcp_tool_call
+    tool: mcp__fs__read
+    params:
+      path: "./src/Level3_Substation/features/products/ProductService.ts"
+    purpose: Dynamically read product service to bind data-fetching actions for components like product lists.
+  - step: Assemble and return the final component array and interaction map.
+    action: The `CanvasProcessor.render()` method returns the `rendered_components` and `interaction_map` outputs.
+test_scenarios:
+  happy_path:
+    - Input a valid Canvas spec for a product listing page. Output renders HeroUI `Card`, `Grid`, and `Button` components with correct Stripe checkout binding.
+  edge_cases:
+    - Input a spec with nested component groups and conditional visibility logic.
+    - Input a spec referencing a non-existent component type in the registry.
+  error_cases:
+    - Input malformed JSON or schema-invalid spec. Output contains `validation_errors`.
+    - Input contains an interaction binding to an undefined action. Logs warning and binds to a no-op.
+error_handling:
+  validation_error:
+    recovery_action: Return `validation_errors` output and render a fallback error boundary component.
+  component_mapping_error:
+    recovery_action: Log the error, map the unknown component to a generic `<Box>` with a warning label.
+  interaction_binding_error:
+    recovery_action: Log the error, bind the interaction to a safe no-op function and notify via the NotificationHub.
+safety_guidelines:
+  - Sanitize all dynamic content within the Canvas spec to prevent XSS.
+  - Validate all action bindings against an allowlist of permitted functions.
+  - Enforce memory limits on the component tree to prevent DoS via overly complex specs.

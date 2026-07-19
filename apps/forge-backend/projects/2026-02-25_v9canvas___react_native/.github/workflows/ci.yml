@@ -1,0 +1,125 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  test-and-build:
+    name: Test & Build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        platform: [web, mobile, admin]
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: 'latest'
+
+      - name: Cache dependencies
+        uses: actions/cache@v3
+        id: bun-cache
+        with:
+          path: |
+            ~/.bun
+            node_modules
+            **/.expo
+          key: ${{ runner.os }}-bun-${{ hashFiles('**/bun.lockb') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint (if applicable)
+        run: |
+          if [ -f "package.json" ] && grep -q "\"lint\"" package.json; then
+            bun run lint
+          else
+            echo "No lint script found in package.json"
+          fi
+
+      - name: Run tests
+        if: hashFiles('**/*.test.*') != '' || hashFiles('**/__tests__/**/*') != ''
+        run: bun test
+
+      - name: Build for ${{ matrix.platform }}
+        run: |
+          case ${{ matrix.platform }} in
+            web)
+              bun expo export:web
+              ;;
+            mobile)
+              bun expo prebuild
+              bun expo export
+              ;;
+            admin)
+              bun expo export:web --config app.config.admin.js
+              ;;
+          esac
+        env:
+          EXPO_NO_DOTENV: 1
+
+      - name: Upload build artifacts
+        if: success() && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}-build
+          path: |
+            dist/
+            web-build/
+            android/
+            ios/
+          retention-days: 7
+
+  deploy-summary:
+    name: Deployment Summary
+    if: success() && github.ref == 'refs/heads/main'
+    needs: [test-and-build]
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Generate deployment summary
+        run: |
+          echo "# 🚀 Deployment Ready" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Build completed successfully on $(date -u +'%Y-%m-%d %H:%M:%S UTC')**" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "## 📱 Platforms Built" >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ Web" >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ Mobile (iOS/Android)" >> $GITHUB_STEP_SUMMARY
+          echo "- ✅ Admin" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "## 🔗 Next Steps" >> $GITHUB_STEP_SUMMARY
+          echo "1. Review build artifacts in the Artifacts section" >> $GITHUB_STEP_SUMMARY
+          echo "2. Deploy to appropriate platforms:" >> $GITHUB_STEP_SUMMARY
+          echo "   - Web: Deploy to hosting service (Vercel/Netlify)" >> $GITHUB_STEP_SUMMARY
+          echo "   - Mobile: Submit to app stores via EAS" >> $GITHUB_STEP_SUMMARY
+          echo "   - Admin: Deploy to internal hosting" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "## 📊 Workflow Details" >> $GITHUB_STEP_SUMMARY
+          echo "| Metric | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|--------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Workflow Run | [#${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) |" >> $GITHUB_STEP_SUMMARY
+          echo "| Commit | [${{ github.sha }}](${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}) |" >> $GITHUB_STEP_SUMMARY
+          echo "| Triggered by | @${{ github.actor }} |" >> $GITHUB_STEP_SUMMARY
+
+      - name: Notify success
+        run: echo "✅ CI/CD pipeline completed successfully. Ready for deployment."

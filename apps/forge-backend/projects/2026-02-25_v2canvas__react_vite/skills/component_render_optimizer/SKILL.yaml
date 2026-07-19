@@ -1,0 +1,75 @@
+name: component_render_optimizer
+description: Optimizes rendering performance for large canvas component trees using virtualization, memoization, and efficient state management. Ensures <100ms render times for complex canvases.
+metadata:
+  version: "1.0.0"
+  last_tested: "2026-02-25"
+  compatibility: ["React 18+", "React Virtual 3.0+", "Zustand 4.0+", "Framer Motion 10+"]
+inputs:
+  - name: component_tree
+    type: ReactElement
+    description: Raw component tree from canvas parser
+    required: true
+  - name: performance_targets
+    type: PerformanceTargets
+    description: Target render times and memory limits
+    required: false
+    default: "{maxRenderTime: 100, maxMemoryMB: 50}"
+  - name: viewport_info
+    type: ViewportInfo
+    description: Current viewport size and scroll position
+    required: false
+outputs:
+  - name: optimized_tree
+    type: ReactElement
+    description: Optimized component tree with performance enhancements
+  - name: performance_metrics
+    type: RenderMetrics
+    description: Metrics about the optimization process
+  - name: optimization_suggestions
+    type: OptimizationSuggestion[]
+    description: Suggestions for further optimizations
+behavior:
+  - type: tree_analysis
+    description: Analyze component tree for optimization opportunities
+    file: "src/substation/canvas-engine/tree-analyzer.ts"
+  - type: virtualization_check
+    description: Determine if virtualization is needed based on element count
+    file: "src/enduser/hooks/useVirtualizationCheck.ts"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "src/enduser/components/canvas/CanvasVirtualizer.tsx"
+  - type: memoization
+    description: Apply React.memo and useMemo where appropriate
+    file: "src/enduser/hooks/useMemoizedComponents.ts"
+  - type: lazy_loading
+    description: Implement lazy loading for off-screen components
+    file: "src/enduser/components/canvas/LazyCanvasRenderer.tsx"
+  - type: animation_optimization
+    description: Optimize Framer Motion animations for performance
+    file: "src/enduser/styles/animation-optimizer.ts"
+  - type: memory_management
+    description: Implement efficient garbage collection strategies
+    file: "src/microgrid/cache/memory-manager.ts"
+test_scenarios:
+  - happy_path:
+      description: Optimize tree with 1,000 components
+      expected: Render time <50ms, memory usage <30MB
+  - edge_case:
+      description: Optimize tree with complex nested animations
+      expected: Smooth 60fps animations, no jank
+  - error_case:
+      description: Optimization causes visual artifacts
+      expected: Fall back to safe rendering mode
+error_handling:
+  optimization_error:
+    recovery_action: Fall back to unoptimized rendering with warning
+  memory_error:
+    recovery_action: Implement aggressive garbage collection
+  render_error:
+    recovery_action: Show error boundary with retry option
+safety_guidelines:
+  - Never optimize at the cost of visual fidelity
+  - Maintain accessibility during optimization
+  - Test optimizations across different device capabilities
+  - Monitor performance impact in production

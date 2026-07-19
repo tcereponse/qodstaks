@@ -1,0 +1,23 @@
+{
+    "architecture": {
+        "expert_rules": "Follow high-level architectural patterns. Focus on clean architecture, 5-level scalability (Pentagon), and clear separation of concerns. Use design patterns like Singleton, Factory, and Strategy where applicable."
+    },
+    "code": {
+        "expert_rules": "Write clean, performant and maintainable code. Use ES6+ syntax, proper JSDoc comments, and handle errors gracefully. Follow DRY and SOLID principles. No TODOs allowed."
+    },
+    "frontend": {
+        "expert_rules": "Use modern React hooks for state management. Implement responsive design with Tailwind CSS. Follow component-based architecture (Atomic Design). Ensure accessibility (ARIA) and SEO performance."
+    },
+    "react": {
+        "expert_rules": "Use functional components and Hooks (useState, useEffect, useMemo, useCallback). Implement proper prop-validation or TypeScript types. Keep components small and focused."
+    },
+    "node": {
+        "expert_rules": "Build scalable backends with Express.js. Use proper middleware for error handling, authentication, and logging. Follow modular structure for routes and controllers."
+    },
+    "typescript": {
+        "expert_rules": "Always use strict typing. Avoid 'any'. Use Interfaces and Types for data models. Implement proper generics where needed for reusability."
+    },
+    "vanilla-web": {
+        "expert_rules": "MANDATORY: When using ES6 import/export in browser JS files, ALWAYS add type=\"module\" to the <script> tag in index.html. ALWAYS create a single script.js entry point that imports all other modules — never list individual service files as separate <script> tags. Every file referenced in index.html via <script src> or <link href> MUST be physically created in the same build phase. Never reference a file in HTML that is not yet written to disk."
+    }
+}

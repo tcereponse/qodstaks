@@ -1,0 +1,210 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Pentagon 2.0 Architecture",
+    "status": "pending",
+    "file_ref": "/src/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Set up TypeScript Configuration",
+    "status": "pending",
+    "file_ref": "/tsconfig.json",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Create Core Interface Contracts",
+    "status": "pending",
+    "file_ref": "/.tiger/LLMDOC/INTERFACE_CONTRACTS.md",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Implement Central Controller (Level 1)",
+    "status": "pending",
+    "file_ref": "/src/CentralController/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Set up Build and Development Tooling",
+    "status": "pending",
+    "file_ref": "/package.json",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement Transmission Network (Level 2)",
+    "status": "pending",
+    "file_ref": "/src/TransmissionNetwork/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Create Event System Contract",
+    "status": "pending",
+    "file_ref": "/src/TransmissionNetwork/EventBus.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Implement WebSocket Manager",
+    "status": "pending",
+    "file_ref": "/src/TransmissionNetwork/WebSocketManager.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Set up Push Notification Service",
+    "status": "pending",
+    "file_ref": "/src/TransmissionNetwork/PushNotificationService.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Implement Substation Layer (Level 3)",
+    "status": "pending",
+    "file_ref": "/src/Substation/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Create Canvas Parser",
+    "status": "pending",
+    "file_ref": "/src/Substation/CanvasParser.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Build Component Factory",
+    "status": "pending",
+    "file_ref": "/src/Substation/ComponentFactory.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Implement Interaction Engine",
+    "status": "pending",
+    "file_ref": "/src/Substation/InteractionEngine.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Set up Microgrid Layer (Level 4)",
+    "status": "pending",
+    "file_ref": "/src/Microgrid/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Create State Manager",
+    "status": "pending",
+    "file_ref": "/src/Microgrid/StateManager.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Implement EndUser Layer (Level 5)",
+    "status": "pending",
+    "file_ref": "/src/EndUser/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Create Canvas Renderer",
+    "status": "pending",
+    "file_ref": "/src/EndUser/CanvasRenderer.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Build Component Library (NextUI Wrappers)",
+    "status": "pending",
+    "file_ref": "/src/EndUser/ComponentLibrary.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Implement Interaction Handlers",
+    "status": "pending",
+    "file_ref": "/src/EndUser/InteractionHandlers.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Set up Design System & Theming",
+    "status": "pending",
+    "file_ref": "/src/styles/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Integrate Stripe Payment Processor",
+    "status": "pending",
+    "file_ref": "/src/Substation/PaymentProcessor.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Implement Admin Dashboard",
+    "status": "pending",
+    "file_ref": "/src/EndUser/AdminDashboard.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Create Admin Service",
+    "status": "pending",
+    "file_ref": "/src/Substation/AdminService.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Implement Data Validation",
+    "status": "pending",
+    "file_ref": "/src/Microgrid/DataValidator.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Performance Optimization & Testing",
+    "status": "pending",
+    "file_ref": "/tests/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 2
+  }
+]

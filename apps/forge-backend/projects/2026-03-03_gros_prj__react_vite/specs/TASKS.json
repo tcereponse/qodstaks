@@ -1,0 +1,242 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Project Structure & Core Dependencies",
+    "status": "pending",
+    "file_ref": "/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Configure Vite + React + TypeScript Base",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Set up Central Controller (Level 1) Skeleton",
+    "status": "pending",
+    "file_ref": "/services/api-gateway",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Establish Transmission Network (Level 2) Core",
+    "status": "pending",
+    "file_ref": "/services/websocket-manager",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Configure Database & Persistence Layer (Level 4)",
+    "status": "pending",
+    "file_ref": "/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement Canvas JSON Parser & Validator",
+    "status": "pending",
+    "file_ref": "/packages/canvas-engine",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Build CanvasRenderer Component (HeroUI Mapping)",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/components/canvas",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Develop InteractionMapper (Trigger/Binding Logic)",
+    "status": "pending",
+    "file_ref": "/packages/interaction-system",
+    "estimated_hours": 12
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Create Product & Catalog Data Models",
+    "status": "pending",
+    "file_ref": "/services/api-gateway/src/models",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Implement Basic Zustand Store Structure",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/app/store",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T6",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Build Authentication Service & Flows",
+    "status": "pending",
+    "file_ref": "/services/api-gateway/src/features/auth",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Implement Shopping Cart Logic & State",
+    "status": "pending",
+    "file_ref": "/services/api-gateway/src/features/cart",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Integrate Stripe Payment Service",
+    "status": "pending",
+    "file_ref": "/services/payment-service",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Set up WebSocketManager for Real-time Features",
+    "status": "pending",
+    "file_ref": "/services/websocket-manager",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Create NotificationHub Skeleton",
+    "status": "pending",
+    "file_ref": "/services/notification-hub",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Develop Core UI Component Library (HeroUI)",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/components/shared",
+    "estimated_hours": 12
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Build Product Listing & Detail Pages",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/components/products",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Implement Checkout Flow UI",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/components/checkout",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Create Admin Dashboard Layout",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/components/dashboard",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Set up React Router Configuration",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/app/router.tsx",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Integrate Audio Transcription Service",
+    "status": "pending",
+    "file_ref": "/services/audio-transcriber",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Connect R2/S3 Media Management",
+    "status": "pending",
+    "file_ref": "/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Implement Multi-channel Notifications (Push, Telegram)",
+    "status": "pending",
+    "file_ref": "/packages/notification-sdk",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Add Rate Limiting & Security Middleware",
+    "status": "pending",
+    "file_ref": "/services/api-gateway",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Performance Optimization & Testing",
+    "status": "pending",
+    "file_ref": "/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP",
+    "estimated_hours": 1
+  }
+]

@@ -1,0 +1,137 @@
+{
+    "version": "1.0.0",
+    "name": "Qodstaks Sovereign UI",
+    "description": "Système de design unifié pour tous les projets Qodstaks",
+    "colors": {
+        "backgrounds": {
+            "primary": "#000000",
+            "secondary": "#0a0a12",
+            "card": "#0d0d1a",
+            "input": "#12122a",
+            "elevated": "#161630",
+            "overlay": "rgba(0,0,0,0.8)"
+        },
+        "borders": {
+            "default": "#1a1a3e",
+            "active": "#6C5CE7",
+            "subtle": "#0f0f2a",
+            "error": "#EF4444",
+            "success": "#10B981"
+        },
+        "text": {
+            "primary": "#FFFFFF",
+            "secondary": "#8888AA",
+            "muted": "#555577",
+            "accent": "#6C5CE7",
+            "danger": "#EF4444",
+            "success": "#10B981",
+            "warning": "#F59E0B"
+        },
+        "accents": {
+            "purple": "#6C5CE7",
+            "green": "#10B981",
+            "teal": "#14B8A6",
+            "blue": "#3B82F6",
+            "orange": "#F59E0B",
+            "pink": "#EC4899",
+            "red": "#EF4444",
+            "cyan": "#06B6D4"
+        },
+        "gradients": {
+            "primaryButton": "linear-gradient(135deg, #6C5CE7, #8B5CF6)",
+            "dangerButton": "linear-gradient(135deg, #EF4444, #DC2626)",
+            "successGlow": "linear-gradient(135deg, #10B981, #059669)",
+            "cardHover": "linear-gradient(135deg, rgba(108,92,231,0.1), rgba(108,92,231,0.05))"
+        }
+    },
+    "typography": {
+        "fontFamilies": {
+            "mono": "'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace",
+            "sans": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+            "display": "'Space Grotesk', 'Inter', sans-serif"
+        },
+        "sizes": {
+            "xs": "10px",
+            "sm": "12px",
+            "md": "14px",
+            "lg": "16px",
+            "xl": "20px",
+            "2xl": "24px",
+            "3xl": "32px",
+            "title": "28px"
+        },
+        "weights": {
+            "normal": 400,
+            "medium": 500,
+            "semibold": 600,
+            "bold": 700,
+            "black": 900
+        },
+        "letterSpacing": {
+            "tight": "-0.02em",
+            "normal": "0",
+            "wide": "0.05em",
+            "ultraWide": "0.15em",
+            "label": "0.2em"
+        }
+    },
+    "spacing": {
+        "unit": 4,
+        "xs": "4px",
+        "sm": "8px",
+        "md": "12px",
+        "lg": "16px",
+        "xl": "20px",
+        "2xl": "24px",
+        "3xl": "32px",
+        "4xl": "48px"
+    },
+    "borders": {
+        "radius": {
+            "none": "0",
+            "sm": "4px",
+            "md": "8px",
+            "lg": "12px",
+            "xl": "16px",
+            "full": "9999px"
+        },
+        "width": {
+            "thin": "1px",
+            "medium": "2px",
+            "thick": "3px"
+        }
+    },
+    "shadows": {
+        "none": "none",
+        "card": "0 2px 8px rgba(0,0,0,0.3)",
+        "elevated": "0 4px 16px rgba(0,0,0,0.4)",
+        "glow-purple": "0 0 20px rgba(108,92,231,0.3)",
+        "glow-green": "0 0 20px rgba(16,185,129,0.3)",
+        "glow-orange": "0 0 20px rgba(245,158,11,0.3)"
+    },
+    "animations": {
+        "duration": {
+            "fast": "150ms",
+            "normal": "250ms",
+            "slow": "400ms"
+        },
+        "easing": {
+            "default": "cubic-bezier(0.4, 0, 0.2, 1)",
+            "bounce": "cubic-bezier(0.68, -0.55, 0.265, 1.55)"
+        }
+    },
+    "breakpoints": {
+        "mobile": "480px",
+        "tablet": "768px",
+        "desktop": "1024px",
+        "wide": "1440px"
+    },
+    "zIndex": {
+        "base": 0,
+        "card": 10,
+        "sidebar": 100,
+        "modal": 1000,
+        "toast": 2000,
+        "tooltip": 3000
+    }
+}

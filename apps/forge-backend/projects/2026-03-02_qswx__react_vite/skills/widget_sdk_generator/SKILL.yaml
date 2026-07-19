@@ -1,0 +1,40 @@
+name: widget_sdk_generator
+description: Generates secure, embeddable JavaScript widgets for third-party websites based on dashboard configurations. It takes a tenant's public dashboard view, serializes its state, and produces a sandboxed iframe or script tag bundle that can be embedded externally while maintaining data isolation and security.
+metadata:
+  author: Systems Integration Team
+  category: Integration & SDK
+  tags: [widget, sdk, embed, iframe, security, pentagon-level3]
+version: "1.0.0"
+last_tested: "2026-03-02"
+compatibility: ["Node.js 20+", "ESBuild", "React 19+", "CSP-compliant iframes"]
+inputs:
+  - name: dashboard_config_id
+    type: string
+    description: The unique ID of the dashboard configuration to embed.
+    required: true
+  - name: tenant_id
+    type: string
+    description: The tenant owning the dashboard.
+    required: true
+  - name: embed_options
+    type: object
+    description: Customization options for the widget (theme, dimensions, allowed interactions).
+    required: false
+outputs:
+  - name: embed_code_snippet
+    type: string
+    description: HTML/JS code snippet ready to be pasted into a third-party site.
+  - name: widget_bundle_url
+    type: string
+    description: A unique, time-limited URL hosting the generated JavaScript bundle.
+behavior:
+  - step: Load the specified dashboard configuration and validate it's marked as 'public' or 'embeddable'.
+    file: src/Level3_Substation/WidgetSDKService.ts::validateDashboardForEmbed
+  - step: Serialize the dashboard's component tree and initial data state into a secure, signed payload.
+    file: src/Level3_Substation/WidgetSDKService.ts::serializeDashboardState
+  - step: Generate a minimal React application that renders the dashboard inside a strictly sandboxed iframe.
+    file: src/Level3_Substation/WidgetSDKService.ts::generateWidgetApp
+  - step: Bundle the application using ESBuild into a single JS file and upload to a public, CDN-backed R2 bucket.
+    file: src/Level3_Substation/WidgetSDKService.ts::buildAndUploadBundle
+  - step: Generate the final embed code snippet (iframe or script tag) pointing to the unique bundle URL.
+    file: src/Level3_Sub

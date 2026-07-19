@@ -1,0 +1,146 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize project structure and core HTML skeleton",
+    "status": "pending",
+    "file_ref": "/index.html",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Define core CSS architecture and brand color palette",
+    "status": "pending",
+    "file_ref": "/style.css",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Set up JavaScript module structure and event listener skeleton",
+    "status": "pending",
+    "file_ref": "/script.js",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement semantic HTML structure with header, main, and footer",
+    "status": "pending",
+    "file_ref": "/index.html",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Create hero section with heading and subtext content",
+    "status": "pending",
+    "file_ref": "/index.html",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Build features section with icon, title, and description components",
+    "status": "pending",
+    "file_ref": "/index.html",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Style global layout, typography, and base elements",
+    "status": "pending",
+    "file_ref": "/style.css",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Implement hero section styling with tiger-themed visuals",
+    "status": "pending",
+    "file_ref": "/style.css",
+    "estimated_hours": 2.5
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Style features grid with responsive design",
+    "status": "pending",
+    "file_ref": "/style.css",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Apply final polish, animations, and hover states",
+    "status": "pending",
+    "file_ref": "/style.css",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Implement scroll-based animations and interactive effects",
+    "status": "pending",
+    "file_ref": "/script.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Add mobile navigation toggle and responsive behavior",
+    "status": "pending",
+    "file_ref": "/script.js",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Optimize performance and memory management",
+    "status": "pending",
+    "file_ref": "/script.js",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Cross-browser testing and accessibility audit",
+    "status": "pending",
+    "file_ref": "/index.html, /style.css, /script.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Performance optimization and lighthouse testing",
+    "status": "pending",
+    "file_ref": "/index.html, /style.css, /script.js",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Final code review and zero TODO verification",
+    "status": "pending",
+    "file_ref": "/index.html, /style.css, /script.js",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Prepare deployment configuration and documentation",
+    "status": "pending",
+    "file_ref": "/deploy-config.md",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  }
+]

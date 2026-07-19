@@ -1,0 +1,94 @@
+name: stripe_payment_integrator
+description: Integrates Stripe payment processing with Canvas interactions and webhook handling. Implements Pentagon 2.0 Transmission layer for payment event processing.
+metadata:
+  category: transmission
+  complexity: medium
+  requires: [stripe-js, prisma, webhooks]
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["@stripe/stripe-js@^2.0.0", "prisma@^5.0.0", "stripe@^14.0.0"]
+inputs:
+  - name: payment_intent_data
+    type: PaymentIntentData
+    description: Stripe payment intent configuration including amount and metadata
+    required: true
+  - name: canvas_context
+    type: CanvasContext
+    description: Canvas ID and user context for payment association
+    required: true
+  - name: success_redirect
+    type: string
+    description: URL to redirect after successful payment
+    default: "/payment-success"
+outputs:
+  - name: payment_intent
+    type: Stripe.PaymentIntent
+    description: Created Stripe payment intent with client secret
+  - name: transaction_record
+    type: TransactionRecord
+    description: Database record of the transaction
+  - name: webhook_events
+    type: WebhookEvent[]
+    description: Processed webhook events for payment status updates
+behavior:
+  - step: Create Stripe payment intent
+    description: Initialize payment with Stripe API
+    implementation: src/transmission/stripe-webhook/services/payment-intent.service.ts
+  - step: Store transaction in database
+    description: Create transaction record in Prisma
+    type: mcp_tool_call
+    tool: mcp__prisma__create
+    params:
+      path: src/microgrid/canvas-store/stripe-transactions.prisma
+      data:
+        table: stripe_transactions
+        values:
+          payment_intent_id: "{{payment_intent_id}}"
+          amount: "{{amount}}"
+          currency: "{{currency}}"
+          canvas_id: "{{canvas_id}}"
+          status: "pending"
+  - step: Configure Stripe Elements for UI
+    description: Set up Stripe.js for payment form rendering
+    implementation: src/transmission/stripe-webhook/integrations/stripe-elements.ts
+  - step: Handle payment confirmation
+    description: Process payment confirmation and update transaction status
+    implementation: src/transmission/stripe-webhook/handlers/payment-confirmation.ts
+  - step: Process Stripe webhook events
+    description: Handle payment_intent.succeeded and other webhook events
+    implementation: src/transmission/stripe-webhook/handlers/webhook-processor.ts
+  - step: Update transaction status in database
+    description: Sync payment status from webhooks to local database
+    type: mcp_tool_call
+    tool: mcp__prisma__update
+    params:
+      path: src/microgrid/canvas-store/stripe-transactions.prisma
+      data:
+        table: stripe_transactions
+        where:
+          payment_intent_id: "{{payment_intent_id}}"
+        values:
+          status: "{{new_status}}"
+          updated_at: "{{timestamp}}"
+test_scenarios:
+  - scenario: Happy path - successful payment flow
+    input: {payment_intent_data: {amount: 1000, currency: "usd", metadata: {canvas_id: "123"}}}
+    expected_output: Payment intent created, transaction recorded, webhook processed
+  - scenario: Edge case - payment requires authentication
+    input: {payment_intent_data: {amount: 5000, currency: "usd"}}
+    expected_output: Payment intent with status "requires_action", 3D Secure flow initiated
+  - scenario: Error case - insufficient funds
+    input: {payment_intent_data: {amount: 10000, currency: "usd"}}
+    expected_output: Payment intent with status "failed", error returned to user
+error_handling:
+  stripe_api_error:
+    recovery_action: Retry with exponential backoff, fallback to cached payment methods
+  webhook_verification_error:
+    recovery_action: Log security alert, reject unverified webhook
+  database_sync_error:
+    recovery_action: Queue for retry, maintain eventual consistency
+safety_guidelines:
+  - Never expose Stripe secret keys in client-side code
+  - Validate webhook signatures to prevent forged events
+  - Implement idempotency keys for all payment operations
+  - PCI DSS compliance for payment data handling

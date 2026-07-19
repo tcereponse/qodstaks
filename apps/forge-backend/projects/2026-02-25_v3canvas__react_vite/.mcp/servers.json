@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "v3canvas-filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "."],
+      "env": {
+        "ALLOWED_PATHS": "src/**, public/**, .mcp/**, package.json, vite.config.ts, tsconfig.json"
+      }
+    },
+    "v3canvas-database": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-sqlite", "data/v3canvas.db"],
+      "env": {
+        "SCHEMA_PATH": "src/microgrid/schema.sql"
+      }
+    },
+    "v3canvas-canvas-parser": {
+      "command": "node",
+      "args": ["src/gateway/canvas-parser/mcp-server.js"],
+      "env": {
+        "NODE_ENV": "development",
+        "MAX_CANVAS_SIZE": "10485760"
+      }
+    },
+    "v3canvas-interaction-engine": {
+      "command": "node",
+      "args": ["src/substation/interaction-engine/mcp-server.js"],
+      "env": {
+        "EVENT_BUS_PORT": "3001",
+        "VALIDATION_STRICT": "true"
+      }
+    }
+  }
+}

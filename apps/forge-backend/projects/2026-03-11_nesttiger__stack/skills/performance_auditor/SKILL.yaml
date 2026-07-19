@@ -1,0 +1,40 @@
+name: Performance Auditor
+description: Monitors and enforces sub-100ms latency guarantees across all interactions and animations
+version: "1.0.0"
+last_tested: "2026-03-11"
+compatibility:
+  - Web Performance API
+  - React DevTools
+  - Chrome Lighthouse
+  - Vite Bundle Analyzer
+inputs:
+  - name: applicationRoot
+    type: React.RefObject<HTMLElement>
+    description: Reference to root application element
+    required: true
+  - name: performanceThresholds
+    type: object
+    description: Threshold configuration for different metrics
+    required: true
+outputs:
+  - name: performanceReport
+    type: object
+    description: Comprehensive performance metrics
+  - name: optimizationSuggestions
+    type: string[]
+    description: Specific suggestions for performance improvements
+  - name: complianceStatus
+    type: boolean
+    description: Whether all thresholds are met
+behavior:
+  - step: Set up Performance Observer for long tasks
+    action: Monitor tasks exceeding 50ms that could impact interaction latency
+    file: src/Level5_EndUser/utils/performanceMonitor.ts
+  - step: Measure First Contentful Paint and Largest Contentful Paint
+    action: Track initial load performance for core vitals
+    file: src/Level5_EndUser/utils/performanceMonitor.ts
+  - step: Implement interaction latency tracking
+    action: Use User Timing API to measure specific interaction paths
+    file: src/Level5_EndUser/utils/interactionPerformance.ts
+  - step: Audit canvas animation performance
+    action: Monitor frame times and

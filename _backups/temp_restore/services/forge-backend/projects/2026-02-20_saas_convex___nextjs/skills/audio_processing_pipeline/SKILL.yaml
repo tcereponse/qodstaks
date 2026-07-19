@@ -1,0 +1,89 @@
+name: audio_processing_pipeline
+description: End-to-end audio support with recording, transcription, and synchronized playback
+metadata:
+  category: media_processing
+  complexity: high
+  requires_audio_apis: true
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility:
+  - convex
+  - nextjs
+  - r2_s3
+  - openai_whisper
+  - web_audio_api
+inputs:
+  - name: audio_blob
+    type: blob
+    description: Recorded audio data
+    required: true
+  - name: conversation_id
+    type: string
+    description: Associated conversation ID
+    required: true
+  - name: metadata
+    type: object
+    description: Audio metadata (duration, format, sample rate)
+    required: false
+outputs:
+  - name: transcription_text
+    type: string
+    description: Transcribed text from audio
+  - name: audio_url
+    type: string
+    description: Secure URL to stored audio file
+  - name: sync_points
+    type: array
+    description: Timestamp synchronization points for playback
+behavior:
+  - step: Validate audio format
+    action: Check supported formats and quality
+    file: convex/audio/validation.ts
+    function: validateAudioFormat
+  - step: Upload to cloud storage
+    action: Store audio in R2/S3 with encryption
+    type: mcp_tool_call
+    tool: mcp__r2__upload_object
+    params:
+      bucket: "saas-convex-audio"
+      key: "{{conversation_id}}/{{timestamp}}.webm"
+      body: "{{audio_blob}}"
+      contentType: "audio/webm"
+  - step: Transcribe audio
+    action: Convert speech to text using Whisper
+    file: convex/audio/transcription.ts
+    function: transcribeAudio
+  - step: Extract synchronization points
+    action: Identify sentence boundaries and timestamps
+    file: convex/audio/synchronization.ts
+    function: extractSyncPoints
+  - step: Link to conversation
+    action: Associate audio with conversation thread
+    file: convex/conversations/messages.ts
+    function: addAudioMessage
+  - step: Generate secure playback URL
+    action: Create time-limited access URL
+    file: app/api/audio/[id]/route.ts
+    function: GET
+test_scenarios:
+  - happy_path: Clear audio with accurate transcription
+  - edge_case: Noisy background with partial transcription
+  - error_case: Unsupported audio format
+  - edge_case: Long audio (>10 minutes) with chunking
+error_handling:
+  transcription_failure:
+    recovery_action: "Store audio without transcription, flag for manual review"
+    retry: true
+    max_retries: 2
+  storage_upload_error:
+    recovery_action: "Fallback to temporary storage, retry later"
+    retry: true
+    max_retries: 3
+  format_validation_error:
+    recovery_action: "Reject audio with user-friendly error"
+    retry: false
+safety_guidelines:
+  - "Encrypt all audio files at rest"
+  - "Implement access controls for audio playback"
+  - "Comply with data retention policies"
+  - "Never store raw audio in database"

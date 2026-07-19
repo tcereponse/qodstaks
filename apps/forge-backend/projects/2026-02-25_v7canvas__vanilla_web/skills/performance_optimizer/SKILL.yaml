@@ -1,0 +1,75 @@
+name: performance_optimizer
+description: Optimizes rendering performance, bundle size, and interaction latency for Canvas components
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["React 18+", "NextUI 2.x", "framer-motion 10.x"]
+inputs:
+  - name: component_tree
+    type: array
+    description: Tree of Canvas components to render
+    required: true
+  - name: interaction_patterns
+    type: object
+    description: Historical interaction data for optimization
+    required: false
+  - name: performance_budget
+    type: object
+    description: Performance targets (bundle size, latency)
+    required: false
+    default: {"bundle_size": 150000, "latency": 100}
+outputs:
+  - name: optimized_components
+    type: array
+    description: Component tree with performance optimizations applied
+  - name: bundle_analysis
+    type: object
+    description: Analysis of bundle size impact
+  - name: performance_metrics
+    type: object
+    description: Measured performance metrics
+behavior:
+  - step: Analyze component tree
+    action: Identify optimization opportunities (memoization, code splitting)
+    file: src/components/CanvasRenderer.js
+  - step: Apply React.memo to static components
+    action: Wrap components that don't change frequently
+    file: src/components/CanvasRenderer.js
+  - step: Implement lazy loading for below-fold components
+    action: Use React.lazy for components not in initial viewport
+    file: src/components/CanvasRenderer.js
+  - step: Optimize animation performance
+    action: Use will-change and transform properties for smooth animations
+    file: src/components/CanvasRenderer.js
+  - step: Measure performance metrics
+    action: Capture render times and interaction latency
+    file: src/components/CanvasRenderer.js
+  - type: mcp_tool_call
+    tool: mcp__performance__measure_metrics
+    params:
+      metrics: ["first-contentful-paint", "interaction-to-next-paint"]
+      url: "current"
+test_scenarios:
+  - scenario: Optimize static component tree
+    input:
+      component_tree: [{"type": "Card", "props": {"static": true}}]
+    expected_output: Components wrapped in React.memo
+  - scenario: Lazy load offscreen components
+    input:
+      component_tree: [{"type": "Modal", "viewport": "offscreen"}]
+    expected_output: Modal wrapped in React.lazy
+  - scenario: Animation optimization
+    input:
+      component_tree: [{"type": "Card", "animations": ["fadeIn"]}]
+    expected_output: Optimized animation using transform/opacity
+error_handling:
+  memoization_error:
+    recovery_action: Fallback to regular component, log warning
+  lazy_loading_error:
+    recovery_action: Load component synchronously with error boundary
+  performance_measurement_error:
+    recovery_action: Use fallback timing, continue execution
+safety_guidelines:
+  - Avoid over-memoization which can increase memory usage
+  - Implement proper loading states for lazy components
+  - Use performance monitoring in development only
+  - Limit animation complexity on low-end devices

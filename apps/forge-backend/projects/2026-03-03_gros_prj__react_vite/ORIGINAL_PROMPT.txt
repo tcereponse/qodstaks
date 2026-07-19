@@ -1,0 +1,22 @@
+
+Tu es un architecte frontend d'élite.
+Crée un projet web complet basé EXACTEMENT et FIDÈLEMENT sur cette arborescence de composants UI définie dans mon Canvas :
+
+[{"type":"Navbar","props":{"logo":"LUXE Store","items":[{"label":"Men","href":"#"},{"label":"Women","href":"#"},{"label":"Accessories","href":"#"}]},"styles":{"width":"100%","position":"absolute","top":"0px","left":"0px"}},{"type":"Card","props":{"children":"New Collection 2024"},"styles":{"color":"#fff","fontSize":"32px","fontWeight":"bold","width":"1120px","height":"300px","display":"flex","justifyContent":"center","alignItems":"center","position":"absolute","top":"80px","left":"40px","background":"linear-gradient(135deg, #4f6ef7, #2d3748)"}},{"type":"ProductCard","props":{"name":"AirMax Pro","price":180,"image":"https://images.unsplash.com/photo-1542291026-7eec264c27ff"},"styles":{"width":"260px","position":"absolute","top":"400px","left":"40px"}},{"type":"ProductCard","props":{"name":"Urban Runner","price":145,"image":"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a"},"styles":{"width":"260px","position":"absolute","top":"400px","left":"320px"}},{"type":"ProductCard","props":{"name":"Sport Elite","price":210,"image":"https://images.unsplash.com/photo-1460353581641-37baddab0fa2"},"styles":{"width":"260px","position":"absolute","top":"400px","left":"600px"}},{"type":"ProductCard","props":{"name":"Cloud Walk","price":95,"image":"https://images.unsplash.com/photo-1549298916-b41d501d3772"},"styles":{"width":"260px","position":"absolute","top":"400px","left":"880px"}}]
+
+RÈGLES D'INTÉGRATION STRICTES ET ARCHITECTURE :
+
+1. LIBRARY PRINCIPALE : Tu DOIS utiliser "NextUI" (@nextui-org/react ou @heroui/react) et "framer-motion" pour l'intégralité du design. 
+   - Toutes les cartes doivent être des <Card> de NextUI.
+   - Tous les boutons doivent être des <Button> de NextUI avec leurs magnifiques effets ("ripple", variantes "shadow" ou "ghost" selon le contexte).
+   - Les inputs, tabs, et navbars doivent provenir de NextUI.
+2. INITIALISATION : Tu dois englober l'application entière (ex: main.jsx ou App.tsx) avec le <NextUIProvider>.
+3. DESIGN SYSTEM PREMIUM : Ajoute un thème sombre ultra-stylisé de base (bg-background text-foreground), utilise les fonctionnalités de glassmorphism natives de NextUI (isBlurred).
+- FIDÉLITÉ VISUELLE ABSOLUE : Ce que je vois dans mon Canvas DOIT dicter la structure. Respecte les couleurs, les marges et les agencements. Si un élément est censé être en plein milieu, centre-le !
+- COMPOSANTS COMPLEXES : Si tu dois créer un "Calendrier", un "Graphique", un "Dashboard", ou une "DataTable", utilise les éléments avancés de la librairie choisie et structure ton code proprement dans le dossier src/components/.
+- **INTERACTIONS & LOGIQUE (STYLE BUBBLE)** : Tu remarqueras que de nombreux composants contiennent un dictionnaire 'interactions' avec des "triggers" (ex: onClick, onMount) et des "bindings" (ex: navigate, updateStore, showNotification, openModal). Tu DOIS ABSOLUMENT implémenter la logique sous-jacente décrite pour rendre l'interface pleinement fonctionnelle, ce n'est pas qu'une simple maquette ! (Ex: Si un bouton a {trigger:'onClick', binding:'navigate', target:'/about'}, génère le code React Router correspondant ! Pense aux formulaires gérés par `useState` ou hook form si il y a des submits !)
+- ICÔNES : Utilise "lucide-react" pour l'iconographie.
+
+Ne génère absolument pas un simple prototype abstrait. Je veux le code final de production, propulsé par cette stack, magnifique, et prêt à être déployé.
+
+=== DIRECTIVES SUPPLÉMENTAIRES (Nuclear Directives) ===

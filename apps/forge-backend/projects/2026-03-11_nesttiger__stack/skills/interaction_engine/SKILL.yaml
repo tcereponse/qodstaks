@@ -1,0 +1,111 @@
+name: interaction_engine
+description: Global event bus and interaction handler providing navigation, external URL opening, and notification capabilities to canvas components.
+metadata:
+  category: state_management
+  complexity: low
+  author: Tiger Road Colore Team
+version: "1.0.0"
+last_tested: "2026-03-11"
+compatibility:
+  - React Context API
+  - React Router DOM (if navigation needed)
+  - Browser History API
+inputs:
+  - name: children
+    type: React.ReactNode
+    description: React components that need access to interaction functions
+    required: true
+outputs:
+  - name: interactionContext
+    type: InteractionContextType
+    description: Context value containing openUrl, navigate, showNotification functions
+behavior:
+  - step: Create InteractionContext at src/Level5_EndUser/engine/bindings/InteractionProvider.tsx
+    action: React.createContext with default values
+  - step: Implement InteractionProvider component
+    action: Provider component that supplies context functions
+  - step: Define openUrl function
+    action: window.open with _blank target and noopener
+  - step: Define navigate function
+    action: window.location.href assignment for SPA navigation
+  - step: Define showNotification function
+    action: Create temporary toast notification using HeroUI components
+  - step: Export useInteraction hook
+    action: Custom hook for consuming the context
+  - step: Wrap application in provider in main.tsx
+    action: Add <InteractionProvider> around <App />
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "src/Level5_EndUser/engine/bindings/InteractionProvider.tsx"
+      content: |
+        import React, { createContext, useContext, ReactNode } from 'react';
+        import { toast, Toast } from '@heroui/react';
+        
+        interface InteractionContextType {
+          openUrl: (url: string) => void;
+          navigate: (path: string) => void;
+          showNotification: (message: string) => void;
+        }
+        
+        const InteractionContext = createContext<InteractionContextType | undefined>(undefined);
+        
+        interface InteractionProviderProps {
+          children: ReactNode;
+        }
+        
+        export const InteractionProvider: React.FC<InteractionProviderProps> = ({ children }) => {
+          const openUrl = (url: string) => {
+            window.open(url, '_blank', 'noopener,noreferrer');
+          };
+          
+          const navigate = (path: string) => {
+            // For future SPA integration with React Router
+            window.location.href = path;
+          };
+          
+          const showNotification = (message: string) => {
+            toast(
+              <Toast>
+                <Toast.Title>Notification</Toast.Title>
+                <Toast.Description>{message}</Toast.Description>
+              </Toast>,
+              { duration: 3000 }
+            );
+          };
+          
+          const value = { openUrl, navigate, showNotification };
+          
+          return (
+            <InteractionContext.Provider value={value}>
+              {children}
+            </InteractionContext.Provider>
+          );
+        };
+        
+        export const useInteraction = (): InteractionContextType => {
+          const context = useContext(InteractionContext);
+          if (context === undefined) {
+            throw new Error('useInteraction must be used within an InteractionProvider');
+          }
+          return context;
+        };
+test_scenarios:
+  - scenario: Happy path - All functions work correctly
+    action: Call openUrl, navigate, showNotification
+    expected: Browser opens URL, navigation occurs, toast appears
+  - scenario: Edge case - openUrl with invalid URL
+    input: "not-a-valid-url"
+    expected: Browser handles error gracefully
+  - scenario: Error case - useInteraction outside provider
+    action: Call hook without provider wrapper
+    expected: Throws descriptive error
+error_handling:
+  context_not_provided: Throw error with guidance to wrap app in InteractionProvider
+  invalid_url: Silently fail with console.error in development
+  notification_error: Fallback to console.log if toast system fails
+safety_guidelines:
+  - Validate URLs before opening to prevent security risks
+  - Use noopener and noreferrer for external links
+  - Limit notification frequency to prevent spam
+  - Consider rate limiting for navigation calls

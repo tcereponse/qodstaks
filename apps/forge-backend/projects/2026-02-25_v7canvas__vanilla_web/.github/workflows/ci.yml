@@ -1,0 +1,75 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+    
+    - name: Install bun
+      run: npm install -g bun
+    
+    - name: Cache dependencies
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.bun/install/cache
+          node_modules
+        key: ${{ runner.os }}-bun-${{ hashFiles('**/bun.lockb') }}
+        restore-keys: |
+          ${{ runner.os }}-bun-
+    
+    - name: Install dependencies
+      run: bun install --frozen-lockfile
+    
+    - name: Lint (if applicable)
+      run: |
+        if [ -f "package.json" ] && grep -q "\"lint\"" package.json; then
+          bun run lint
+        else
+          echo "No lint script found in package.json"
+        fi
+    
+    - name: Build
+      run: bun run build
+    
+    - name: Test (if has tests)
+      run: |
+        if [ -f "package.json" ] && grep -q "\"test\"" package.json; then
+          bun run test
+        else
+          echo "No test script found in package.json"
+        fi
+    
+    - name: Upload build artifacts
+      if: success() && github.ref == 'refs/heads/main'
+      uses: actions/upload-artifact@v4
+      with:
+        name: production-build
+        path: ./dist
+        retention-days: 7
+    
+    - name: Create deployment summary
+      if: success() && github.ref == 'refs/heads/main'
+      run: |
+        echo "# 🚀 Deployment Ready" >> $GITHUB_STEP_SUMMARY
+        echo "**Build completed successfully on main branch**" >> $GITHUB_STEP_SUMMARY
+        echo "- **Branch:** ${{ github.ref }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **Commit:** ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **Build artifacts uploaded**" >> $GITHUB_STEP_SUMMARY
+        echo "- **Timestamp:** $(date -u)" >> $GITHUB_STEP_SUMMARY
+        echo "\nNext steps: Deploy to production environment" >> $GITHUB_STEP_SUMMARY

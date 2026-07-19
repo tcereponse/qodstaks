@@ -1,0 +1,69 @@
+name: canvas_parser_orchestrator
+description: Orchestrates the parsing of Canvas JSON definitions into React component AST with full interaction mapping and validation. Implements the Pentagon 2.0 Gateway layer for JSON-to-React transformation.
+metadata:
+  category: gateway
+  complexity: high
+  requires: [react, typescript, zod]
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["react@^18.0.0", "typescript@^5.0.0", "zod@^3.22.0"]
+inputs:
+  - name: canvas_json
+    type: CanvasJSONSchema
+    description: Valid Canvas JSON definition following interface contracts
+    required: true
+  - name: validation_mode
+    type: string
+    description: Validation strictness level (strict, lenient, none)
+    default: strict
+outputs:
+  - name: component_ast
+    type: ReactAST
+    description: Parsed React component AST with interaction bindings
+  - name: validation_report
+    type: ValidationReport
+    description: Schema validation results and warnings
+  - name: metadata
+    type: ParseMetadata
+    description: Parse performance metrics and component statistics
+behavior:
+  - step: Validate input JSON against CanvasJSONSchema
+    description: Ensure input conforms to expected structure
+    implementation: src/gateway/canvas-parser/validators/canvas-schema.validator.ts
+  - step: Parse Canvas components into React AST nodes
+    description: Transform Canvas component definitions to React elements
+    implementation: src/gateway/canvas-parser/transformers/component-transformer.ts
+  - step: Map Canvas interactions to React event handlers
+    description: Convert Canvas triggers/bindings to React event system
+    implementation: src/gateway/canvas-parser/transformers/interaction-mapper.ts
+  - step: Apply pixel-perfect styling transformations
+    description: Convert Canvas styles to Tailwind CSS classes and inline styles
+    implementation: src/gateway/canvas-parser/transformers/style-transformer.ts
+  - step: Integrate with shadcn/ui component library
+    description: Map Canvas component types to corresponding shadcn/ui components
+    implementation: src/gateway/canvas-parser/integrations/shadcn-integration.ts
+  - step: Generate performance metadata
+    description: Track parse time, component counts, and interaction mappings
+    implementation: src/gateway/canvas-parser/utils/performance-tracker.ts
+test_scenarios:
+  - scenario: Happy path - valid Canvas JSON with interactions
+    input: {"components": [{"type": "button", "props": {"text": "Submit"}, "interactions": [{"trigger": "onClick", "binding": "navigate", "target": "/dashboard"}]}]}
+    expected_output: Valid React AST with onClick handler bound to navigation
+  - scenario: Edge case - Canvas JSON with unknown component type
+    input: {"components": [{"type": "custom-widget", "props": {}}]}
+    expected_output: Fallback to generic div with warning in validation_report
+  - scenario: Error case - malformed JSON structure
+    input: {"invalid": "structure"}
+    expected_output: Validation error with specific schema violations
+error_handling:
+  schema_validation_error:
+    recovery_action: Return validation_report with detailed errors, fallback to empty component_ast
+  component_mapping_error:
+    recovery_action: Use fallback generic component, log warning, continue parsing
+  style_transformation_error:
+    recovery_action: Apply default styles, preserve original styles as fallback
+safety_guidelines:
+  - Always validate untrusted Canvas JSON input
+  - Sanitize dynamic content in props to prevent XSS
+  - Implement size limits on Canvas JSON payloads
+  - Use React.memo for generated components to prevent unnecessary re-renders

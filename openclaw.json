@@ -10,7 +10,7 @@
             "autoRouting": true,
             "models": {
                 "architecture": {
-                    "primary": "anthropic/claude-3-5-sonnet-20241022",
+                    "primary": "deepseek/deepseek-chat",
                     "fallback": "google/gemini-2.0-flash-thinking-exp"
                 },
                 "code": {
@@ -18,43 +18,29 @@
                     "fallback": "google/gemini-2.0-flash-exp"
                 },
                 "frontend": {
-                    "primary": "openai/gpt-4o",
-                    "fallback": "anthropic/claude-3-5-sonnet-20241022"
+                    "primary": "deepseek/deepseek-chat",
+                    "fallback": "openai/gpt-4o"
                 },
                 "general": {
-                    "primary": "google/gemini-2.0-flash-exp",
-                    "fallback": "google/gemini-1.5-flash"
+                    "primary": "deepseek/deepseek-chat",
+                    "fallback": "google/gemini-2.0-flash-exp"
                 }
             },
             "keywords": {
                 "architecture": [
                     "architecture",
                     "design",
-                    "structure",
-                    "schema",
-                    "blueprint",
-                    "planning",
-                    "conception"
+                    "planning"
                 ],
                 "code": [
                     "code",
                     "function",
-                    "implement",
-                    "debug",
-                    "refactor",
-                    "optimize",
-                    "algorithm",
-                    "bug"
+                    "debug"
                 ],
                 "frontend": [
                     "ui",
                     "interface",
-                    "component",
-                    "design system",
-                    "css",
-                    "style",
-                    "layout",
-                    "responsive"
+                    "css"
                 ]
             }
         }
@@ -66,16 +52,27 @@
             },
             "deploy_project": {
                 "enabled": true
-            },
-            "export_project": {
-                "enabled": true
-            },
-            "windows_commands_helper": {
-                "enabled": true
-            },
-            "senior_engineering_lead": {
-                "enabled": true
             }
+        }
+    },
+    "mcpServers": {
+        "mock-server": {
+            "command": "node",
+            "args": [
+                "apps/forge-backend/src/mock-mcp-server.js"
+            ]
+        },
+        "web-extractor": {
+            "command": "node",
+            "args": [
+                "apps/forge-backend/src/web-extractor-server.js"
+            ]
+        },
+        "project-analysis": {
+            "command": "node",
+            "args": [
+                "apps/forge-backend/src/project-analysis-server.js"
+            ]
         }
     }
 }

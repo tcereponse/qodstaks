@@ -1,0 +1,64 @@
+name: rag_agent_nuclear_knowledge
+description: Specialized AI agent with Retrieval-Augmented Generation (RAG) for nuclear regulatory domain. Ingests, chunks, and embeds documents (PDFs, regulations, protocols) into a vector store. Performs semantic search and generates context-aware responses, reports, and compliance summaries.
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility: ["OpenAI API", "LangChain.js", "Pinecone", "PDF.js"]
+inputs:
+  - name: query
+    type: string
+    description: User question or topic for nuclear domain knowledge
+    required: true
+  - name: tenant_id
+    type: string
+    description: Tenant context for filtering accessible knowledge base
+    required: true
+  - name: document_url
+    type: string
+    description: URL of a new document to ingest into the knowledge base (optional)
+    required: false
+outputs:
+  - name: answer
+    type: string
+    description: Generated answer with citations from nuclear regulations/knowledge base
+  - name: sources
+    type: array
+    description: Array of source document chunks used for generation
+behavior:
+  - step: Check tenant knowledge base access
+    action: Verify tenant has active AI module subscription via Prisma
+    file: apps/api/src/modules/ai-agent/agent.controller.ts
+  - step: Ingest new document if provided
+    action: If `document_url` provided, download, parse text, split into chunks, generate embeddings, store in vector DB with tenant metadata
+    file: apps/api/src/modules/ai-agent/rag.service.ts
+  - step: Perform semantic search on vector store
+    action: Embed user query, search Pinecone index filtered by `tenant_id` for top-k relevant chunks
+    file: apps/api/src/modules/ai-agent/vector.store.ts
+  - step: Construct context-aware prompt
+    action: Inject retrieved chunks and nuclear-specific instructions from `apps/api/src/modules/ai-agent/prompts/nuclear.prompts.ts`
+  - step: Generate completion via LLM
+    action: Call OpenAI GPT-4 with constructed prompt, requesting citations
+    file: apps/api/src/modules/ai-agent/agent.service.ts
+  - step: Log query and response for audit
+    action: Store interaction in `AgentQuery` Prisma model
+    file: apps/api/src/prisma/schema.prisma
+  - step: type: mcp_tool_call
+    tool: mcp__monitoring__log_llm_call
+    params:
+      tenant_id: "{{tenant_id}}"
+      query_length: "{{query_length}}"
+      token_usage: "{{token_usage}}"
+      model: "gpt-4"
+test_scenarios:
+  - happy_path: Query "IAEA safety standards for spent fuel storage" returns summarized standards with citations
+  - edge_case: Query about a very recent regulation not yet ingested (agent should state knowledge cutoff)
+  - error_case: Vector store connection fails (fallback to keyword search in database)
+  - error_case: LLM API times out (retry with exponential backoff)
+error_handling:
+  vector_store_unavailable: Fallback to PostgreSQL full-text search on document metadata
+  llm_rate_limit: Queue request using BullMQ and notify user of delay
+  document_ingestion_failed: Log error, notify admin via Discord webhook, skip ingestion
+safety_guidelines:
+  - Never generate operational instructions for critical safety procedures without human review flag
+  - All generated content must cite source document IDs for verifiability
+  - Implement content filters to block non-nuclear or hazardous queries
+  - Regular audits of knowledge base content for accuracy

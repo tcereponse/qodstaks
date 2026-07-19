@@ -1,0 +1,108 @@
+# Plan d'Implémentation Technique Senior - Projet QOD
+## Lead Engineering Roadmap & Technical Specifications
+
+Ce document définit la stratégie d'implémentation pour le passage de la structure existante vers un système de production complet, incluant le routage multi-LLM, l'interface mobile premium et les services d'automatisation.
+
+---
+
+## 1. Architecture du Service de Routage Multi-LLM (`OpenClawService`)
+
+L'objectif est de transformer le placeholder actuel en un moteur de routage intelligent capable de gérer plusieurs fournisseurs avec basculement automatique et streaming.
+
+### 1.1 Stratégie de Routage
+*   **Fournisseurs Supportés** : OpenAI (GPT-4o), Anthropic (Claude 3.5 Sonnet), DeepSeek (V3/R1).
+*   **Logique de Sélection** :
+    *   **Mode Manuel** : L'utilisateur choisit explicitement via l'interface mobile.
+    *   **Mode Intelligent** : Routage basé sur la complexité de la tâche (ex: DeepSeek pour le code, Claude pour le raisonnement complexe).
+*   **Gestion du Contexte** : Injection systématique du `Blueprint` et du `LLMDOC` du projet actif dans le system prompt.
+
+### 1.2 Implémentation du Streaming (Gateway)
+Le Gateway doit agir comme un proxy de streaming pour minimiser la latence perçue sur mobile.
+```typescript
+// gateway/src/services/openclaw-service.ts
+async function streamResponse(prompt: string, provider: Provider, socket: Socket) {
+    const stream = await getProviderStream(provider, prompt);
+    for await (const chunk of stream) {
+        socket.emit('chat:stream', { 
+            id: messageId, 
+            content: chunk.choices[0]?.delta?.content || '' 
+        });
+    }
+    socket.emit('chat:end', { id: messageId });
+}
+```
+
+---
+
+## 2. Interface Mobile "Cyber-Terminal" Premium
+
+L'interface doit refléter l'identité visuelle "Cyber" tout en restant fluide et responsive sur mobile.
+
+### 2.1 Stack UI
+*   **Framework** : React Native + Expo.
+*   **Styling** : NativeWind (Tailwind CSS) pour une gestion réactive des thèmes.
+*   **Composants de Base (à créer via /skill-creator)** :
+    *   `TerminalBox` : Conteneur avec bordures néon, effet de scanline et scroll automatique.
+    *   `ChatInput` : Input flottant avec support de commandes slash (`/list`, `/stack`).
+    *   `ProviderSelector` : Sélecteur horizontal rapide pour changer de LLM.
+
+### 2.2 Palette de Couleurs (Cyber-Theme)
+| Élément | Code Hex | Description |
+| :--- | :--- | :--- |
+| Background | `#0D1117` | Deep Night |
+| Border / Glow | `#00F5FF` | Cyber Cyan |
+| Primary Action | `#FF6B35` | Tiger Orange |
+| Text Main | `#C9D1D9` | Ghost White |
+
+---
+
+## 3. Automatisation du Tunnel Sécurisé (ngrok)
+
+Pour permettre un test immédiat en 4G/5G, le Gateway doit intégrer la gestion du tunnel.
+
+### 3.1 Automatisation Node.js
+Utilisation du package `ngrok` pour démarrer le tunnel programmatiquement au lancement du Gateway.
+```typescript
+// gateway/src/utils/tunnel.ts
+import ngrok from 'ngrok';
+
+export async function setupTunnel(port: number) {
+    const url = await ngrok.connect(port);
+    console.log(`🚀 Tunnel Public Actif : ${url}`);
+    // Notification automatique via webhook ou log centralisé
+    return url;
+}
+```
+
+---
+
+## 4. Wizard de Création de Projet (Nuclear)
+
+Le service `ProjectManager` doit être capable de générer des structures de projet à partir de templates locaux.
+
+### 4.1 Logique du Service
+*   **Scanner** : Analyse récursive de `E:\opencliw\projects`.
+*   **Template Engine** : Copie de structures boilerplate (Vite, Next, React Native) avec remplacement de variables.
+*   **Pilotage Mobile** :
+    1. L'utilisateur lance `/stack` sur le mobile.
+    2. Le Gateway renvoie la liste des templates disponibles.
+    3. L'utilisateur configure le nom et les options.
+    4. Le service exécute la création sur le PC distant.
+
+---
+
+## 5. Plan de Travail par Étapes (Gantt-Style)
+
+| Semaine | Focus | Livrables |
+| :--- | :--- | :--- |
+| **S1** | **Backend Core** | Gateway avec JWT, Socket.io et OpenClawService (OpenAI/DeepSeek). |
+| **S2** | **Mobile UI** | Intégration NativeWind, TerminalBox, ChatInput et navigation. |
+| **S3** | **Services System** | ProjectManager (Nuclear Wizard) et Tunnel ngrok automatisé. |
+| **S4** | **Intégration & QA** | Tests de streaming, connexion 4G, exécution de Skills MCP. |
+
+---
+
+## 6. Recommandations de Sécurité Senior
+*   **Rotation des Tokens** : Implémenter un Refresh Token stocké dans le Keychain sécurisé du mobile.
+*   **Validation de Payload** : Utiliser `Zod` pour valider toutes les entrées WebSocket.
+*   **Encryption** : Forcer le tunnel ngrok en HTTPS uniquement.

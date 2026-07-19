@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "."],
+      "env": {
+        "MCP_ALLOWED_PATHS": "./src:./public:./config:./.mcp",
+        "MCP_READ_ONLY": "false"
+      }
+    },
+    "canvas-processor": {
+      "command": "node",
+      "args": ["./src/substation/canvas-processor.js", "--mcp"],
+      "env": {
+        "NODE_ENV": "development",
+        "MAX_CANVAS_SIZE": "1000",
+        "MEMORY_LIMIT_MB": "10"
+      }
+    },
+    "component-generator": {
+      "command": "node",
+      "args": ["./src/gateway/component-factory.js", "--mcp"],
+      "env": {
+        "NODE_ENV": "development",
+        "BROWSER_TARGETS": "chrome>=90,firefox>=88,safari>=14"
+      }
+    },
+    "style-engine": {
+      "command": "node",
+      "args": ["./src/gateway/style-engine.js", "--mcp"],
+      "env": {
+        "NODE_ENV": "development",
+        "PIXEL_PRECISION": "1",
+        "CSS_OPTIMIZATION": "true"
+      }
+    }
+  }
+}

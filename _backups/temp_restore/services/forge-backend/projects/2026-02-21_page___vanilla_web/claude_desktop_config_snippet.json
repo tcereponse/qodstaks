@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "tiger-ia-filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "/path/to/tiger-ia-project"],
+      "env": {}
+    },
+    "tiger-ia-postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/tiger_ia"],
+      "env": {
+        "PGPASSWORD": "your_password_here"
+      }
+    },
+    "tiger-ia-web-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"],
+      "env": {
+        "SERPER_API_KEY": "your_serper_api_key_here"
+      }
+    }
+  }
+}

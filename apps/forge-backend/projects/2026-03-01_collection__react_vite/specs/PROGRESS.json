@@ -1,0 +1,175 @@
+{
+  "project": "collection",
+  "generatedAt": "2026-03-01T19:56:42.614Z",
+  "forgeVersion": "2.0.0",
+  "completionPercent": 0,
+  "totalTasks": 26,
+  "completedTasks": 0,
+  "phases": {
+    "phase_1": {
+      "total": 6,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P1-T1",
+          "title": "Initialize Monorepo Structure",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T2",
+          "title": "Setup Core Shared Types",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T3",
+          "title": "Setup UI Component Library",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T4",
+          "title": "Setup Canvas Engine Core",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T5",
+          "title": "Setup Widget SDK Foundation",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T6",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_2": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P2-T1",
+          "title": "Implement Central Controller (Level 1)",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T2",
+          "title": "Implement Transmission Network (Level 2)",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T3",
+          "title": "Implement Substation Business Logic (Level 3)",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T4",
+          "title": "Implement Industrial Supply Data Layer (Level 4)",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_3": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P3-T1",
+          "title": "Setup Web App (React/Vite)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T2",
+          "title": "Integrate Canvas Engine into Web App",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T3",
+          "title": "Implement Core E-Commerce Pages (Home, Catalog, Product)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T4",
+          "title": "Implement User & Cart Functionality",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_4": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P4-T1",
+          "title": "Setup Admin Dashboard App",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T2",
+          "title": "Implement Admin Authentication & RBAC",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T3",
+          "title": "Build Product & Inventory Management UI",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T4",
+          "title": "Build Order & User Management UI",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_5": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P5-T1",
+          "title": "Integrate Payment Processing (Stripe)",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T2",
+          "title": "Implement Real-time Features (Chat, Updates)",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T3",
+          "title": "Configure Media Processing & Storage",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T4",
+          "title": "Setup Monitoring & Deployment Config",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    }
+  }
+}

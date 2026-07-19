@@ -1,0 +1,42 @@
+name: tenant_widget_sdk_generator
+description: Generates and serves a tenant-specific, scoped JavaScript SDK for embedding audit dashboard widgets into external client systems. SDK handles authentication, real-time data fetching, and renders isolated UI components.
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility: ["React", "Vite", "Rollup", "JWT"]
+inputs:
+  - name: tenant_id
+    type: string
+    description: Tenant identifier to generate a scoped SDK for
+    required: true
+  - name: widget_types
+    type: array
+    description: Array of widget types to include (e.g., ['radiation_chart', 'compliance_status', 'live_alerts'])
+    required: false
+    default: ['all']
+outputs:
+  - name: sdk_script_url
+    type: string
+    description: Public CDN URL for the generated tenant-scoped SDK JavaScript file
+  - name: embed_code_snippet
+    type: string
+    description: HTML/JS snippet for the tenant to embed in their site
+behavior:
+  - step: Validate tenant and SDK feature access
+    action: Check `Tenant` model for `widgetSdkEnabled` flag and active subscription
+    file: apps/api/src/prisma/schema.prisma
+  - step: Generate tenant-specific API client
+    action: Create a JS module that includes a pre-configured JWT for tenant public API access, scoped to widget endpoints
+    file: apps/api/src/modules/widget-sdk/sdk.service.ts
+  - step: Bundle selected widget components
+    action: Use Vite/Rollup to tree-shake and bundle only the React components specified in `widget_types` from `apps/web/src/components/widgets/`
+  - step: Inject tenant context and configuration
+    action: Embed `tenantId`, `apiBaseUrl`, and theme config into the bundled SDK as constants
+  - step: Upload to R2 storage
+    action: Upload minified JS bundle to R2 bucket with path `sdks/{tenant_id}/widget-sdk-v{version}.js`, set public read access
+    file: apps/api/src/modules/widget-sdk/sdk.controller.ts
+  - step: Generate embed code snippet
+    action: Create HTML script tag and div placeholder with initialization call using tenant's public key
+  - step: type: mcp_tool_call
+    tool: mcp__deployment__upload_asset
+    params:
+      path

@@ -1,0 +1,46 @@
+name: Audio Processing Pipeline
+version: 1.0.0
+description: Level 3 Substation module handling the 'Audio-native' feature. Manages the flow from audio recording upload to transcribed text displayed in the chat.
+metadata:
+  author: Media Processing Team
+  architecture_level: 3
+  primary_technology: TypeScript, Convex Storage, FFmpeg/WASM, Speech-to-Text API
+inputs:
+  - name: audio_file_reference
+    type: object
+    description: A reference to an uploaded audio file in Convex Storage, including storageId and metadata (format, size).
+    required: true
+  - name: conversation_context
+    type: object
+    description: The conversationId and metadata needed to associate the transcription with the correct chat.
+    required: true
+outputs:
+  - name: transcribed_text
+    type: object
+    description: The transcribed text from the audio, formatted as a chat message ready for insertion.
+  - name: processing_status
+    type: object
+    description: Status update for the UI (e.g., 'uploading', 'transcribing', 'complete', 'error').
+  - name: clean_up_signal
+    type: object
+    description: Instruction to delete the temporary audio file from storage after successful processing.
+behavior:
+  - step: 1
+    action: Validate the audio file format and size. Update processing_status to 'validating'.
+  - step: 2
+    action: If necessary, convert audio to a standard format (e.g., WAV/MP3) using a serverless function or WASM module. Update processing_status to 'converting'.
+  - step: 3
+    action: Send the processed audio file to a Speech-to-Text API (e.g., OpenAI Whisper, Google Speech) via a Convex Action. Update processing_status to 'transcribing'.
+  - step: 4
+    action: Receive the transcription result. Format it into a message object with speaker labels if supported.
+  - step: 5
+    action: Insert the transcribed_text message into the conversation in the Convex database.
+  - step: 6
+    action: Emit a real-time event via the Level 2 EventBus to update the chat UI for all participants.
+  - step: 7
+    action: Send the clean_up_signal to delete the source audio file from storage. Update processing_status to 'complete'.
+safety_guidelines:
+  - Audio files must be streamed/processed in chunks to avoid memory issues with large files.
+  - Implement strict timeouts for each processing step (conversion, transcription).
+  - All temporary files must be guaranteed deletion, even on pipeline failure.
+  - Consider privacy regulations; audio containing sensitive information should have its storage lifecycle clearly defined and minimized.

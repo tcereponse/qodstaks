@@ -1,0 +1,80 @@
+name: implementation_planner
+description: >
+  Transform the Implementation Plan into an actionable backlog of tasks.
+metadata:
+  source_spec: "SKILLS_MAP.md"
+  version: 1.0.0
+  domain: planning
+  created_at: "2026-02-18T01:24:33.474Z"
+inputs:
+  - name: current_phase
+    description: >
+      The phase identifier or name to execute (e.g., \"Phase 1\", \"Foundation\").
+    type: string
+    required: true
+
+  - name: horizon
+    description: >
+      Time horizon for the tasks (e.g., \"1-2 weeks\").
+    type: string
+    required: false
+
+  - name: filter_domain
+    description: >
+      Filter tasks by specific domain.
+    type: string
+    required: false
+    enum:
+      - project
+      - asset
+      - scene
+      - gameplay
+      - quality
+      - skills
+
+outputs:
+  - name: tasks
+    description: >
+      List of atomic tasks ready for execution.
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        domain:
+          type: string
+        dependencies:
+          type: array
+          items:
+              type: string
+        acceptance_criteria:
+          type: string
+
+  - name: milestones
+    description: >
+      Key milestones targeted by this set of tasks.
+    type: array
+    items:
+      type: string
+
+  - name: summary
+    description: >
+      Executive summary of the generated backlog.
+    type: string
+
+behavior: |
+  1. Read the "Phases" and "Tasks" sections of SKILLS_MAP.md (located in specs/).
+  2. Filter content to match `current_phase`.
+  3. If `horizon` or `filter_domain` are provided, further refine the selection.
+  4. For each identified item, generate a structured task object:
+     - Extract explicitly defined dependencies.
+     - Formulate clear Acceptance Criteria based on the "Definition of Done" in the plan.
+  5. Compile the `summary` indicating total task count and critical path items.
+safety_guidelines: |
+  - Do not hallucinate tasks not present in the plan unless they are strictly necessary prerequisites (e.g., install dependencies).
+  - Prioritize Critical Path items found in the plan.

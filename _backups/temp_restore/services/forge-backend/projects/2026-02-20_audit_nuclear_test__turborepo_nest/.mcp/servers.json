@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "."],
+      "env": {}
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://user:pass@localhost:5432/nuclear_audit"],
+      "env": {
+        "PGPASSWORD": "pass"
+      }
+    },
+    "web-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"],
+      "env": {
+        "BING_SEARCH_API_KEY": "${BING_SEARCH_API_KEY}"
+      }
+    },
+    "github": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-github", "--token", "${GITHUB_TOKEN}"],
+      "env": {}
+    },
+    "redis": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-redis", "redis://localhost:6379"],
+      "env": {}
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "chatsaas-filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "/path/to/chatsaas/project"],
+      "env": {}
+    },
+    "chatsaas-database": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/chatsaas"],
+      "env": {
+        "PGPASSWORD": "your_db_password_here"
+      }
+    },
+    "chatsaas-redis": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-redis", "redis://localhost:6379"],
+      "env": {}
+    },
+    "chatsaas-http": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-http"],
+      "env": {}
+    }
+  }
+}

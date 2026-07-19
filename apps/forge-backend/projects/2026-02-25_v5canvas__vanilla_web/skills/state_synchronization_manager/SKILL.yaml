@@ -1,0 +1,73 @@
+name: state_synchronization_manager
+version: "1.0.0"
+description: Manages and synchronizes application state across components with conflict resolution and persistence
+last_tested: "2026-02-25"
+compatibility: ["v5canvas-web", "Proxy API", "IndexedDB", "EventTarget API"]
+metadata:
+  category: state_management
+  complexity: high
+  atomic: false
+inputs:
+  - name: state_mutation
+    type: object
+    description: Desired state change with path and value
+    required: true
+  - name: mutation_source
+    type: string
+    description: Source component ID triggering the mutation
+    required: true
+  - name: conflict_strategy
+    type: string
+    enum: [last_write_wins, merge, custom, reject]
+    default: merge
+    description: Strategy for resolving state conflicts
+outputs:
+  - name: synchronized_state
+    type: object
+    description: New synchronized state after mutation
+  - name: conflict_resolutions
+    type: array
+    description: Array of conflicts resolved during synchronization
+  - name: affected_components
+    type: array
+    description: Components notified of state changes
+behavior:
+  - step: Validate state mutation
+    description: Check if mutation is allowed and valid
+    file: src/substation/validation-engine.js
+    function: validateStateMutation
+  - step: Check for conflicts
+    description: Detect concurrent state modifications
+    file: src/transmission/state-synchronizer.js
+    function: detectConflicts
+  - step: Apply conflict resolution
+    description: Resolve conflicts based on strategy
+    file: src/transmission/state-synchronizer.js
+    function: resolveConflicts
+  - step: Apply state mutation
+    description: Update the global state object
+    file: src/enduser/ui-state.js
+    function: applyMutation
+  - step: Notify subscribers
+    description: Notify all components subscribed to changed state
+    file: src/transmission/event-bus.js
+    function: notifySubscribers
+  - step: Persist if needed
+    description: Persist state to session storage if configured
+    file: src/microgrid/session-manager.js
+    function: persistState
+  - step: Update component registry
+    description: Update component states in registry
+    file: src/microgrid/component-registry.js
+    function: updateComponentStates
+  - type: mcp_tool_call
+    tool: mcp__state__synchronize
+    params:
+      current_state: "$current_state"
+      mutation: "$state_mutation"
+      conflict_strategy: "$conflict_strategy"
+      sources: ["$mutation_source"]
+test_scenarios:
+  happy_path:
+    - Simple state update with no conflicts
+    - N

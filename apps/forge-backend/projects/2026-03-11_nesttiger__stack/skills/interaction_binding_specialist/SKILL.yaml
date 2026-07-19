@@ -1,0 +1,139 @@
+name: Interaction Binding Specialist
+description: Creates seamless bindings between Canvas/UI elements and InteractionProvider with sub-100ms response guarantee
+version: "1.0.0"
+last_tested: "2026-03-11"
+compatibility:
+  - React Context API
+  - TypeScript Interfaces
+  - Pointer Events API
+  - HeroUI Components
+inputs:
+  - name: interactionEngine
+    type: InteractionEngine
+    description: The interaction provider instance
+    required: true
+  - name: canvasElements
+    type: CanvasElement[]
+    description: Array of canvas elements to bind interactions to
+    required: true
+  - name: uiComponents
+    type: Record<string, React.ComponentType>
+    description: HeroUI components requiring interaction binding
+    required: true
+outputs:
+  - name: boundCanvas
+    type: CanvasElement[]
+    description: Canvas elements with attached interaction handlers
+  - name: boundUIComponents
+    type: Record<string, React.ComponentType>
+    description: UI components wrapped with interaction handlers
+  - name: latencyMetrics
+    type: object
+    description: Performance metrics for interaction response times
+behavior:
+  - step: Parse CanvasElement contracts for interaction definitions
+    action: Extract onClick, onHover handlers and map to InteractionEngine methods
+    file: src/Level5_EndUser/contexts/InteractionProvider.tsx
+  - step: Implement high-performance event delegation for canvas
+    action: Use single event listener on canvas with hit testing
+    file: src/Level5_EndUser/components/WelcomeCanvas.tsx
+  - step: Wrap HeroUI components with interaction handlers
+    action: Create HOC that injects InteractionEngine methods as props
+    file: src/Level5_EndUser/components/ui/InteractiveButton.tsx
+  - step: Measure and enforce sub-100ms response time
+    action: Implement performance.mark() and performance.measure() for interactions
+    file: src/Level5_EndUser/utils/interactionPerformance.ts
+  - step: Create visual feedback system for interactions
+    action: Implement CSS transitions and canvas highlight effects
+    file: src/Level5_EndUser/styles/interactionEffects.css
+  - type: mcp_tool_call
+    tool: mcp__file_system__write_file
+    params:
+      path: "src/Level5_EndUser/hooks/useInteractionBinding.ts"
+      content: |
+        import { useEffect, useRef } from 'react';
+        import type { InteractionEngine, CanvasElement } from '../types';
+        
+        export function useInteractionBinding(
+          canvasRef: React.RefObject<HTMLCanvasElement>,
+          interactionEngine: InteractionEngine,
+          elements: CanvasElement[]
+        ) {
+          const lastInteractionTime = useRef<number>(0);
+          
+          useEffect(() => {
+            const canvas = canvasRef.current;
+            if (!canvas) return;
+        
+            const handleInteraction = (event: MouseEvent | TouchEvent) => {
+              const startTime = performance.now();
+              const rect = canvas.getBoundingClientRect();
+              const x = (event as MouseEvent).clientX - rect.left;
+              const y = (event as MouseEvent).clientY - rect.top;
+        
+              // Find clicked element
+              const clickedElement = elements.find(element => {
+                // Simple hit testing logic
+                return (
+                  x >= element.props.x &&
+                  x <= element.props.x + (element.props.width || 0) &&
+                  y >= element.props.y &&
+                  y <= element.props.y + (element.props.height || 0)
+                );
+              });
+        
+              if (clickedElement?.interaction?.onClick) {
+                const method = clickedElement.interaction.onClick as keyof InteractionEngine;
+                const args = clickedElement.interaction.onClickArgs || [];
+                
+                // Execute with performance tracking
+                performance.mark(`interaction_start_${method}`);
+                (interactionEngine[method] as Function)(...args);
+                performance.mark(`interaction_end_${method}`);
+                
+                const duration = performance.measure(
+                  `interaction_${method}`,
+                  `interaction_start_${method}`,
+                  `interaction_end_${method}`
+                ).duration;
+                
+                if (duration > 100) {
+                  console.warn(`Interaction ${method} took ${duration.toFixed(2)}ms`);
+                }
+                
+                lastInteractionTime.current = startTime;
+              }
+            };
+        
+            canvas.addEventListener('click', handleInteraction);
+            return () => canvas.removeEventListener('click', handleInteraction);
+          }, [canvasRef, interactionEngine, elements]);
+        }
+test_scenarios:
+  - name: Happy Path - Button Click with Immediate Feedback
+    steps:
+      - Click HeroUI button
+      - Visual feedback starts within 16ms (one frame)
+      - InteractionEngine.openUrl called with correct URL
+      - Total latency < 100ms
+  - name: Edge Case - Rapid Successive Interactions
+    steps:
+      - Multiple clicks within 200ms
+      - No event queue overflow
+      - Each interaction processed independently
+      - Visual feedback remains smooth
+  - name: Error Case - Missing Interaction Engine
+    steps:
+      - Graceful degradation to console warnings
+      - UI remains functional
+      - Canvas interactions disabled with user notification
+error_handling:
+  BindingError: "Fall back to default browser behaviors and log detailed error"
+  LatencyExceeded: "Queue interaction and show loading indicator, then execute"
+  MissingInteractionMethod: "Use default implementation and warn in development mode"
+safety_guidelines:
+  - Always debounce rapid successive interactions to prevent UI flooding
+  - Implement circuit breaker pattern for failed interactions
+  - Validate all InteractionEngine method calls exist before execution
+  - Use passive event listeners for scroll/touch interactions
+  - Provide accessible fallbacks for keyboard navigation

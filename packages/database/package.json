@@ -1,0 +1,6 @@
+﻿{
+  "name": "@qodstaks/database",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Database schemas and migrations for Qodstaks"
+}

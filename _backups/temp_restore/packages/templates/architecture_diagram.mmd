@@ -1,0 +1,64 @@
+graph TB
+    subgraph "Mobile Environment (React Native / Expo)"
+        A[Mobile App]
+        subgraph "Mobile Internals"
+            A1[Zustand Store]
+            A2[TigerClient WS]
+            A3[NativeWind UI]
+        end
+        A --> A1
+        A --> A2
+        A --> A3
+    end
+
+    subgraph "Network Layer"
+        N1[Local WiFi]
+        N2[ngrok Tunnel / Internet]
+    end
+
+    subgraph "PC Environment (Node.js Gateway)"
+        G[QOD Gateway]
+        subgraph "Gateway Core"
+            G1[Express API]
+            G2[Socket.io Server]
+            G3[JWT Auth Middleware]
+        end
+        G --> G1
+        G --> G2
+        G --> G3
+    end
+
+    subgraph "Services & Data"
+        S1[OpenClaw Service]
+        S2[Project Manager]
+        S3[Skills Manager]
+        DB[(Prisma / SQLite)]
+    end
+
+    subgraph "External Skills (MCP)"
+        SK1[YouTube Skill]
+        SK2[WhatsApp Skill]
+        SK3[Windows Commands]
+    end
+
+    %% Connections
+    A2 <--> N1 <--> G2
+    A2 <--> N2 <--> G2
+    
+    G1 <--> S1
+    G1 <--> S2
+    G2 <--> S1
+    G2 <--> S3
+    
+    S2 <--> DB
+    S3 <--> SK1
+    S3 <--> SK2
+    S3 <--> SK3
+
+    %% Styling
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style G fill:#bbf,stroke:#333,stroke-width:2px
+    style DB fill:#dfd,stroke:#333,stroke-width:2px
+    style S1 fill:#ffd,stroke:#333
+    style S2 fill:#ffd,stroke:#333
+    style S3 fill:#ffd,stroke:#333

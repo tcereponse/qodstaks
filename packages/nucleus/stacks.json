@@ -1,0 +1,934 @@
+[
+    {
+        "id": "vite-heroui-canvas",
+        "label": "React Vite + HeroUI + Canvas Engine",
+        "icon": "🎨",
+        "desc": "Canvas-to-Code Premium UI",
+        "category": "web",
+        "isComplex": true,
+        "techStack": {
+            "framework": "React 18",
+            "bundler": "Vite 5",
+            "language": "TypeScript",
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react"
+        },
+        "designSystem": {
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "src/Level5_EndUser/{App.tsx,main.tsx,index.css}, src/Level5_EndUser/engine/bindings/InteractionProvider.tsx, vite.config.ts, index.html",
+        "complexArch": "src/Level5_EndUser/{engine/bindings/InteractionProvider.tsx, components/canvas/CanvasRenderer.tsx, components/shared/, App.tsx, main.tsx, index.css}, src/Level3_Substation/logic/, src/Level2_TransmissionNetwork/api/, src/Level4_IndustrialSupply/store/, index.html, vite.config.ts, tailwind.config.js, postcss.config.js, tsconfig.json",
+        "nuclearDirectives": [
+            "HeroUIProvider wraps the entire app in main.tsx",
+            "All buttons use <Button variant='shadow|ghost'> with ripple effect",
+            "All cards use <Card isBlurred> (glassmorphism)",
+            "Canvas JSON spec → CanvasRenderer → HeroUI components",
+            "Interactions (onClick, onMount) → InteractionEngine (openUrl, navigate, showNotification)",
+            "Dark theme by default: bg-background text-foreground",
+            "framer-motion whileHover + whileTap on all interactive elements",
+            "lucide-react for all icons"
+        ],
+        "recommendedSkills": [
+            "frontend-design",
+            "canvas-design",
+            "composition-patterns"
+        ]
+    },
+    {
+        "id": "react-vite",
+        "label": "React (Vite)",
+        "icon": "⚛️",
+        "desc": "Fast Modern React",
+        "category": "web",
+        "isComplex": true,
+        "techStack": {
+            "framework": "React 18",
+            "bundler": "Vite 5",
+            "language": "TypeScript",
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react"
+        },
+        "designSystem": {
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "src/Level5_EndUser/{App.tsx,main.tsx,index.css}, index.html, vite.config.ts, package.json",
+        "complexArch": "src/Level5_EndUser/{app/{router.tsx,store/}, components/shared/, App.tsx, main.tsx, index.css, engine/bindings/InteractionProvider.tsx, components/canvas/CanvasRenderer.tsx}, src/Level3_Substation/features/{auth,dashboard}/, src/Level2_TransmissionNetwork/api/, src/Level4_IndustrialSupply/shared/, index.html, vite.config.ts, tailwind.config.ts, tsconfig.json",
+        "nuclearDirectives": [
+            "HeroUIProvider wraps the entire app",
+            "framer-motion for all page transitions and micro-animations",
+            "Canvas JSON spec → CanvasRenderer → HeroUI components",
+            "InteractionEngine handles all canvas interactions",
+            "Dark theme enforced via class='dark' on <html>"
+        ],
+        "recommendedSkills": [
+            "frontend-design",
+            "composition-patterns",
+            "webapp-testing"
+        ]
+    },
+    {
+        "id": "nextjs",
+        "label": "Next.js (App Router)",
+        "icon": "▲",
+        "desc": "React Framework SSR/SSG",
+        "category": "fullstack",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Next.js 14",
+            "language": "TypeScript",
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "orm": "Prisma / Drizzle",
+            "auth": "NextAuth.js / Clerk"
+        },
+        "designSystem": {
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "src/Level5_EndUser/app/{page.tsx,layout.tsx,globals.css}, src/Level5_EndUser/components/, src/Level3_Substation/lib/, next.config.ts",
+        "complexArch": "src/Level5_EndUser/app/{(auth)/{login,register}/page.tsx, (dashboard)/{page.tsx,layout.tsx}, globals.css, layout.tsx, components/{shared/,forms/,layout/, canvas/CanvasRenderer.tsx}, engine/bindings/InteractionProvider.tsx}, src/Level2_TransmissionNetwork/api/{auth,data}/route.ts, src/Level3_Substation/lib/{db.ts,auth.ts,utils.ts}, src/Level3_Substation/hooks/, src/Level3_Substation/types/, next.config.ts, tailwind.config.ts, tsconfig.json",
+        "nuclearDirectives": [
+            "HeroUIProvider in root layout.tsx with ThemeProvider",
+            "All server components use async/await for data fetching",
+            "Client components marked with 'use client' directive",
+            "Canvas JSON spec → CanvasRenderer (client component) → HeroUI",
+            "API routes use Next.js Route Handlers (not pages/api)",
+            "framer-motion for page transitions using AnimatePresence",
+            "Dark mode via next-themes + HeroUI"
+        ],
+        "recommendedSkills": [
+            "frontend-design",
+            "composition-patterns",
+            "webapp-testing",
+            "react-best-practices"
+        ]
+    },
+    {
+        "id": "expostack",
+        "label": "ExpoStack (Hono + tRPC)",
+        "icon": "📦",
+        "desc": "Fullstack App & Backend",
+        "category": "monorepo",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Expo (React Native)",
+            "bundler": "Metro",
+            "language": "TypeScript",
+            "ui": "@heroui/react (web) / NativeWind (mobile)",
+            "animation": "framer-motion (web) / react-native-reanimated (mobile)",
+            "styling": "NativeWind (Tailwind for RN)",
+            "icons": "lucide-react-native",
+            "backend": "Hono",
+            "api": "tRPC",
+            "orm": "Drizzle ORM",
+            "db": "PostgreSQL / SQLite"
+        },
+        "designSystem": {
+            "ui": "@heroui/react (web) / NativeWind (mobile)",
+            "animation": "framer-motion (web) / react-native-reanimated (mobile)",
+            "styling": "NativeWind",
+            "icons": "lucide-react-native",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "app/(tabs)/, server/, drizzle/schema.ts, shared/, turbo.json, package.json",
+        "complexArch": "apps/mobile/{app/{(tabs)/,_layout.tsx,(auth)/}, components/{ui/,canvas/CanvasRenderer.tsx}, engine/InteractionProvider.tsx, hooks/, services/, store/}, packages/{backend/src/{routes/,Level1_CentralController/,Level2_TransmissionNetwork/}, database/schema.ts, shared/types.ts}, turbo.json",
+        "nuclearDirectives": [
+            "HeroUIProvider in apps/mobile/app/_layout.tsx",
+            "Canvas JSON spec → CanvasRenderer → NativeWind + HeroUI hybrid",
+            "InteractionEngine uses Linking.openURL for openUrl binding",
+            "tRPC router in packages/backend with Hono adapter",
+            "Drizzle ORM for type-safe database access",
+            "NativeWind for Tailwind-style classes in React Native"
+        ],
+        "recommendedSkills": [
+            "react-native-skills",
+            "composition-patterns",
+            "webapp-testing"
+        ]
+    },
+    {
+        "id": "expostack-ai",
+        "label": "ExpoStack AI-Native",
+        "icon": "🤖",
+        "desc": "Optimized for Agents",
+        "category": "monorepo",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Expo (React Native)",
+            "language": "TypeScript",
+            "ui": "@heroui/react (web) / NativeWind (mobile)",
+            "animation": "framer-motion / react-native-reanimated",
+            "styling": "NativeWind",
+            "icons": "lucide-react-native",
+            "backend": "Hono",
+            "ai": "OpenAI / Anthropic / DeepSeek",
+            "vector": "Pinecone / Weaviate"
+        },
+        "designSystem": {
+            "ui": "@heroui/react (web) / NativeWind (mobile)",
+            "animation": "framer-motion",
+            "styling": "NativeWind",
+            "icons": "lucide-react-native",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "app/chat/, server/agents/, shared/schemas/, turbo.json",
+        "complexArch": "apps/mobile/{app/{chat/,orchestration/,_layout.tsx}, components/{canvas/CanvasRenderer.tsx,ui/}, engine/InteractionProvider.tsx}, packages/{backend/src/{agents/,skills/,Level3_Substation/}, shared/prompts.ts, shared/types.ts}, lib/vector-db/, turbo.json",
+        "nuclearDirectives": [
+            "HeroUIProvider in root layout.tsx",
+            "Canvas JSON spec → CanvasRenderer → HeroUI + NativeWind",
+            "AI responses streamed via Server-Sent Events",
+            "Vector DB for semantic memory",
+            "framer-motion for AI response animations (typewriter effect)"
+        ],
+        "recommendedSkills": [
+            "coding-agent",
+            "context-compression",
+            "multi-agent-patterns"
+        ]
+    },
+    {
+        "id": "expostack-realtime",
+        "label": "ExpoStack Real-time",
+        "icon": "⚡",
+        "desc": "Sync & Collaboration",
+        "category": "monorepo",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Expo (React Native)",
+            "language": "TypeScript",
+            "ui": "@heroui/react / NativeWind",
+            "animation": "framer-motion / react-native-reanimated",
+            "realtime": "Socket.IO",
+            "cache": "Redis",
+            "icons": "lucide-react-native"
+        },
+        "designSystem": {
+            "ui": "@heroui/react / NativeWind",
+            "animation": "framer-motion",
+            "styling": "NativeWind",
+            "icons": "lucide-react-native",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "app/rooms/, server/websockets/, shared/events/, turbo.json",
+        "complexArch": "apps/mobile/{app/{rooms/,multiplayer/,_layout.tsx}, components/{canvas/CanvasRenderer.tsx,ui/}, engine/InteractionProvider.tsx}, packages/{backend/src/{ws-handlers/,state-manager/,Level2_TransmissionNetwork/}, shared/sync-protocol.ts}, turbo.json",
+        "nuclearDirectives": [
+            "HeroUIProvider in root layout",
+            "Socket.IO for real-time events",
+            "Canvas changes broadcasted as CRDT operations",
+            "framer-motion for live cursor animations and presence indicators"
+        ],
+        "recommendedSkills": [
+            "react-native-skills",
+            "composition-patterns"
+        ]
+    },
+    {
+        "id": "expostack-offline",
+        "label": "ExpoStack Offline-First",
+        "icon": "📶",
+        "desc": "Local Database Sync",
+        "category": "monorepo",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Expo (React Native)",
+            "language": "TypeScript",
+            "ui": "@heroui/react / NativeWind",
+            "animation": "framer-motion",
+            "db": "SQLite (Expo SQLite)",
+            "sync": "Background Sync API",
+            "icons": "lucide-react-native"
+        },
+        "designSystem": {
+            "ui": "@heroui/react / NativeWind",
+            "animation": "framer-motion",
+            "styling": "NativeWind",
+            "icons": "lucide-react-native",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "app/db-local/, server/sync-api/, shared/models/, turbo.json",
+        "complexArch": "apps/mobile/{app/{(tabs)/,_layout.tsx}, components/{canvas/CanvasRenderer.tsx,ui/}, engine/InteractionProvider.tsx, storage/sqlite/}, packages/{backend/src/{replication-log/,conflict-resolver/}, shared/schema.ts}, turbo.json",
+        "nuclearDirectives": [
+            "HeroUIProvider in root layout",
+            "SQLite as primary local store (expo-sqlite)",
+            "Background sync queue for offline operations",
+            "Canvas operations queued and synced when online"
+        ],
+        "recommendedSkills": [
+            "react-native-skills",
+            "context-compression"
+        ]
+    },
+    {
+        "id": "turborepo-nest",
+        "label": "Turborepo (Next + Nest)",
+        "icon": "🏗️",
+        "desc": "Monorepo Fullstack",
+        "category": "monorepo",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Next.js 14 (web) + NestJS (api)",
+            "language": "TypeScript",
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "orm": "Prisma / Drizzle",
+            "bundler": "Turbo 2"
+        },
+        "designSystem": {
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "apps/{web/,api/}, packages/{ui/,database/}, turbo.json, pnpm-workspace.yaml",
+        "complexArch": "apps/{web/src/{app/,components/{canvas/CanvasRenderer.tsx,ui/}, engine/InteractionProvider.tsx}, api/src/{modules/,shared/}}, packages/{ui/src/, config/tsconfig/, database/{schema.ts,migrations/}}, turbo.json, pnpm-workspace.yaml",
+        "nuclearDirectives": [
+            "HeroUIProvider in apps/web/src/app/layout.tsx",
+            "NestJS modules for business logic (auth, canvas, users)",
+            "Prisma/Drizzle schema in packages/database",
+            "Canvas JSON spec → CanvasRenderer → HeroUI in web app",
+            "framer-motion for page transitions"
+        ],
+        "recommendedSkills": [
+            "project-development",
+            "composition-patterns",
+            "webapp-testing"
+        ]
+    },
+    {
+        "id": "turborepo-python",
+        "label": "Turborepo (Next + Python)",
+        "icon": "🏗️",
+        "desc": "Monorepo AI/Data",
+        "category": "monorepo",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Next.js 14 (web) + FastAPI (api)",
+            "language": "TypeScript + Python 3.11",
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "ai": "LangChain / OpenAI",
+            "bundler": "Turbo 2"
+        },
+        "designSystem": {
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "apps/{web/,api/}, services/{worker/}, packages/{shared/,types/}, turbo.json",
+        "complexArch": "apps/{web/src/{app/,components/{canvas/CanvasRenderer.tsx,ui/}, engine/InteractionProvider.tsx}, api/src/{routers/,models/,agents/}}, services/worker/, packages/{shared/,types/,config/}, pyproject.toml, turbo.json",
+        "nuclearDirectives": [
+            "HeroUIProvider in apps/web/src/app/layout.tsx",
+            "FastAPI for Python AI endpoints (/api/v1/)",
+            "Canvas JSON spec → CanvasRenderer → HeroUI in web frontend",
+            "Python workers for AI/data processing",
+            "framer-motion for AI streaming animations"
+        ],
+        "recommendedSkills": [
+            "project-development",
+            "coding-agent",
+            "context-compression"
+        ]
+    },
+    {
+        "id": "t3-stack",
+        "label": "T3 Stack (tRPC)",
+        "icon": "🚀",
+        "desc": "Type-safe Next.js",
+        "category": "monorepo",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Next.js 14",
+            "language": "TypeScript",
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "api": "tRPC",
+            "orm": "Prisma",
+            "auth": "NextAuth.js"
+        },
+        "designSystem": {
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "src/{server/routers/,pages/,styles/}, prisma/schema.prisma, trpc/router.ts",
+        "complexArch": "src/{server/{routers/,trpc.ts,auth.ts,db.ts}, app/{_components/,_trpc/,page.tsx,layout.tsx}, components/{canvas/CanvasRenderer.tsx,ui/}, engine/InteractionProvider.tsx, styles/globals.css}, prisma/{schema.prisma,migrations/}, env.mjs, tailwind.config.ts, tsconfig.json",
+        "nuclearDirectives": [
+            "HeroUIProvider in src/app/layout.tsx",
+            "tRPC for end-to-end type-safe API",
+            "Canvas JSON spec → CanvasRenderer → HeroUI",
+            "NextAuth.js for authentication",
+            "Prisma for database ORM"
+        ],
+        "recommendedSkills": [
+            "project-development",
+            "webapp-testing",
+            "composition-patterns"
+        ]
+    },
+    {
+        "id": "solito",
+        "label": "Solito (Expo + Next)",
+        "icon": "🌌",
+        "desc": "Universal React",
+        "category": "monorepo",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Expo (mobile) + Next.js (web)",
+            "language": "TypeScript",
+            "ui": "@heroui/react (web) / NativeWind (mobile)",
+            "animation": "framer-motion (web) / react-native-reanimated (mobile)",
+            "styling": "NativeWind",
+            "icons": "lucide-react / lucide-react-native",
+            "navigation": "Solito (unified)"
+        },
+        "designSystem": {
+            "ui": "@heroui/react (web) / NativeWind (mobile)",
+            "animation": "framer-motion / react-native-reanimated",
+            "styling": "NativeWind",
+            "icons": "lucide-react / lucide-react-native",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "apps/{next/,expo/}, packages/{app/,ui/}, turbo.json",
+        "complexArch": "apps/{next/src/{pages/,app/}, expo/app/}, packages/{app/{features/,provider/,navigation/}, ui/{components/,theme/}, shared/{canvas/CanvasRenderer.tsx, engine/InteractionProvider.tsx}}, turbo.json",
+        "nuclearDirectives": [
+            "HeroUIProvider in apps/next layout, NativeWind in Expo",
+            "Shared Canvas Engine in packages/shared",
+            "Platform-specific rendering: HeroUI on web, NativeWind on mobile",
+            "framer-motion for web, reanimated for mobile"
+        ],
+        "recommendedSkills": [
+            "react-native-skills",
+            "composition-patterns",
+            "webapp-testing"
+        ]
+    },
+    {
+        "id": "react-native",
+        "label": "React Native (Expo)",
+        "icon": "📱",
+        "desc": "Cross-platform Mobile",
+        "category": "mobile",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Expo (React Native)",
+            "language": "TypeScript",
+            "ui": "NativeWind + HeroUI-inspired components",
+            "animation": "react-native-reanimated + framer-motion (web)",
+            "styling": "NativeWind (Tailwind for RN)",
+            "icons": "lucide-react-native",
+            "navigation": "Expo Router"
+        },
+        "designSystem": {
+            "ui": "NativeWind (Tailwind-based)",
+            "animation": "react-native-reanimated",
+            "styling": "NativeWind",
+            "icons": "lucide-react-native",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "app/{(tabs)/,_layout.tsx}, components/, hooks/, assets/, app.json",
+        "complexArch": "app/{(tabs)/{index,profile,canvas}/page.tsx, (auth)/{login,register}/page.tsx, _layout.tsx}, components/{ui/,forms/,navigation/,canvas/CanvasRenderer.tsx}, engine/InteractionProvider.tsx, hooks/, services/, store/, assets/{images/,fonts/}, app.json, eas.json",
+        "nuclearDirectives": [
+            "Expo Router for file-based navigation",
+            "NativeWind for Tailwind-style classes",
+            "Canvas JSON spec → CanvasRenderer (RN version) → NativeWind components",
+            "InteractionEngine uses Linking.openURL for openUrl",
+            "react-native-reanimated for smooth animations",
+            "lucide-react-native for all icons"
+        ],
+        "recommendedSkills": [
+            "react-native-skills",
+            "composition-patterns",
+            "webapp-testing"
+        ]
+    },
+    {
+        "id": "flutter",
+        "label": "Flutter (Dart)",
+        "icon": "🐦",
+        "desc": "Dart / Skia – Cross Platform",
+        "category": "mobile",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Flutter 3",
+            "language": "Dart",
+            "ui": "Material 3 + custom canvas widgets",
+            "animation": "Flutter Animation / Rive",
+            "styling": "ThemeData (Flutter)",
+            "icons": "Material Icons / Font Awesome Flutter",
+            "state": "Riverpod / Bloc"
+        },
+        "designSystem": {
+            "ui": "Material 3 (FlexColorScheme dark)",
+            "animation": "Flutter Animation",
+            "styling": "ThemeData",
+            "icons": "Material Icons",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "lib/{main.dart,screens/,widgets/}, pubspec.yaml",
+        "complexArch": "lib/{core/{theme/app_theme.dart,router/,di/}, features/{auth,home,canvas}/{data/,domain/,presentation/}, shared/{widgets/,utils/,canvas/canvas_renderer.dart, engine/interaction_engine.dart}}, test/, pubspec.yaml",
+        "nuclearDirectives": [
+            "Dark ThemeData as default via FlexColorScheme.dark()",
+            "Canvas JSON spec → canvas_renderer.dart → Material 3 widgets",
+            "InteractionEngine uses url_launcher for openUrl",
+            "Riverpod for state management",
+            "Rive or Lottie for premium animations"
+        ],
+        "recommendedSkills": [
+            "project-development",
+            "frontend-design"
+        ]
+    },
+    {
+        "id": "swiftui",
+        "label": "iOS (SwiftUI)",
+        "icon": "🍎",
+        "desc": "Natif Apple",
+        "category": "mobile",
+        "isComplex": true,
+        "techStack": {
+            "framework": "SwiftUI",
+            "language": "Swift 5.9",
+            "ui": "SwiftUI native + glassmorphism effects",
+            "animation": "SwiftUI Animation / Combine",
+            "styling": "SwiftUI ViewModifier",
+            "icons": "SF Symbols"
+        },
+        "designSystem": {
+            "ui": "SwiftUI native",
+            "animation": "SwiftUI .animation() / withAnimation",
+            "styling": "ViewModifier + .preferredColorScheme(.dark)",
+            "icons": "SF Symbols",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "Sources/{App.swift,Views/,Models/}, Resources/, Package.swift",
+        "complexArch": "Sources/{App/{AppEntry.swift,Router.swift}, Features/{Auth,Home,Canvas}/{View/,ViewModel/,Model/}, Core/{Network/,Storage/,DI/}, Shared/{Components/,Extensions/, Canvas/CanvasRendererView.swift, Engine/InteractionEngine.swift}}, Tests/, Package.swift",
+        "nuclearDirectives": [
+            ".preferredColorScheme(.dark) on root view",
+            "Canvas JSON spec → CanvasRendererView → SwiftUI",
+            "InteractionEngine uses UIApplication.shared.open for openUrl",
+            "ViewModifier for glassmorphism (.background(.ultraThinMaterial))",
+            "Combine for reactive state management"
+        ],
+        "recommendedSkills": [
+            "project-development",
+            "frontend-design"
+        ]
+    },
+    {
+        "id": "kotlin",
+        "label": "Android (Kotlin)",
+        "icon": "🤖",
+        "desc": "Natif Android",
+        "category": "mobile",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Jetpack Compose",
+            "language": "Kotlin",
+            "ui": "Material 3 (Compose) + glassmorphism",
+            "animation": "Compose Animation",
+            "styling": "MaterialTheme.colorScheme dark",
+            "icons": "Material Icons Extended"
+        },
+        "designSystem": {
+            "ui": "Material 3 (Jetpack Compose)",
+            "animation": "Compose animateXAsState",
+            "styling": "darkColorScheme()",
+            "icons": "Material Icons Extended",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "app/src/main/{java/com/app/{ui,data}, res/, AndroidManifest.xml}, build.gradle.kts",
+        "complexArch": "app/src/main/java/com/app/{core/{di/,network/,db/}, features/{auth,home,canvas}/{ui/CanvasRenderer.kt, data/, domain/}, shared/{ui/,util/, engine/InteractionEngine.kt}}, res/{layout/,drawable/,values/}, AndroidManifest.xml, build.gradle.kts",
+        "nuclearDirectives": [
+            "darkColorScheme() as default MaterialTheme",
+            "Canvas JSON spec → CanvasRenderer (Composable) → Material 3",
+            "InteractionEngine uses Intent(ACTION_VIEW) for openUrl",
+            "Hilt for dependency injection",
+            "Accompanist for glassmorphism blur effects"
+        ],
+        "recommendedSkills": [
+            "project-development",
+            "frontend-design"
+        ]
+    },
+    {
+        "id": "vanilla-web",
+        "label": "HTML/CSS/JS",
+        "icon": "🌐",
+        "desc": "Vanilla Web + Canvas Engine",
+        "category": "web",
+        "isComplex": false,
+        "techStack": {
+            "framework": "Vanilla JS / HTML5",
+            "language": "JavaScript / TypeScript lite",
+            "ui": "Custom CSS + CSS Variables",
+            "animation": "CSS Animations + Web Animations API",
+            "styling": "CSS Custom Properties (glassmorphism)",
+            "icons": "lucide (CDN)"
+        },
+        "designSystem": {
+            "ui": "CSS Custom Properties",
+            "animation": "CSS keyframes + Web Animations API",
+            "styling": "Tailwind CDN or custom vars",
+            "icons": "lucide (CDN)",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "index.html, style.css, script.js",
+        "complexArch": "index.html, assets/{css/{style.css,glassmorphism.css},js/{app.js,interaction-engine.js,canvas-renderer.js},img/}, src/modules/, components/, .prettierrc",
+        "nuclearDirectives": [
+            "Dark background via :root { --bg: #0f172a; }",
+            "Canvas JSON spec → canvas-renderer.js → DOM manipulation",
+            "InteractionEngine: window.open for openUrl, history.pushState for navigate",
+            "Glassmorphism via backdrop-filter: blur()",
+            "lucide via CDN for icons: <script src='https://unpkg.com/lucide'></script>"
+        ],
+        "recommendedSkills": [
+            "frontend-design",
+            "canvas-design"
+        ]
+    },
+    {
+        "id": "astro",
+        "label": "Astro",
+        "icon": "🚀",
+        "desc": "Content-focused Web",
+        "category": "web",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Astro 4",
+            "language": "TypeScript",
+            "ui": "@heroui/react (islands)",
+            "animation": "framer-motion (islands)",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react"
+        },
+        "designSystem": {
+            "ui": "@heroui/react (as React islands)",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "src/{pages/index.astro,components/,layouts/}, public/, astro.config.mjs",
+        "complexArch": "src/{content/,layouts/{Layout.astro,DarkLayout.astro}, components/{ui/,canvas/CanvasRenderer.tsx,}, pages/{index.astro,blog/}, lib/, styles/{global.css}}, public/assets/, engine/InteractionProvider.tsx, astro.config.mjs, tailwind.config.cjs",
+        "nuclearDirectives": [
+            "HeroUIProvider in React island wrapper",
+            "Canvas JSON spec → CanvasRenderer (React island) → HeroUI",
+            "InteractionEngine as client-side module",
+            "Glassmorphism via Tailwind backdrop-blur utilities",
+            "Content collections for structured content"
+        ],
+        "recommendedSkills": [
+            "frontend-design",
+            "canvas-design"
+        ]
+    },
+    {
+        "id": "browser-ext",
+        "label": "Extension Navigateur",
+        "icon": "🧩",
+        "desc": "Manifest V3 (React + HeroUI)",
+        "category": "web",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Manifest V3",
+            "language": "TypeScript",
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "bundler": "Vite (CRXJS)"
+        },
+        "designSystem": {
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "manifest.json, src/{popup/,background/,content/}, vite.config.ts",
+        "complexArch": "src/{background/background.ts, popup/{index.html,App.tsx}, options/{index.html,App.tsx}, content/{content.ts}, shared/{canvas/CanvasRenderer.tsx, engine/InteractionProvider.tsx, ui/}}, manifest.json, vite.config.ts, tailwind.config.ts",
+        "nuclearDirectives": [
+            "HeroUIProvider in popup/App.tsx and options/App.tsx",
+            "Canvas JSON spec → CanvasRenderer → HeroUI in popup",
+            "InteractionEngine uses chrome.tabs.create for openUrl",
+            "Manifest V3: use service workers (background.ts)",
+            "Vite with CRXJS plugin for extension bundling"
+        ],
+        "recommendedSkills": [
+            "frontend-design",
+            "canvas-design"
+        ]
+    },
+    {
+        "id": "streamlit",
+        "label": "Streamlit (AI/Data)",
+        "icon": "📊",
+        "desc": "Data-driven Apps",
+        "category": "api",
+        "isComplex": false,
+        "techStack": {
+            "framework": "Streamlit",
+            "language": "Python 3.11",
+            "ui": "Streamlit native + custom CSS",
+            "animation": "Streamlit native",
+            "styling": "Custom CSS (dark theme)",
+            "icons": "emoji / streamlit icons",
+            "ai": "LangChain / OpenAI"
+        },
+        "designSystem": {
+            "ui": "Streamlit native",
+            "animation": "Streamlit spinner/progress",
+            "styling": "Custom CSS dark via st.markdown",
+            "icons": "Streamlit icons / emoji",
+            "theme": "dark",
+            "glassmorphism": false
+        },
+        "canvasEngine": false,
+        "simpleArch": "app.py, requirements.txt, data/",
+        "complexArch": "pages/{1_Dashboard.py,2_Analytics.py,3_Canvas.py}, scripts/, data/{raw/,processed/}, utils/{canvas_parser.py,interaction_handler.py}, app.py, Dockerfile, requirements.txt",
+        "nuclearDirectives": [
+            "st.set_page_config(layout='wide', page_icon='🎨')",
+            "Custom dark CSS via st.markdown('<style>...',unsafe_allow_html=True)",
+            "Canvas JSON spec parsed in utils/canvas_parser.py",
+            "Interaction bindings handled in utils/interaction_handler.py"
+        ],
+        "recommendedSkills": [
+            "coding-agent",
+            "context-compression"
+        ]
+    },
+    {
+        "id": "game-expostack",
+        "label": "Game ExpoStack (WebGPU)",
+        "icon": "🎮",
+        "desc": "Real-time WebGPU Monorepo",
+        "category": "game",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Expo (mobile) + Vite (web)",
+            "language": "TypeScript",
+            "ui": "@heroui/react (menus/HUD) + WebGPU",
+            "animation": "framer-motion (UI) + WebGPU (game)",
+            "styling": "Tailwind CSS (UI)",
+            "icons": "lucide-react",
+            "physics": "Rapier / Matter.js",
+            "graphics": "WebGPU / Three.js"
+        },
+        "designSystem": {
+            "ui": "@heroui/react (HUD overlays)",
+            "animation": "framer-motion (menus)",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "apps/{web/,mobile/}, packages/{backend/,shared/}, turbo.json",
+        "complexArch": "apps/{web/src/{game/webgpu-canvas.ts,ui/{HUD.tsx,Menu.tsx,components/CanvasRenderer.tsx}}, mobile/app/webgpu-canvas.tsx}, packages/{backend/src/,db/schema.ts,shared/types.ts, engine/InteractionProvider.tsx}, turbo.json, bun.lockb",
+        "nuclearDirectives": [
+            "HeroUIProvider for all game menus and HUD overlays",
+            "WebGPU canvas for game rendering (apps/web/src/game/)",
+            "Canvas JSON spec → CanvasRenderer → HeroUI HUD overlay",
+            "framer-motion for menu transitions and game state animations",
+            "Rapier for physics, connected via WASM"
+        ],
+        "recommendedSkills": [
+            "project-development",
+            "composition-patterns"
+        ]
+    },
+    {
+        "id": "electron",
+        "label": "Electron",
+        "icon": "🖥️",
+        "desc": "Cross-platform Desktop",
+        "category": "desktop",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Electron + React + Vite",
+            "language": "TypeScript",
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "ipc": "Electron IPC (contextBridge)"
+        },
+        "designSystem": {
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "src/{main.ts,preload.ts,renderer/{index.html,App.tsx}}, electron-builder.yml",
+        "complexArch": "src/{main/{ipc/,menu/,updater/,main.ts}, preload/preload.ts, renderer/{app/,components/{canvas/CanvasRenderer.tsx,ui/}, engine/InteractionProvider.tsx, pages/, hooks/, store/}}, electron-builder.yml, forge.config.ts, tailwind.config.ts",
+        "nuclearDirectives": [
+            "HeroUIProvider in renderer/app/layout.tsx",
+            "Canvas JSON spec → CanvasRenderer → HeroUI in renderer",
+            "InteractionEngine uses shell.openExternal for openUrl",
+            "IPC bridge for main↔renderer communication",
+            "framer-motion for window animations and transitions",
+            "Electron Forge or electron-builder for packaging"
+        ],
+        "recommendedSkills": [
+            "project-development",
+            "composition-patterns",
+            "frontend-design"
+        ]
+    },
+    {
+        "id": "tauri",
+        "label": "Tauri (Rust)",
+        "icon": "🛡️",
+        "desc": "Lightweight Desktop (Rust)",
+        "category": "desktop",
+        "isComplex": true,
+        "techStack": {
+            "framework": "Tauri 2 + React + Vite",
+            "language": "TypeScript + Rust",
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "backend": "Rust (Tauri commands)"
+        },
+        "designSystem": {
+            "ui": "@heroui/react",
+            "animation": "framer-motion",
+            "styling": "Tailwind CSS",
+            "icons": "lucide-react",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "src/ (UI React), src-tauri/src/main.rs, src-tauri/Cargo.toml",
+        "complexArch": "src/{components/{canvas/CanvasRenderer.tsx,ui/}, engine/InteractionProvider.tsx, hooks/, styles/{global.css}}, src-tauri/src/{commands/{canvas.rs,files.rs}, models/, main.rs}, src-tauri/{capabilities/,Cargo.toml}, tailwind.config.ts, vite.config.ts",
+        "nuclearDirectives": [
+            "HeroUIProvider in src/App.tsx",
+            "Canvas JSON spec → CanvasRenderer → HeroUI in React frontend",
+            "InteractionEngine uses Tauri's open plugin for openUrl",
+            "Rust commands exposed via invoke() from frontend",
+            "framer-motion for UI animations",
+            "Tauri capabilities for security sandboxing"
+        ],
+        "recommendedSkills": [
+            "project-development",
+            "composition-patterns",
+            "frontend-design"
+        ]
+    },
+    {
+        "id": "enterprise-pentagon",
+        "label": "Enterprise Pentagon (5-Level)",
+        "icon": "🏗️",
+        "desc": "Ultra-Scalable Distributed System",
+        "category": "enterprise",
+        "isComplex": true,
+        "techStack": {
+            "framework": "React Native (Expo) + Hono",
+            "language": "TypeScript",
+            "ui": "@heroui/react (web) / NativeWind (mobile)",
+            "animation": "framer-motion / react-native-reanimated",
+            "styling": "Tailwind CSS / NativeWind",
+            "icons": "lucide-react / lucide-react-native",
+            "realtime": "Socket.IO + Redis",
+            "payments": "Stripe",
+            "orm": "Drizzle ORM",
+            "db": "PostgreSQL + SQLite (offline)",
+            "storage": "Cloudflare R2 / AWS S3",
+            "notifications": "Expo Notifications + Telegram + Discord"
+        },
+        "designSystem": {
+            "ui": "@heroui/react (web) / NativeWind (mobile)",
+            "animation": "framer-motion (web) / react-native-reanimated (mobile)",
+            "styling": "Tailwind CSS / NativeWind",
+            "icons": "lucide-react / lucide-react-native",
+            "theme": "dark",
+            "glassmorphism": true
+        },
+        "canvasEngine": true,
+        "simpleArch": "Level1_Central/, Level2_Transmission/, Level3_Substation/, Level4_Microgrid/, Level5_EndUser/",
+        "complexArch": "src/{Level1_CentralController/{System.ts,AuthGateway.ts,APIGateway.ts,RateLimiter.ts}, Level2_TransmissionNetwork/{WebSocketManager.ts,EventBus.ts,SyncEngine.ts,NotificationHub.ts}, Level3_Substation/{CanvasProcessor.ts,InteractionMapper.ts,PaymentService.ts,AudioTranscriber.ts}, Level4_Microgrid/{DatabaseClient.ts,RedisCache.ts,R2Storage.ts,SQLiteLocal.ts}, Level5_EndUser/{Dashboard.tsx,ComponentLibrary.tsx,canvas/CanvasRenderer.tsx,engine/InteractionProvider.tsx,AnimationController.ts,StateManager.ts}}, apps/{mobile/{app/(tabs)/,_layout.tsx}, admin/src/}, turbo.json, pnpm-workspace.yaml",
+        "nuclearDirectives": [
+            "HeroUIProvider in Level5_EndUser Dashboard and admin app",
+            "Canvas JSON spec → Level3 CanvasProcessor → Level5 CanvasRenderer → HeroUI",
+            "Interaction Engine in Level5_EndUser, binding to Level1 API calls",
+            "Socket.IO managed by Level2_TransmissionNetwork/WebSocketManager.ts",
+            "Stripe in Level3_Substation/PaymentService.ts",
+            "Pentagon architecture: each level communicates only with adjacent levels",
+            "framer-motion for all UI in Level5",
+            "NativeWind + react-native-reanimated for mobile"
+        ],
+        "recommendedSkills": [
+            "project-development",
+            "multi-agent-patterns",
+            "context-compression"
+        ]
+    }
+]

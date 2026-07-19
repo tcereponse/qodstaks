@@ -1,0 +1,61 @@
+name: interaction_engine
+description: Executes the action bindings (navigate, updateStore, showNotification) defined in the Canvas spec when their associated triggers (onClick, onMount) fire in the Level 5 (EndUser) frontend. It acts as the runtime interpreter for making static designs interactive.
+metadata:
+  author: Systems Integration Team
+  category: Frontend Runtime
+  tags: [interactions, bindings, runtime, pentagon-level5]
+version: "1.0.0"
+last_tested: "2026-03-02"
+compatibility: ["React 19+", "Zustand 5.0+", "React Router 7+", "TypeScript 5.5+"]
+inputs:
+  - name: binding_name
+    type: string
+    description: The name of the binding to execute (e.g., 'navigate_to_settings').
+    required: true
+  - name: trigger_context
+    type: object
+    description: Context from the triggering event (e.g., component props, event object, user data).
+    required: false
+  - name: global_store
+    type: object
+    description: Reference to the Zustand global state store for updateStore actions.
+    required: true
+outputs:
+  - name: action_result
+    type: any
+    description: The result of the executed action (e.g., new route, updated store state, notification ID).
+  - name: execution_error
+    type: object
+    description: Error object if the binding execution failed.
+behavior:
+  - step: Look up the binding definition by name from the generated bindings file.
+    file: src/Level5_EndUser/engine/bindings/InteractionEngine.ts::resolveBinding
+  - step: Validate the binding's target and parameters against the current user/tenant permissions.
+    file: src/Level5_EndUser/engine/bindings/InteractionEngine.ts::validatePermission
+  - step: Execute the action based on its type.
+    file: src/Level5_EndUser/engine/bindings/InteractionEngine.ts::executeAction
+    sub_steps:
+      - If type is 'navigate': Call React Router's navigate function with the target route.
+      - If type is 'updateStore': Call the provided Zustand store setter function with the new state.
+      - If type is 'showNotification': Dispatch a notification event to the Level 2 NotificationHub via WebSocket.
+  - step: Log the interaction for analytics (tenant_id, user_id, binding_name, timestamp).
+    file: src/Level5_EndUser/engine/bindings/InteractionEngine.ts::logInteraction
+  - type: mcp_tool_call
+    tool: mcp__server_events__emit
+    params:
+      event_name: "interaction_executed"
+      data:
+        binding: "{{ binding_name }}"
+        tenant_id: "{{ current_tenant_id }}"
+test_scenarios:
+  - happy_path: onClick trigger on a button successfully calls 'updateStore' to toggle a sidebar state.
+  - edge_case: Binding targets a route the user lacks permission for; engine silently ignores the action.
+  - error_case: Binding references a non-existent store slice; engine throws a descriptive error and shows a user-friendly fallback notification.
+error_handling:
+  binding_not_found: Show a console warning and emit a 'binding_missing' analytics event.
+  permission_denied: No action taken; optionally log a security audit event.
+  execution_error: Catch the error, show a user-facing error notification via the NotificationHub, and revert any partial store updates if possible.
+safety_guidelines:
+  - All navigation targets must be pre-defined in the application router; prevent arbitrary URL navigation.
+  - Store updates must be scoped to the tenant's data namespace to prevent cross-tenant state corruption.
+  - Never expose internal error details to the end-user in production.

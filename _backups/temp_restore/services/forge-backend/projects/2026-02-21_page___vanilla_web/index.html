@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiger IA | Bienvenue</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>Tiger <strong>IA</strong></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+                    <li><a href="#apropos">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="cta-button" id="demoBtn">Démo Gratuite</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="accueil">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">L'Intelligence au Service de la <span class="highlight">Précision</span></h1>
+                    <p class="hero-subtitle">Tiger IA combine puissance algorithmique et design intuitif pour transformer vos données en décisions stratégiques.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" id="startBtn">Commencer Maintenant</button>
+                        <button class="btn-secondary">Voir la Vidéo <i class="fas fa-play-circle"></i></button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="visual-placeholder" id="tigerVisual">
+                        <i class="fas fa-chart-network"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="fonctionnalites">
+            <div class="container">
+                <h2 class="section-title">Pourquoi Choisir <span class="highlight">Tiger IA</span> ?</h2>
+                <div class="features-grid" id="featuresContainer">
+                    <!-- Features injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>+99.7%</h3>
+                        <p>Précision des prédictions</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>24/7</h3>
+                        <p>Surveillance automatisée</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>&lt;100ms</h3>
+                        <p>Temps de réponse moyen</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>∞</h3>
+                        <p>Scalabilité horizontale</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-paw"></i>
+                        <span>Tiger <strong>IA</strong></span>
+                    </div>
+                    <p>L'innovation au service de l'excellence.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Ressources</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Restez Informé</h4>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Votre email" id="newsletterInput">
+                        <button class="btn-primary" id="subscribeBtn">S'inscrire</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Tiger IA. Tous droits réservés. Construit avec la méthodologie <strong>Fichtec</strong>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

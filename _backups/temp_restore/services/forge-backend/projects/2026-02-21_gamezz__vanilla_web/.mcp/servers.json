@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "/absolute/path/to/gamezz-project"
+      ]
+    },
+    "sqlite": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-sqlite",
+        "/absolute/path/to/gamezz-project/data/games.db"
+      ]
+    },
+    "web-search": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-web-search"
+      ],
+      "env": {
+        "BING_SEARCH_API_KEY": "${BING_SEARCH_API_KEY}"
+      }
+    }
+  }
+}

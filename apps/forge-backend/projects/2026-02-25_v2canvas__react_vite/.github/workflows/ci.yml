@@ -1,0 +1,84 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./apps/v2canvas-app
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'bun'
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: 'latest'
+
+      - name: Cache dependencies
+        uses: actions/cache@v3
+        id: bun-cache
+        with:
+          path: |
+            ./apps/v2canvas-app/node_modules
+            ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('**/bun.lockb') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run linting (if applicable)
+        run: |
+          if [ -f "package.json" ] && grep -q '"lint"' package.json; then
+            bun run lint
+          else
+            echo "No lint script found in package.json"
+          fi
+
+      - name: Build application
+        run: bun run build
+
+      - name: Run tests
+        run: bun run test
+
+      - name: Upload build artifacts
+        if: success() && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2canvas-build
+          path: ./apps/v2canvas-app/dist
+          retention-days: 7
+
+  deployment-summary:
+    if: success() && github.ref == 'refs/heads/main'
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate deployment summary
+        run: |
+          echo "# 🚀 Deployment Ready" >> $GITHUB_STEP_SUMMARY
+          echo "**Application:** v2canvas-app" >> $GITHUB_STEP_SUMMARY
+          echo "**Status:** ✅ Build and tests passed" >> $GITHUB_STEP_SUMMARY
+          echo "**Trigger:** ${{ github.event_name }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Commit:** ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Timestamp:** $(date -u)" >> $GITHUB_STEP_SUMMARY
+          echo "\nNext steps: Manual deployment or configure automated deployment." >> $GITHUB_STEP_SUMMARY

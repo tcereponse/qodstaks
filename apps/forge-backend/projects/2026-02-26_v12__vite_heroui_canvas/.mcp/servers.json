@@ -1,0 +1,52 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "/"
+      ],
+      "env": {}
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://user:pass@localhost:5432/anti_aveugle_db"
+      ],
+      "env": {}
+    },
+    "web_search": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-web-search"
+      ],
+      "env": {
+        "BING_SEARCH_API_KEY": "${BING_SEARCH_API_KEY}"
+      }
+    },
+    "canvas_engine": {
+      "command": "node",
+      "args": [
+        "./mcp-servers/canvas-engine-server.js"
+      ],
+      "env": {
+        "CANVAS_API_KEY": "${CANVAS_API_KEY}",
+        "STRIPE_SECRET_KEY": "${STRIPE_SECRET_KEY}",
+        "CLOUDFLARE_R2_ACCESS_KEY": "${CLOUDFLARE_R2_ACCESS_KEY}",
+        "CLOUDFLARE_R2_SECRET_KEY": "${CLOUDFLARE_R2_SECRET_KEY}"
+      }
+    },
+    "notification_hub": {
+      "command": "node",
+      "args": [
+        "./mcp-servers/notification-server.js"
+      ],
+      "env": {
+        "TELEGRAM_BOT_TOKEN": "${TELEGRAM_BOT_TOKEN}",
+        "DISCORD_WEBHOOK_URL": "${DISCORD_WEBHOOK_URL}",
+        "EXPO_ACCESS_TOKEN": "${EXPO_ACCESS_TOKEN}"
+      }
+    }
+  }
+}

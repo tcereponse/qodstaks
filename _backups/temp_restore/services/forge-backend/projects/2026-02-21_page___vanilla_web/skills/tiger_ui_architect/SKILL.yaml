@@ -1,0 +1,69 @@
+name: tiger_ui_architect
+description: Orchestrates the visual identity and responsive layout for Tiger IA homepage, implementing the brand's bold aesthetic with strict technical precision. Handles CSS architecture, responsive design patterns, and visual consistency across all viewports.
+metadata:
+  category: frontend
+  complexity: intermediate
+  execution_time: 15-30 minutes
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility:
+  - vanilla-web
+  - html5
+  - css3
+  - modern-browsers
+inputs:
+  - name: brand_guidelines
+    type: object
+    description: Color palette, typography, spacing scale, and visual identity parameters
+    required: true
+  - name: content_structure
+    type: object
+    description: Semantic HTML structure with sections and content hierarchy
+    required: true
+outputs:
+  - name: style_css
+    type: file
+    description: Complete CSS file with responsive design system
+    path: "./public/style.css"
+  - name: design_tokens
+    type: object
+    description: CSS custom properties and design system documentation
+    path: "./docs/design-tokens.md"
+behavior:
+  - type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "./docs/brand-guidelines.json"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "./public/index.html"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "./public/style.css"
+      content: "/* CSS with :root variables, responsive grid, tiger theme */"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "./docs/design-tokens.md"
+      content: "# Design System Documentation"
+test_scenarios:
+  happy_path:
+    - description: "Generate complete CSS with brand colors and responsive breakpoints"
+    - expected: "style.css file with < 100ms critical CSS and mobile-first approach"
+  edge_cases:
+    - description: "Handle ultra-wide monitors (2560px+) and very small mobile devices (320px)"
+    - expected: "Graceful scaling without horizontal scrollbars on mobile"
+  error_cases:
+    - description: "Missing brand guidelines input"
+    - expected: "Fallback to sensible defaults with warning in console"
+error_handling:
+  missing_input: "Use default color palette and log warning to console"
+  css_validation_error: "Run through CSS validator and fix syntax errors"
+  browser_compatibility_issue: "Add vendor prefixes and progressive enhancement"
+safety_guidelines:
+  - "Ensure all interactive elements have sufficient color contrast (WCAG AA)"
+  - "Avoid CSS that causes layout shifts during loading"
+  - "Test with reduced motion preferences in mind"
+  - "Keep CSS specificity low to maintain maintainability"

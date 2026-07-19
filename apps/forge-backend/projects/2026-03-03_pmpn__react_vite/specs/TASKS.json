@@ -1,0 +1,250 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize monorepo structure",
+    "status": "pending",
+    "file_ref": "/package.json & /turbo.json",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Configure shared TypeScript and ESLint",
+    "status": "pending",
+    "file_ref": "/packages/shared/tsconfig.json",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Set up API Gateway service skeleton",
+    "status": "pending",
+    "file_ref": "/services/api-gateway/src/APIGateway.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Set up WebSocket Manager service skeleton",
+    "status": "pending",
+    "file_ref": "/services/websocket-manager/src/WebSocketManager.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Create shared UI component library foundation",
+    "status": "pending",
+    "file_ref": "/packages/ui/package.json",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Initialize frontend app with Vite/React",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/vite.config.ts",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T7",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement API Gateway routing & auth middleware",
+    "status": "pending",
+    "file_ref": "/services/api-gateway/src/AuthGateway.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Implement WebSocket event bus & Redis adapter",
+    "status": "pending",
+    "file_ref": "/services/websocket-manager/src/EventBus.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Set up PostgreSQL client for Payment Service",
+    "status": "pending",
+    "file_ref": "/services/payment-service/src/DatabaseClient.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Implement Stripe payment intent logic",
+    "status": "pending",
+    "file_ref": "/services/payment-service/src/PaymentService.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Create Notification Service with Telegram/Discord clients",
+    "status": "pending",
+    "file_ref": "/services/notification-service/src/NotificationHub.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T6",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Implement Canvas JSON parser and validator",
+    "status": "pending",
+    "file_ref": "/services/canvas-processor/src/CanvasProcessor.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Build Canvas interaction to app logic mapper",
+    "status": "pending",
+    "file_ref": "/services/canvas-processor/src/InteractionMapper.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Set up Cloudflare R2 client for media",
+    "status": "pending",
+    "file_ref": "/services/canvas-processor/src/R2Storage.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Implement audio transcription service (OpenAI)",
+    "status": "pending",
+    "file_ref": "/services/audio-transcriber/src/AudioTranscriber.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Implement Cron Scheduler with BullMQ",
+    "status": "pending",
+    "file_ref": "/services/cron-scheduler/src/CronScheduler.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Build main application layout and routing",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/Dashboard.tsx",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Create reusable HeroUI component library",
+    "status": "pending",
+    "file_ref": "/packages/ui/src/ComponentLibrary.tsx",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Implement Canvas JSON to React renderer",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/CanvasRenderer.tsx",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Build global interaction and state provider",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/InteractionProvider.tsx",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Implement Framer Motion animation controller",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/AnimationController.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Configure Dockerfiles for all services and apps",
+    "status": "pending",
+    "file_ref": "/docker/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Set up CI/CD pipeline configuration",
+    "status": "pending",
+    "file_ref": "/.github/workflows/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Implement comprehensive health check endpoints",
+    "status": "pending",
+    "file_ref": "/services/api-gateway/src/System.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Configure production environment variables",
+    "status": "pending",
+    "file_ref": "/.env.example",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Write end-to-end test suite for core user flow",
+    "status": "pending",
+    "file_ref": "/tests/e2e/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

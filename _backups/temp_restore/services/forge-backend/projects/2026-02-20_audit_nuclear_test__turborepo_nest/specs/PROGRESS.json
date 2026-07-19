@@ -1,0 +1,170 @@
+{
+  "project": "audit_nuclear_test",
+  "generatedAt": "2026-02-20T01:10:11.837Z",
+  "forgeVersion": "2.0.0",
+  "completionPercent": 0,
+  "totalTasks": 25,
+  "completedTasks": 0,
+  "phases": {
+    "phase_1": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P1-T1",
+          "title": "Initialize Turborepo monorepo structure",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T2",
+          "title": "Configure shared TypeScript and ESLint configs",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T3",
+          "title": "Set up PostgreSQL database with Prisma schema",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T4",
+          "title": "Implement core multi-tenancy middleware and filters",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T5",
+          "title": "Configure Docker and Docker Compose for local development",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_2": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P2-T1",
+          "title": "Implement OAuth2 authentication (Google, GitHub, Microsoft)",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T2",
+          "title": "Set up Stripe billing with subscriptions and webhooks",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T3",
+          "title": "Create WebSocket gateway for real-time monitoring",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T4",
+          "title": "Implement notification service (Email, Telegram, Discord)",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T5",
+          "title": "Configure R2/S3 storage for secure file uploads",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_3": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P3-T1",
+          "title": "Set up vector database (PgVector/Weaviate) for RAG",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T2",
+          "title": "Implement RAG service with nuclear domain knowledge base",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T3",
+          "title": "Create AI agent controller and prompt templates",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T4",
+          "title": "Build audio processing module for transcription",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T5",
+          "title": "Implement cron jobs for data maintenance and reports",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_4": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P4-T1",
+          "title": "Build Next.js 14 app with App Router and layout",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T2",
+          "title": "Implement authentication pages and protected routes",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T3",
+          "title": "Create user dashboard with real-time monitoring widgets",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T4",
+          "title": "Build admin interface for client and system management",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T5",
+          "title": "Develop React Widget SDK for external integration",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_5": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P5-T1",
+          "title": "Implement comprehensive audit trail and logging",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T2",
+          "title": "Set up encryption (AES-256) for sensitive data",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T3",
+          "title": "Configure CI/CD pipeline with testing",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T4",
+          "title": "Prepare production deployment configuration",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T5",
+          "title": "Performance optimization and load testing setup",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    }
+  }
+}

@@ -1,0 +1,87 @@
+name: interaction_orchestrator
+description: Centralized manager for handling all Canvas-defined interactions with event delegation and state management
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["React 18+", "Canvas JSON v2", "NextUI 2.x"]
+inputs:
+  - name: component_id
+    type: string
+    description: Unique identifier of the triggering component
+    required: true
+  - name: trigger_type
+    type: string
+    description: Interaction trigger (onClick, onMount, onHover)
+    required: true
+  - name: binding_config
+    type: object
+    description: Binding configuration from Canvas specification
+    required: true
+  - name: event_data
+    type: object
+    description: Original event data (mouse event, etc.)
+    required: false
+outputs:
+  - name: interaction_result
+    type: object
+    description: Result of the interaction execution
+  - name: state_updates
+    type: object
+    description: State changes resulting from interaction
+  - name: navigation_target
+    type: string
+    description: URL for navigation bindings
+behavior:
+  - step: Register component interaction
+    action: Store component handler in InteractionManager registry
+    file: src/events/InteractionManager.js
+  - step: Validate interaction binding
+    action: Check binding type and target validity
+    file: src/events/InteractionManager.js
+  - step: Execute binding logic
+    action: Route to appropriate handler based on binding type
+    file: src/events/InteractionManager.js
+  - step: Update interaction state
+    action: Update component state in InteractionState store
+    file: src/data/InteractionState.js
+  - step: Log interaction for analytics
+    action: Record interaction in InteractionLog
+    file: src/data/InteractionState.js
+  - type: mcp_tool_call
+    tool: mcp__analytics__track_event
+    params:
+      event_name: "canvas_interaction"
+      properties:
+        component_id: "{{component_id}}"
+        trigger_type: "{{trigger_type}}"
+        binding_type: "{{binding_config.binding}}"
+test_scenarios:
+  - scenario: onClick binding to openUrl
+    input:
+      component_id: "btn-1"
+      trigger_type: "onClick"
+      binding_config: {"binding": "openUrl", "target": "https://example.com"}
+    expected_output: Navigation to target URL
+  - scenario: onMount binding to updateState
+    input:
+      component_id: "card-1"
+      trigger_type: "onMount"
+      binding_config: {"binding": "updateState", "target": "visible", "payload": true}
+    expected_output: State update in InteractionState
+  - scenario: Invalid binding type
+    input:
+      component_id: "btn-2"
+      trigger_type: "onClick"
+      binding_config: {"binding": "invalidBinding", "target": "test"}
+    expected_output: Error logged, no action taken
+error_handling:
+  invalid_binding:
+    recovery_action: Log error, emit warning event, continue execution
+  navigation_error:
+    recovery_action: Fallback to showing error modal with retry option
+  state_update_error:
+    recovery_action: Rollback to previous state, notify user
+safety_guidelines:
+  - Validate all URLs before navigation to prevent open redirects
+  - Sanitize payload data in updateState bindings
+  - Implement rate limiting for interaction triggers
+  - Use event delegation to prevent memory leaks

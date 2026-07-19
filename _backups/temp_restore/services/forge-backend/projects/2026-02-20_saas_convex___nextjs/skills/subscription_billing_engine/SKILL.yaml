@@ -1,0 +1,88 @@
+name: subscription_billing_engine
+description: Manages Stripe subscriptions, usage tracking, and tiered pricing
+metadata:
+  category: business_logic
+  complexity: medium
+  requires_payment_apis: true
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility:
+  - convex
+  - nextjs
+  - stripe
+  - react
+inputs:
+  - name: tenant_id
+    type: string
+    description: Tenant/organization identifier
+    required: true
+  - name: action
+    type: enum
+    values: [create_subscription, update_subscription, cancel_subscription, record_usage]
+    description: Billing action to perform
+    required: true
+  - name: subscription_data
+    type: object
+    description: Subscription details (plan, quantity, payment method)
+    required: false
+outputs:
+  - name: subscription_status
+    type: object
+    description: Updated subscription status
+  - name: invoice_url
+    type: string
+    description: URL to generated invoice
+  - name: usage_summary
+    type: object
+    description: Current usage against limits
+behavior:
+  - step: Validate tenant and permissions
+    action: Check tenant exists and has billing access
+    file: convex/tenants/validation.ts
+    function: validateBillingAccess
+  - step: Execute Stripe action
+    action: Call Stripe API based on action type
+    type: mcp_tool_call
+    tool: mcp__stripe__create_subscription
+    params:
+      customer: "{{stripe_customer_id}}"
+      items:
+        - price: "{{price_id}}"
+          quantity: "{{seat_count}}"
+  - step: Update local subscription state
+    action: Sync Stripe data to Convex database
+    file: convex/billing/subscriptions.ts
+    function: updateSubscriptionState
+  - step: Record usage metrics
+    action: Track conversation count, AI tokens, storage usage
+    file: convex/billing/usage.ts
+    function: recordUsage
+  - step: Check limits and enforce
+    action: Verify usage against plan limits
+    file: convex/billing/enforcement.ts
+    function: enforcePlanLimits
+  - step: Trigger notifications
+    action: Send billing-related notifications
+    file: lib/events/handlers/billing.ts
+    function: handleBillingEvent
+test_scenarios:
+  - happy_path: New subscription created successfully
+  - edge_case: Upgrade/downgrade with proration
+  - error_case: Payment method declined
+  - edge_case: Usage exceeds plan limits
+error_handling:
+  stripe_api_error:
+    recovery_action: "Retry with exponential backoff, log detailed error"
+    retry: true
+    max_retries: 3
+  payment_failure:
+    recovery_action: "Update subscription status, notify tenant"
+    retry: false
+  usage_tracking_error:
+    recovery_action: "Estimate usage, flag for manual review"
+    retry: true
+safety_guidelines:
+  - "Never log full Stripe API responses"
+  - "Implement idempotency keys for all Stripe calls"
+  - "Validate webhook signatures"
+  - "Encrypt payment method references"

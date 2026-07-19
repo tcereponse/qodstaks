@@ -1,0 +1,97 @@
+name: component_factory
+version: "1.0.0"
+description: Generates HTML/CSS/JS components from validated CanvasComponent specifications
+last_tested: "2026-02-25"
+compatibility: ["v5canvas-web", "HTML5", "CSS3", "ES2022+"]
+metadata:
+  category: ui_generation
+  complexity: high
+  atomic: true
+inputs:
+  - name: component_spec
+    type: object
+    description: Validated CanvasComponent object
+    required: true
+  - name: parent_element
+    type: HTMLElement
+    description: Parent DOM element for component insertion
+    required: false
+  - name: generation_mode
+    type: string
+    enum: [hydrate, replace, append]
+    default: hydrate
+    description: How to handle existing DOM elements
+outputs:
+  - name: dom_element
+    type: HTMLElement
+    description: Generated DOM element with all styles and attributes
+  - name: component_id
+    type: string
+    description: Unique identifier for the generated component
+  - name: style_element
+    type: HTMLStyleElement
+    description: Style element if scoped styles are generated
+behavior:
+  - step: Create base DOM element
+    description: Create HTML element based on component type
+    file: src/gateway/component-factory.js
+    function: createBaseElement
+  - step: Apply element properties
+    description: Set attributes, classes, and data-* attributes
+    file: src/gateway/component-factory.js
+    function: applyProperties
+  - step: Generate and apply styles
+    description: Convert CanvasComponent styles to CSS and apply
+    file: src/gateway/style-engine.js
+    function: generateStyles
+  - step: Setup interaction handlers
+    description: Attach event listeners based on interactions
+    file: src/gateway/interaction-router.js
+    function: setupInteractions
+  - step: Process children recursively
+    description: Generate child components if present
+    file: src/gateway/component-factory.js
+    function: processChildren
+  - step: Register component in registry
+    description: Add component to global registry for state management
+    file: src/microgrid/component-registry.js
+    function: registerComponent
+  - type: mcp_tool_call
+    tool: mcp__dom__create_element
+    params:
+      tag_name: "$component_spec.type"
+      attributes: "$processed_props"
+      parent_selector: "$parent_selector"
+test_scenarios:
+  happy_path:
+    - Generate button with onClick interaction
+    - Generate form with input fields and validation
+    - Generate modal with backdrop and close functionality
+    - Generate responsive grid layout
+  edge_cases:
+    - Component with 100+ style properties
+    - Nested components 10 levels deep
+    - Component with conflicting style rules
+    - SVG and custom HTML elements
+  error_cases:
+    - Invalid HTML tag name
+    - Style property causing layout thrashing
+    - Circular reference in component hierarchy
+    - Memory leak from event listeners
+error_handling:
+  invalid_element_type:
+    recovery_action: Fall back to div with warning
+    fallback: Use generic container element
+  style_application_error:
+    recovery_action: Apply valid styles only and log errors
+    fallback: Use inline styles as last resort
+  interaction_setup_error:
+    recovery_action: Skip problematic interactions
+    fallback: Provide error boundary with user feedback
+safety_guidelines:
+  - Sanitize all HTML content to prevent XSS
+  - Use CSS.escape() for dynamic class names
+  - Implement event listener cleanup on component removal
+  - Validate all interaction targets before binding
+  - Use passive event listeners for scroll/touch events
+  - Implement Content Security Policy for dynamic styles

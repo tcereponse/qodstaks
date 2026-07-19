@@ -1,0 +1,93 @@
+name: search_filter_engine
+description: Provides real-time search and advanced filtering capabilities across the game database with performance optimization.
+metadata:
+  category: search
+  complexity: medium
+  execution_time: fast
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility:
+  - vanilla_web
+  - es6+
+  - web_workers
+inputs:
+  - name: query
+    type: string
+    description: Search query string
+    required: false
+  - name: filters
+    type: object
+    description: Filter criteria object with platform, genre, rating ranges, etc.
+    required: false
+  - name: sort_by
+    type: string
+    description: Field to sort results by
+    required: false
+  - name: sort_order
+    type: string
+    description: Sort direction (asc/desc)
+    required: false
+outputs:
+  - name: results
+    type: array
+    description: Array of matching game objects
+  - name: metadata
+    type: object
+    description: Search metadata (total_count, facets, execution_time)
+behavior:
+  - step: Normalize search input
+    action: Trim, lowercase, and tokenize query
+    file: assets/js/search-engine.js
+  - step: Load game dataset
+    action: Retrieve games from cache or storage
+    file: assets/js/cache-manager.js
+  - step: Apply text search
+    action: Match query against game titles, descriptions, tags
+    file: assets/js/search-engine.js
+  - step: Apply filters
+    action: Filter by platform, genre, rating, date ranges
+    file: assets/js/search-engine.js
+  - step: Sort results
+    action: Order by specified field and direction
+    file: assets/js/search-engine.js
+  - step: Calculate facets
+    action: Generate available filter options based on results
+    file: assets/js/search-engine.js
+  - step: Limit results
+    action: Apply pagination or result limit
+    file: assets/js/search-engine.js
+  - step: Return formatted results
+    action: Package results with metadata
+    file: assets/js/search-engine.js
+test_scenarios:
+  happy_path:
+    - Simple title search
+    - Complex multi-field search
+    - Filter by multiple platforms and genres
+    - Sort by release date and rating
+  edge_cases:
+    - Search with special characters
+    - Empty search with only filters
+    - Filter with no matching results
+    - Search with stop words
+  error_cases:
+    - Invalid filter criteria
+    - Corrupted game data
+    - Memory limit for large datasets
+    - Search timeout for complex queries
+error_handling:
+  query_error:
+    recovery_action: Return empty results with error explanation
+    retry: false
+  performance_error:
+    recovery_action: Implement debouncing, use web workers
+    retry: true
+  data_error:
+    recovery_action: Skip corrupted records, continue search
+    retry: false
+safety_guidelines:
+  - Implement query sanitization
+  - Limit search depth to prevent DoS
+  - Cache frequent search results
+  - Implement search analytics (anonymous)
+  - Provide search suggestions for empty results

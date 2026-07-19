@@ -1,0 +1,74 @@
+name: ai_pipeline_orchestrator
+description: Orchestrates the AI response pipeline from message ingestion to response delivery, including confidence scoring and human fallback routing.
+version: "1.0.0"
+last_tested: "2026-02-19"
+compatibility:
+  - convex
+  - react
+  - typescript
+inputs:
+  - name: incoming_message
+    type: object
+    description: Raw message object from widget or admin dashboard.
+    structure:
+      conversationId: string
+      text: string
+      senderType: 'user' | 'agent'
+      metadata: object
+  - name: website_config
+    type: object
+    description: AI settings and context for the specific website.
+    structure:
+      aiSettings:
+        confidenceThreshold: number
+        tone: string
+        instructions: string
+        contextWindow: number
+      customizations: object
+outputs:
+  - name: ai_response
+    type: object
+    description: AI-generated response ready for delivery.
+    structure:
+      text: string
+      confidence: number
+      sources: array
+      requiresHuman: boolean
+  - name: human_escalation_event
+    type: object
+    description: Event triggered when AI confidence is below threshold.
+    structure:
+      conversationId: string
+      messageId: string
+      confidenceScore: number
+      timestamp: number
+behavior:
+  - step: Validate and enrich incoming message.
+    action: Call convex mutation to log raw message and fetch conversation context.
+    details: Use `convex/messages.ts` `sendMessage` mutation.
+  - step: Prepare context for AI.
+    action: Retrieve last N messages and website-specific instructions based on `website_config.contextWindow`.
+    details: Use convex query `convex/conversations.ts` `getConversationById`.
+  - step: Generate AI response.
+    action: Call AI API with enriched context and instructions.
+    details: Use `mcp__openai__chat.completions.create` with system prompt from `website_config.aiSettings.instructions`.
+  - step: Evaluate confidence and route.
+    action: If confidence score >= `website_config.aiSettings.confidenceThreshold`, return AI response. Else, trigger human escalation.
+    details: Use convex mutation `convex/conversations.ts` `escalateToHuman`.
+  - step: Deliver response or log escalation.
+    action: If AI response approved, send to conversation via Transmission layer. If escalated, notify admin dashboard.
+    details: Use convex mutation `convex/messages.ts` `addMessage` for AI response. Use `convex/notifications.ts` `createNotification` for escalation.
+test_scenarios:
+  - happy_path: AI confidence high, response delivered successfully.
+  - edge_case: Empty message string handled gracefully.
+  - edge_case: Context window larger than available history.
+  - error_case: AI API timeout, triggers fallback to cached response or immediate human escalation.
+error_handling:
+  ai_api_failure:
+    recovery_action: Retry once with exponential backoff. If fails again, immediately escalate conversation to human and log error.
+  convex_mutation_failure:
+    recovery_action: Log error to monitoring service, queue message for retry via scheduled job.
+safety_guidelines:
+  - Never expose raw API keys or internal prompts in logs.
+  - Sanitize all user and AI-generated text before display or storage to prevent XSS.
+  - Implement rate limiting per website to prevent abuse of AI pipeline.

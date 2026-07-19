@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "."],
+      "env": {}
+    },
+    "sqlite": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-sqlite", "--database", "project.db"],
+      "env": {}
+    },
+    "canvas-parser": {
+      "command": "node",
+      "args": ["./.mcp/servers/canvas-parser.js"],
+      "env": {
+        "NODE_ENV": "development"
+      }
+    },
+    "style-validator": {
+      "command": "node",
+      "args": ["./.mcp/servers/style-validator.js"],
+      "env": {
+        "NODE_ENV": "development"
+      }
+    }
+  }
+}

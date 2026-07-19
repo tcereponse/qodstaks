@@ -1,0 +1,195 @@
+{
+  "project": "devgame",
+  "generatedAt": "2026-02-20T18:06:21.710Z",
+  "forgeVersion": "2.0.0",
+  "completionPercent": 0,
+  "totalTasks": 30,
+  "completedTasks": 0,
+  "phases": {
+    "phase_1": {
+      "total": 6,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P1-T1",
+          "title": "Initialize Project Structure",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T2",
+          "title": "Create Main HTML Entry Point",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T3",
+          "title": "Setup Central Stylesheet",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T4",
+          "title": "Create Main Application Controller",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T5",
+          "title": "Setup Production Web Server Config",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T6",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_2": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P2-T1",
+          "title": "Implement WebSocket Server",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T2",
+          "title": "Setup Notification Services",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T3",
+          "title": "Create Event Bus Module",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T4",
+          "title": "Build Frontend WebSocket Client",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_3": {
+      "total": 7,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P3-T1",
+          "title": "Integrate Stripe Payments",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T2",
+          "title": "Implement R2/S3 Storage",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T3",
+          "title": "Build Authentication System",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T4",
+          "title": "Setup Audio Transcription",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T5",
+          "title": "Create Cron Job Manager",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T6",
+          "title": "Develop Admin Panel Logic",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T7",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_4": {
+      "total": 6,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P4-T1",
+          "title": "Design Database Schemas",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T2",
+          "title": "Create Data Models",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T3",
+          "title": "Implement Redis Caching",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T4",
+          "title": "Build File Storage Abstraction",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T5",
+          "title": "Setup Frontend State Management",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T6",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_5": {
+      "total": 6,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P5-T1",
+          "title": "Build Reusable UI Components",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T2",
+          "title": "Create Page Sections (Hero, About, Info, Contact, Footer)",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T3",
+          "title": "Implement CSS Animations",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T4",
+          "title": "Develop Mobile-Specific Styles",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T5",
+          "title": "Build Embeddable Widget SDK",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T6",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    }
+  }
+}

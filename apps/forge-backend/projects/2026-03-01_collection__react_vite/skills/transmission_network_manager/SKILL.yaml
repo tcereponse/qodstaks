@@ -1,0 +1,48 @@
+name: transmission_network_manager
+description: Manages all real-time and event-driven communication layers (WebSockets, Server-Sent Events, Event Bus). Handles connection lifecycle, message routing, and fallback strategies.
+version: "1.0.0"
+last_tested: "2026-03-01"
+compatibility: ["socket.io", "redis", "rabbitmq", "@standard-nuclear/events"]
+inputs:
+  - name: connection_request
+    type: object
+    description: Initial connection parameters (userId, sessionId, tenant)
+    required: true
+  - name: event_message
+    type: object
+    description: Message to publish or broadcast (topic, payload)
+    required: false
+outputs:
+  - name: connection_status
+    type: object
+    description: Details of the established or failed connection
+  - name: delivery_receipt
+    type: object
+    description: Acknowledgement for published events (messageId, timestamp)
+behavior:
+  - step: Authenticate and establish connection
+    action: Validate JWT from connection_request via Level 1 AuthGateway. Initialize Socket.IO connection and join user-specific and room-based channels.
+    file: src/Level2_TransmissionNetwork/WebSocketManager.ts
+  - step: Route incoming real-time messages
+    action: Listen on socket channels. For system events (e.g., 'inventory:update'), forward to EventBus. For user messages (e.g., 'chat:message'), process and broadcast to relevant recipients.
+    file: src/Level2_TransmissionNetwork/WebSocketManager.ts
+  - type: mcp_tool_call
+    tool: mcp__monitoring_server__log_metric
+    params:
+      metric_name: "websocket_active_connections"
+      value: 1
+      operation: "increment"
+  - step: Manage fallback and synchronization
+    action: If WebSocket fails, attempt to downgrade to Server-Sent Events (SSE) for the client. Use SyncEngine to handle data consistency across connection drops.
+    file: src/Level2_TransmissionNetwork/SyncEngine.ts
+  - step: Dispatch notifications
+    action: For events tagged for user notification, format and send via the appropriate channel (push, Telegram, etc.) using NotificationHub.
+    file: src/Level2_TransmissionNetwork/NotificationHub.ts
+test_scenarios:
+  - happy_path: User connects, receives live inventory updates, and chat messages are delivered in real-time.
+  - edge_case: Network interruption triggers automatic reconnection and SyncEngine resends missed messages.
+  - error_case: Invalid JWT on connection results in immediate socket rejection.
+error_handling:
+  ConnectionError: Implement exponential backoff for reconnection attempts. Alert monitoring after repeated failures.
+  MessageQueueError: If RabbitMQ is down, buffer events in-memory (with size limit) and log critical alerts.
+safety_guidelines: Implement strict input validation on all WebSocket messages. Use Redis adapter for horizontal scaling to prevent state inconsistency. Enforce per-user connection limits.

@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qodstaks AI Forge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body, #root { width: 100%; height: 100%; overflow: hidden; }
+    body { font-family: 'Inter', sans-serif; background: #0a0d12; color: #e2e8f0; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #0d1117; }
+    ::-webkit-scrollbar-thumb { background: #2d3748; border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+    /* Range input reset */
+    input[type=range] {
+      -webkit-appearance: none; appearance: none;
+      background: transparent; cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #4f6ef7;
+      border: 2px solid #fff;
+      margin-top: -4px;
+      box-shadow: 0 1px 4px rgba(79,110,247,0.6);
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      height: 4px; border-radius: 2px; background: transparent;
+    }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { opacity: 1; }
+
+    select { appearance: none; -webkit-appearance: none; }
+
+    button { font-family: 'Inter', sans-serif; }
+    input { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+
+const { useState, useCallback, useRef, useEffect } = React;
+
+// ═══════════════════════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════════════════════
+
+const componentTree = [
+  {
+    id: 'landing-page', name: 'Landing Page', type: 'page', expanded: true,
+    children: [
+      {
+        id: 'header', name: 'Header', type: 'section', expanded: false,
+        children: [
+          { id: 'logo', name: 'Logo', type: 'text' },
+          { id: 'nav-menu', name: 'Navigation Menu', type: 'nav' },
+        ],
+      },
+      {
+        id: 'hero-section', name: 'Hero Section', type: 'section', expanded: true,
+        children: [
+          { id: 'btn-group', name: 'Button Group', type: 'group' },
+        ],
+      },
+      {
+        id: 'features-1', name: 'Features Block 1', type: 'section', expanded: true,
+        children: [
+          { id: 'headline-1', name: 'Headline', type: 'text' },
+          { id: 'subtext-1', name: 'Subtext', type: 'text' },
+        ],
+      },
+      {
+        id: 'features-2', name: 'Features Block 2', type: 'section', expanded: true,
+        children: [
+          { id: 'headline-2', name: 'Headline', type: 'text' },
+          { id: 'img-placeholder', name: 'Image Placeholder', type: 'image' },
+        ],
+      },
+      {
+        id: 'cta-section', name: 'CTA Section', type: 'section', expanded: false,
+        children: [
+          { id: 'content-card', name: 'Content Card', type: 'group' },
+        ],
+      },
+      { id: 'footer', name: 'Footer', type: 'section' },
+    ],
+  },
+];
+
+const templates = [
+  { id: 'minimalist-blog', name: 'Minimalist Blog', thumbnail: 'minimalist' },
+  { id: 'ecommerce-storefront', name: 'E-commerce Storefront', thumbnail: 'ecommerce' },
+  { id: 'portfolio-showcase', name: 'Portfolio Showcase', thumbnail: 'portfolio' },
+  { id: 'saas-dashboard', name: 'SaaS Dashboard', thumbnail: 'saas' },
+];
+
+const defaultInspector = {
+  typography: { fontFamily: 'Inter', weight: 'Bold', size: 48, lineHeight: 1.2, color: '#e2e8f0', lightColor: '#94a3b8' },
+  layout: { padding: 64, margin: 24, alignment: 'Center', width: 'Full' },
+  background: { color1: '#0f172a', color2: '#1a2540' },
+  effects: { shadow: 'Large', glassmorphism: true },
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  SVG ICONS
+// ═══════════════════════════════════════════════════════════════
+
+const IconPage = () => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+    <rect x="1" y="1" width="10" height="10" rx="2" stroke="#4f6ef7" strokeWidth="1.2"/>
+    <line x1="3" y1="4" x2="9" y2="4" stroke="#4f6ef7" strokeWidth="1"/>
+    <line x1="3" y1="6.5" x2="9" y2="6.5" stroke="#4f6ef7" strokeWidth="1"/>
+    <line x1="3" y1="9" x2="6" y2="9" stroke="#4f6ef7" strokeWidth="1"/>
+  </svg>
+);
+const IconSection = () => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+    <rect x="1" y="1" width="10" height="10" rx="2" stroke="#e86a1a" strokeWidth="1.2"/>
+    <line x1="1" y1="4" x2="11" y2="4" stroke="#e86a1a" strokeWidth="0.8"/>
+  </svg>
+);
+const IconGroup = () => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+    <rect x="1" y="3" width="4" height="4" rx="1" stroke="#8892a4" strokeWidth="1"/>
+    <rect x="7" y="3" width="4" height="4" rx="1" stroke="#8892a4" strokeWidth="1"/>
+  </svg>
+);
+const IconText = () => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+    <path d="M2 3H10M6 3V10M4 10H8" stroke="#8892a4" strokeWidth="1.2" strokeLinecap="round"/>
+  </svg>
+);
+const IconImage = () => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+    <rect x="1" y="2" width="10" height="8" rx="1.5" stroke="#8892a4" strokeWidth="1"/>
+    <circle cx="4" cy="5" r="1.2" fill="#8892a4"/>
+    <path d="M1 9L4 6L6 8L8 6L11 9" stroke="#8892a4" strokeWidth="0.8"/>
+  </svg>
+);
+const IconNav = () => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+    <line x1="1" y1="3" x2="11" y2="3" stroke="#8892a4" strokeWidth="1.2"/>
+    <line x1="1" y1="6" x2="8" y2="6" stroke="#8892a4" strokeWidth="1.2"/>
+    <line x1="1" y1="9" x2="6" y2="9" stroke="#8892a4" strokeWidth="1.2"/>
+  </svg>
+);
+const IconChevron = ({ open }) => (
+  <svg width="10" height="10" viewBox="0 0 10 10" fill="none"
+    style={{ transform: open ? 'rotate(90deg)' : 'rotate(0deg)', transition: 'transform 0.15s ease', flexShrink: 0 }}>
+    <path d="M3.5 2L6.5 5L3.5 8" stroke="#6b7280" strokeWidth="1.3" strokeLinecap="round"/>
+  </svg>
+);
+const getNodeIcon = (type) => {
+  if (type === 'page') return <IconPage />;
+  if (type === 'section') return <IconSection />;
+  if (type === 'group') return <IconGroup />;
+  if (type === 'text') return <IconText />;
+  if (type === 'image') return <IconImage />;
+  if (type === 'nav') return <IconNav />;
+  return null;
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  TOP BAR
+// ═══════════════════════════════════════════════════════════════
+
+const SparkleIcon = ({ size = 14, color = 'currentColor' }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" fill="none">
+    <path d="M8 1L9.5 6.5L15 8L9.5 9.5L8 15L6.5 9.5L1 8L6.5 6.5L8 1Z" fill={color}/>
+  </svg>
+);
+
+const Logo = () => (
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+    <circle cx="13" cy="13" r="12" stroke="#4f6ef7" strokeWidth="1.5"/>
+    <circle cx="13" cy="13" r="7" fill="#1a2340"/>
+    <path d="M9.5 13L13 9.5L16.5 13L13 16.5Z" fill="#4f6ef7"/>
+    <circle cx="13" cy="13" r="2.2" fill="#7c9eff"/>
+  </svg>
+);
+
+const TopBar = ({ activeTab, onTabChange }) => {
+  const [hovered, setHovered] = useState(null);
+
+  const tabs = [
+    { id: 'tiger', label: 'Tiger AI', emoji: '🐯', accent: false },
+    { id: 'tinger', label: 'Tinger AI', sparkle: true, accent: false },
+    { id: 'generate', label: 'Generate', sparkle: true, accent: true },
+    { id: 'templates', label: 'Templates', grid: true, accent: false },
+  ];
+
+  const getTabStyle = (tab) => {
+    const isActive = activeTab === tab.id;
+    const isHov = hovered === tab.id && !isActive;
+    if (tab.id === 'generate') return {
+      padding: '6px 14px', borderRadius: '8px', border: 'none',
+      background: 'linear-gradient(135deg, #3b5bdb, #4c6ef5)',
+      boxShadow: '0 2px 8px rgba(79,110,247,0.35)',
+      cursor: 'pointer', color: '#fff', fontSize: '13px', fontWeight: '500',
+      display: 'flex', alignItems: 'center', gap: '6px', transition: 'all 0.15s',
+    };
+    return {
+      padding: '6px 14px', borderRadius: '8px',
+      border: isActive ? '1px solid #2d3748' : '1px solid transparent',
+      background: tab.id === 'tiger' && isActive
+        ? 'linear-gradient(135deg, rgba(232,106,26,0.18), rgba(196,74,0,0.12))'
+        : isActive || isHov ? '#161b22' : 'transparent',
+      cursor: 'pointer',
+      color: tab.id === 'tiger' && isActive ? '#f97316' : '#c9d1d9',
+      fontSize: '13px', fontWeight: '500',
+      display: 'flex', alignItems: 'center', gap: '6px',
+      transition: 'all 0.15s',
+    };
+  };
+
+  return (
+    <div style={{
+      height: '52px', background: '#0d1117', borderBottom: '1px solid #1e2533',
+      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      padding: '0 16px', flexShrink: 0, zIndex: 100,
+    }}>
+      {/* Logo */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: '165px' }}>
+        <Logo />
+        <span style={{ fontSize: '13.5px', fontWeight: '700', color: '#e2e8f0', letterSpacing: '0.2px' }}>
+          Qodstaks AI Forge
+        </span>
+      </div>
+
+      {/* Tabs */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+        {tabs.map(tab => (
+          <button key={tab.id}
+            onClick={() => onTabChange(tab.id)}
+            onMouseEnter={() => setHovered(tab.id)}
+            onMouseLeave={() => setHovered(null)}
+            style={getTabStyle(tab)}
+          >
+            {tab.emoji && <span>{tab.emoji}</span>}
+            {tab.sparkle && tab.id !== 'generate' && <SparkleIcon color="#7c9eff" />}
+            {tab.id === 'generate' && <SparkleIcon color="rgba(255,255,255,0.9)" />}
+            {tab.grid && (
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <rect x="1" y="1" width="4.5" height="4.5" rx="1" fill="currentColor" opacity="0.7"/>
+                <rect x="7.5" y="1" width="4.5" height="4.5" rx="1" fill="currentColor" opacity="0.7"/>
+                <rect x="1" y="7.5" width="4.5" height="4.5" rx="1" fill="currentColor" opacity="0.7"/>
+                <rect x="7.5" y="7.5" width="4.5" height="4.5" rx="1" fill="currentColor" opacity="0.7"/>
+              </svg>
+            )}
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Right actions */}
+      <div style={{ display: 'flex', gap: '8px', minWidth: '165px', justifyContent: 'flex-end' }}>
+        {[
+          { label: 'Export', icon: (
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <path d="M2 9V11H4.5L10 5.5L7.5 3L2 9Z" stroke="#8892a4" strokeWidth="1.1" fill="none"/>
+              <path d="M8.5 1.5L11.5 4.5" stroke="#8892a4" strokeWidth="1.1" strokeLinecap="round"/>
+            </svg>
+          )},
+          { label: 'Preview', icon: (
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <circle cx="6.5" cy="6.5" r="5" stroke="#8892a4" strokeWidth="1.1"/>
+              <path d="M5 4.5C5 3.7 5.7 3 6.5 3C7.3 3 8 3.7 8 4.5C8 5.3 7.3 6 6.5 6V7.5" stroke="#8892a4" strokeWidth="1.1" strokeLinecap="round"/>
+              <circle cx="6.5" cy="9.5" r="0.6" fill="#8892a4"/>
+            </svg>
+          )},
+        ].map(btn => (
+          <button key={btn.label} style={{
+            display: 'flex', alignItems: 'center', gap: '5px',
+            padding: '6px 13px', borderRadius: '7px',
+            border: '1px solid #2d3748', background: '#161b22',
+            color: '#c9d1d9', fontSize: '12px', fontWeight: '500', cursor: 'pointer',
+            transition: 'all 0.15s',
+          }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = '#4b5563'; e.currentTarget.style.background = '#1e2533'; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = '#2d3748'; e.currentTarget.style.background = '#161b22'; }}
+          >
+            {btn.icon}{btn.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  LEFT SIDEBAR — TREE ITEM
+// ═══════════════════════════════════════════════════════════════
+
+const TreeItem = ({ node, depth, selectedId, onSelect, expandedIds, onToggle }) => {
+  const isSelected = selectedId === node.id;
+  const isExpanded = expandedIds.has(node.id);
+  const hasChildren = node.children && node.children.length > 0;
+  const indent = depth * 14;
+  const [hov, setHov] = useState(false);
+
+  return (
+    <div>
+      <div
+        onClick={() => { onSelect(node.id); if (hasChildren) onToggle(node.id); }}
+        onMouseEnter={() => setHov(true)}
+        onMouseLeave={() => setHov(false)}
+        style={{
+          display: 'flex', alignItems: 'center', gap: '3px',
+          padding: `4px 8px 4px ${8 + indent}px`,
+          cursor: 'pointer', userSelect: 'none',
+          background: isSelected ? 'rgba(79,110,247,0.12)' : hov ? 'rgba(255,255,255,0.04)' : 'transparent',
+          borderLeft: isSelected ? '2px solid #4f6ef7' : '2px solid transparent',
+          transition: 'background 0.1s',
+        }}
+      >
+        <span style={{ width: 14, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {hasChildren ? <IconChevron open={isExpanded} /> : <span style={{ width: 10 }} />}
+        </span>
+        <span style={{ display: 'flex', alignItems: 'center', flexShrink: 0, marginRight: '4px' }}>
+          {getNodeIcon(node.type)}
+        </span>
+        <span style={{
+          fontSize: '12px',
+          color: isSelected ? '#a0b4ff' : '#9ca3af',
+          fontWeight: isSelected ? '500' : '400',
+          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+        }}>
+          {node.name}
+        </span>
+      </div>
+      {hasChildren && isExpanded && node.children.map(child => (
+        <TreeItem key={child.id} node={child} depth={depth + 1}
+          selectedId={selectedId} onSelect={onSelect}
+          expandedIds={expandedIds} onToggle={onToggle} />
+      ))}
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  LEFT SIDEBAR
+// ═══════════════════════════════════════════════════════════════
+
+const assetIcons = [
+  { color: '#3b82f6', shape: 'shield' },
+  { color: '#10b981', shape: 'v' },
+  { color: '#6366f1', shape: 'swirl' },
+  { color: '#f59e0b', shape: 'box' },
+  { color: '#3b82f6', shape: 'globe' },
+  { color: '#10b981', shape: 'node' },
+  { color: '#8b5cf6', shape: 'pencil' },
+  { color: '#06b6d4', shape: 'cursor' },
+];
+
+const AssetIcon = ({ color, shape }) => (
+  <div style={{
+    width: '34px', height: '34px', borderRadius: '8px', flexShrink: 0,
+    background: `${color}1a`, border: `1.5px solid ${color}44`,
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    cursor: 'pointer', transition: 'transform 0.1s, border-color 0.1s',
+  }}
+    onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.1)'; e.currentTarget.style.borderColor = color; }}
+    onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.borderColor = `${color}44`; }}
+  >
+    <svg width="17" height="17" viewBox="0 0 17 17" fill="none">
+      {shape === 'shield' && <path d="M8.5 2L3 5V9C3 12.3 5.7 15.4 8.5 16C11.3 15.4 14 12.3 14 9V5L8.5 2Z" stroke={color} strokeWidth="1.2"/>}
+      {shape === 'v' && <path d="M3 4L8.5 13L14 4" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>}
+      {shape === 'swirl' && <path d="M8.5 3C5.5 3 3.5 5.5 3.5 8C3.5 10.5 5.5 13 8.5 13C11.5 13 13.5 10.5 13.5 8" stroke={color} strokeWidth="1.4" strokeLinecap="round"/>}
+      {shape === 'box' && <rect x="3" y="3" width="11" height="11" rx="2" stroke={color} strokeWidth="1.3"/>}
+      {shape === 'globe' && (<><circle cx="8.5" cy="8.5" r="5.5" stroke={color} strokeWidth="1.2"/><ellipse cx="8.5" cy="8.5" rx="2.5" ry="5.5" stroke={color} strokeWidth="1"/><line x1="3" y1="8.5" x2="14" y2="8.5" stroke={color} strokeWidth="1"/></>)}
+      {shape === 'node' && (<><circle cx="8.5" cy="8.5" r="2" fill={color}/><circle cx="3" cy="5" r="1.5" stroke={color} strokeWidth="1.1"/><circle cx="14" cy="5" r="1.5" stroke={color} strokeWidth="1.1"/><circle cx="8.5" cy="14" r="1.5" stroke={color} strokeWidth="1.1"/><line x1="3" y1="5" x2="8.5" y2="8.5" stroke={color} strokeWidth="0.9"/><line x1="14" y1="5" x2="8.5" y2="8.5" stroke={color} strokeWidth="0.9"/><line x1="8.5" y1="14" x2="8.5" y2="8.5" stroke={color} strokeWidth="0.9"/></>)}
+      {shape === 'pencil' && <path d="M3 13L4.5 9L11.5 2L15 5.5L8 12.5L4 14.5Z" stroke={color} strokeWidth="1.2" strokeLinejoin="round"/>}
+      {shape === 'cursor' && <path d="M4 3L4 12L7 9.5L9 14L11 13L9 8.5L12.5 7Z" stroke={color} strokeWidth="1.2" strokeLinejoin="round"/>}
+    </svg>
+  </div>
+);
+
+const imageAssets = [
+  {
+    bg: 'linear-gradient(135deg, #1a2540 0%, #2d3a6b 100%)',
+    content: (
+      <svg width="36" height="28" viewBox="0 0 36 28" fill="none">
+        <rect x="2" y="14" width="5" height="12" fill="#4f6ef7" opacity="0.7"/>
+        <rect x="10" y="8" width="5" height="18" fill="#4f6ef7" opacity="0.8"/>
+        <rect x="18" y="11" width="5" height="15" fill="#4f6ef7" opacity="0.6"/>
+        <rect x="26" y="16" width="5" height="10" fill="#4f6ef7" opacity="0.5"/>
+        <line x1="0" y1="27" x2="36" y2="27" stroke="#4f6ef755" strokeWidth="0.8"/>
+      </svg>
+    ),
+  },
+  {
+    bg: 'linear-gradient(135deg, #1e1e2e 0%, #2a203a 100%)',
+    content: (
+      <svg width="36" height="28" viewBox="0 0 36 28" fill="none">
+        <circle cx="10" cy="10" r="4" fill="#6b7280"/>
+        <circle cx="18" cy="10" r="4" fill="#6b7280"/>
+        <circle cx="26" cy="10" r="4" fill="#6b7280"/>
+        <rect x="4" y="17" width="28" height="8" rx="2" fill="#374151"/>
+      </svg>
+    ),
+  },
+  {
+    bg: 'linear-gradient(135deg, #2a1a3a 0%, #4a1a7a 100%)',
+    content: (
+      <svg width="36" height="28" viewBox="0 0 36 28" fill="none">
+        <circle cx="18" cy="14" r="10" fill="none" stroke="#8b5cf6" strokeWidth="1.5"/>
+        <circle cx="18" cy="14" r="5" fill="rgba(139,92,246,0.3)"/>
+        <circle cx="18" cy="14" r="2" fill="#8b5cf6"/>
+      </svg>
+    ),
+  },
+  {
+    bg: 'linear-gradient(135deg, #0a1520 0%, #122240 100%)',
+    content: (
+      <svg width="36" height="28" viewBox="0 0 36 28" fill="none">
+        <rect x="2" y="2" width="32" height="24" rx="3" stroke="#3b82f6" strokeWidth="1"/>
+        <line x1="2" y1="8" x2="34" y2="8" stroke="#3b82f6" strokeWidth="0.8"/>
+        <circle cx="5" cy="5" r="1.2" fill="#ef4444"/>
+        <circle cx="9" cy="5" r="1.2" fill="#f59e0b"/>
+        <circle cx="13" cy="5" r="1.2" fill="#10b981"/>
+        <rect x="5" y="12" width="12" height="8" rx="1.5" fill="#1e3a5f"/>
+        <rect x="20" y="12" width="12" height="3.5" rx="1" fill="#1e3a5f"/>
+        <rect x="20" y="17" width="8" height="3.5" rx="1" fill="#1e3a5f"/>
+      </svg>
+    ),
+  },
+];
+
+const LeftSidebar = ({ selectedId, onSelect }) => {
+  const [expandedIds, setExpandedIds] = useState(new Set(['landing-page', 'hero-section', 'features-1', 'features-2']));
+  const [search, setSearch] = useState('');
+  const [activeIconTab, setActiveIconTab] = useState(0);
+
+  const handleToggle = (id) => {
+    setExpandedIds(prev => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return next;
+    });
+  };
+
+  const sidebarIcons = [
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.3"/><line x1="1.5" y1="6" x2="13.5" y2="6" stroke="currentColor" strokeWidth="1"/><line x1="5.5" y1="6" x2="5.5" y2="13.5" stroke="currentColor" strokeWidth="1"/></svg>,
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="2" y="2" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.1"/><rect x="8.5" y="2" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.1"/><rect x="2" y="8.5" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.1"/><rect x="8.5" y="8.5" width="4.5" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.1"/></svg>,
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" strokeWidth="1.2"/><circle cx="7.5" cy="7.5" r="2" fill="currentColor"/></svg>,
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5L9.5 6H13.5L10.5 8.5L11.5 13L7.5 10.5L3.5 13L4.5 8.5L1.5 6H5.5Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/></svg>,
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="3.5" width="12" height="9" rx="1.5" stroke="currentColor" strokeWidth="1.2"/><line x1="5" y1="2" x2="5" y2="5" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round"/><line x1="10" y1="2" x2="10" y2="5" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round"/><line x1="1.5" y1="7.5" x2="13.5" y2="7.5" stroke="currentColor" strokeWidth="0.9"/></svg>,
+  ];
+
+  return (
+    <div style={{ width: '200px', background: '#0d1117', borderRight: '1px solid #1e2533', display: 'flex', flexShrink: 0, overflow: 'hidden' }}>
+      {/* Icon rail */}
+      <div style={{ width: '34px', background: '#0a0d12', borderRight: '1px solid #1e2533', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', paddingTop: '8px' }}>
+        {sidebarIcons.map((icon, i) => (
+          <button key={i} onClick={() => setActiveIconTab(i)} style={{
+            width: '28px', height: '28px', borderRadius: '6px', border: 'none',
+            background: activeIconTab === i ? 'rgba(79,110,247,0.15)' : 'transparent',
+            color: activeIconTab === i ? '#4f6ef7' : '#6b7280',
+            cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>{icon}</button>
+        ))}
+      </div>
+
+      {/* Panel */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        {/* Search */}
+        <div style={{ padding: '7px 7px 6px', borderBottom: '1px solid #1e2533' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '5px', background: '#161b22', borderRadius: '6px', padding: '4px 7px', border: '1px solid #2d3748' }}>
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" style={{ flexShrink: 0 }}>
+              <circle cx="4.5" cy="4.5" r="3.5" stroke="#6b7280" strokeWidth="1.1"/>
+              <path d="M7.5 7.5L9.5 9.5" stroke="#6b7280" strokeWidth="1.1" strokeLinecap="round"/>
+            </svg>
+            <input type="text" placeholder="Search components..." value={search}
+              onChange={e => setSearch(e.target.value)}
+              style={{ background: 'none', border: 'none', outline: 'none', color: '#9ca3af', fontSize: '11px', width: '100%' }}
+            />
+          </div>
+        </div>
+
+        {/* Tree */}
+        <div style={{ flex: 1, overflowY: 'auto', paddingTop: '4px' }}>
+          {componentTree.map(node => (
+            <TreeItem key={node.id} node={node} depth={0}
+              selectedId={selectedId} onSelect={onSelect}
+              expandedIds={expandedIds} onToggle={handleToggle} />
+          ))}
+        </div>
+
+        {/* Assets */}
+        <div style={{ borderTop: '1px solid #1e2533', flexShrink: 0 }}>
+          <div style={{ padding: '7px 9px 4px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: '10px', fontWeight: '600', color: '#6b7280', textTransform: 'uppercase', letterSpacing: '0.7px' }}>Assets</span>
+            <button style={{ background: 'none', border: 'none', color: '#6b7280', cursor: 'pointer', fontSize: '17px', lineHeight: 1 }}>+</button>
+          </div>
+          {/* Image row */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '4px', padding: '0 7px 6px' }}>
+            {imageAssets.map((a, i) => (
+              <div key={i} style={{
+                height: '36px', borderRadius: '5px', background: a.bg,
+                border: '1px solid #2d3748', cursor: 'pointer', overflow: 'hidden',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>{a.content}</div>
+            ))}
+          </div>
+          {/* Icon row */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', padding: '0 7px 8px' }}>
+            {assetIcons.map((a, i) => <AssetIcon key={i} color={a.color} shape={a.shape} />)}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  CANVAS — LANDING PAGE PREVIEW
+// ═══════════════════════════════════════════════════════════════
+
+const featureCards = [
+  {
+    title: 'AI-Driven Layouts',
+    desc: 'Craft stunning, responsive web experiences efficiently using Qodstaks AI Forge.',
+    icon: (
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <rect x="2" y="3" width="22" height="19" rx="2.5" stroke="#7c9eff" strokeWidth="1.4"/>
+        <line x1="2" y1="9" x2="24" y2="9" stroke="#7c9eff" strokeWidth="1"/>
+        <line x1="8" y1="3" x2="8" y2="9" stroke="#7c9eff" strokeWidth="1"/>
+        <rect x="4" y="12" width="7" height="6" rx="1" fill="rgba(124,158,255,0.25)"/>
+        <rect x="14" y="12" width="8" height="2.5" rx="0.7" fill="rgba(124,158,255,0.25)"/>
+        <rect x="14" y="16" width="5" height="2.5" rx="0.7" fill="rgba(124,158,255,0.25)"/>
+        <circle cx="21" cy="6" r="1.8" fill="#4f6ef7"/>
+        <path d="M20.3 5.5L21 6.2L22 5.2" stroke="white" strokeWidth="0.8" strokeLinecap="round"/>
+      </svg>
+    ),
+  },
+  {
+    title: 'Smart Component Library',
+    desc: 'Craft stunning, responsive web experiences efficiently using Qodstaks AI Forge. Start building today.',
+    icon: (
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <rect x="1" y="1" width="10" height="10" rx="2" stroke="#7c9eff" strokeWidth="1.3"/>
+        <rect x="15" y="1" width="10" height="10" rx="2" stroke="#7c9eff" strokeWidth="1.3"/>
+        <rect x="1" y="15" width="10" height="10" rx="2" stroke="#7c9eff" strokeWidth="1.3"/>
+        <rect x="15" y="15" width="10" height="10" rx="2" stroke="#7c9eff" strokeWidth="1.3"/>
+        <circle cx="6" cy="6" r="2" fill="rgba(124,158,255,0.35)"/>
+        <circle cx="20" cy="6" r="2" fill="rgba(124,158,255,0.35)"/>
+        <circle cx="6" cy="20" r="2" fill="rgba(124,158,255,0.35)"/>
+        <rect x="17" y="17" width="6" height="1.5" rx="0.7" fill="rgba(124,158,255,0.35)"/>
+        <rect x="17" y="21" width="4" height="1.5" rx="0.7" fill="rgba(124,158,255,0.35)"/>
+      </svg>
+    ),
+  },
+  {
+    title: 'Real-time Collaboration',
+    desc: 'Craft stunning, responsive web experiences efficiently using Qodstaks AI Forge.',
+    icon: (
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <circle cx="13" cy="9" r="4.5" stroke="#7c9eff" strokeWidth="1.3"/>
+        <circle cx="6.5" cy="19" r="3.5" stroke="#7c9eff" strokeWidth="1.2"/>
+        <circle cx="19.5" cy="19" r="3.5" stroke="#7c9eff" strokeWidth="1.2"/>
+        <line x1="10.5" y1="12" x2="7.5" y2="16" stroke="#7c9eff" strokeWidth="1.1"/>
+        <line x1="15.5" y1="12" x2="18.5" y2="16" stroke="#7c9eff" strokeWidth="1.1"/>
+        <circle cx="13" cy="9" r="1.8" fill="rgba(79,110,247,0.45)"/>
+        <path d="M11.8 18.8L13 20L15 17.5" stroke="#7c9eff" strokeWidth="1" strokeLinecap="round"/>
+      </svg>
+    ),
+  },
+];
+
+const CityBuildings = () => {
+  const buildings = [
+    {x:2,w:12,h:100,c:'#1e2d5a'},{x:17,w:8,h:78,c:'#1a2850'},
+    {x:28,w:16,h:120,c:'#223265'},{x:48,w:10,h:90,c:'#1e2d5a'},
+    {x:62,w:18,h:112,c:'#28397a'},{x:84,w:12,h:88,c:'#1e2d5a'},
+    {x:100,w:9,h:70,c:'#1a2850'},{x:113,w:20,h:130,c:'#2d3f8a'},
+    {x:137,w:11,h:96,c:'#1e2d5a'},{x:152,w:14,h:106,c:'#223265'},
+    {x:170,w:8,h:68,c:'#1a2850'},{x:182,w:16,h:115,c:'#1e2d5a'},
+  ];
+  return (
+    <svg width="200" height="140" viewBox="0 0 200 140" style={{ position: 'absolute', bottom: 0, left: 0 }}>
+      <defs>
+        <linearGradient id="cityGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="rgba(79,110,247,0.08)"/>
+          <stop offset="100%" stopColor="rgba(79,110,247,0)"/>
+        </linearGradient>
+        <linearGradient id="glowGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stopColor="rgba(79,110,247,0.2)"/>
+          <stop offset="100%" stopColor="transparent"/>
+        </linearGradient>
+      </defs>
+      {buildings.map((b, i) => (
+        <g key={i}>
+          <rect x={b.x} y={140-b.h} width={b.w} height={b.h} fill={b.c}/>
+          {Array.from({length: Math.floor(b.h/16)}).map((_, j) => (
+            <g key={j}>
+              {Array.from({length: Math.floor(b.w/6)}).map((_, k) => (
+                <rect key={k} x={b.x+2+k*5} y={140-b.h+j*16+3} width={3.5} height={5}
+                  rx="0.5" fill={Math.random()>0.45 ? 'rgba(124,158,255,0.55)' : 'rgba(79,110,247,0.12)'}/>
+              ))}
+            </g>
+          ))}
+        </g>
+      ))}
+      <rect x="0" y="100" width="200" height="40" fill="url(#glowGrad)"/>
+      <rect x="0" y="0" width="200" height="140" fill="url(#cityGrad)"/>
+    </svg>
+  );
+};
+
+const LandingPreview = ({ selectedId, onSelect }) => {
+  const sel = (id) => ({
+    outline: selectedId === id ? '1.5px solid #4f6ef7' : '1.5px solid transparent',
+    outlineOffset: '2px', borderRadius: '4px', cursor: 'pointer',
+    transition: 'outline-color 0.1s',
+  });
+
+  return (
+    <div style={{
+      background: '#0f172a', borderRadius: '10px', overflow: 'hidden', width: '720px',
+      boxShadow: '0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04)',
+    }}>
+      {/* Navbar */}
+      <div onClick={() => onSelect('header')} style={{
+        ...sel('header'),
+        background: 'rgba(15,23,42,0.97)', backdropFilter: 'blur(12px)',
+        padding: '11px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        borderBottom: '1px solid rgba(255,255,255,0.05)',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+          <div style={{ width: '20px', height: '20px', background: 'linear-gradient(135deg, #4f6ef7, #7c9eff)', borderRadius: '5px' }} />
+          <span style={{ fontSize: '12px', fontWeight: '700', color: '#e2e8f0', letterSpacing: '0.3px' }}>Qodstaks</span>
+        </div>
+        <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+          {['Home','Components','Pricing'].map(item => (
+            <span key={item} style={{ fontSize: '11px', color: '#64748b', cursor: 'pointer', transition: 'color 0.1s' }}
+              onMouseEnter={e=>e.currentTarget.style.color='#94a3b8'}
+              onMouseLeave={e=>e.currentTarget.style.color='#64748b'}
+            >{item}</span>
+          ))}
+        </div>
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+          <span style={{ fontSize: '11px', color: '#64748b', cursor: 'pointer' }}>Login</span>
+          <button style={{
+            fontSize: '10px', fontWeight: '600', color: '#fff',
+            background: 'linear-gradient(135deg, #3b5bdb, #4c6ef5)',
+            border: 'none', borderRadius: '5px', padding: '5px 12px',
+            cursor: 'pointer', boxShadow: '0 2px 8px rgba(79,110,247,0.35)',
+          }}>Sign up</button>
+        </div>
+      </div>
+
+      {/* Hero */}
+      <div onClick={() => onSelect('hero-section')} style={{
+        ...sel('hero-section'),
+        display: 'flex', gap: '28px', padding: '40px 28px 28px', alignItems: 'center',
+        background: 'linear-gradient(135deg, #0f172a 0%, #141b30 40%, #0f172a 100%)',
+      }}>
+        <div style={{ flex: '0 0 52%' }}>
+          <div style={{
+            display: 'inline-flex', alignItems: 'center', gap: '6px',
+            background: 'rgba(79,110,247,0.1)', border: '1px solid rgba(79,110,247,0.25)',
+            borderRadius: '20px', padding: '4px 12px', marginBottom: '18px',
+          }}>
+            <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#4f6ef7' }} />
+            <span style={{ fontSize: '10px', color: '#7c9eff', fontWeight: '500' }}>AI-Powered Design Tool</span>
+          </div>
+          <h1 style={{ fontSize: '26px', fontWeight: '800', lineHeight: '1.18', color: '#e2e8f0', marginBottom: '14px', letterSpacing: '-0.6px' }}>
+            Elevate Your Digital<br/>Presence with AI-<br/>
+            <span style={{ background: 'linear-gradient(135deg, #4f6ef7, #7c9eff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              Powered Design
+            </span>
+          </h1>
+          <p style={{ fontSize: '11px', color: '#475569', lineHeight: '1.7', marginBottom: '22px', maxWidth: '280px' }}>
+            Craft stunning, responsive web experiences efficiently using Qodstaks AI Forge. Start building today.
+          </p>
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+            <button style={{
+              fontSize: '10.5px', fontWeight: '600', color: '#fff',
+              background: 'linear-gradient(135deg, #3b5bdb, #4c6ef5)',
+              border: 'none', borderRadius: '6px', padding: '8px 16px',
+              cursor: 'pointer', boxShadow: '0 4px 14px rgba(79,110,247,0.4)',
+            }}>Get Started</button>
+            <button style={{
+              fontSize: '10.5px', fontWeight: '500', color: '#94a3b8',
+              background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
+              borderRadius: '6px', padding: '8px 16px', cursor: 'pointer',
+            }}>Learn More</button>
+          </div>
+        </div>
+        {/* Hero visual */}
+        <div style={{
+          flex: '0 0 44%', height: '175px', borderRadius: '12px', overflow: 'hidden',
+          background: 'linear-gradient(135deg, #1a2540 0%, #0f1a30 100%)',
+          position: 'relative', boxShadow: '0 10px 30px rgba(79,110,247,0.2), inset 0 0 0 1px rgba(79,110,247,0.1)',
+        }}>
+          <CityBuildings />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(59,91,219,0.04), rgba(124,158,255,0.02))' }} />
+          {/* Floating badge */}
+          <div style={{
+            position: 'absolute', top: '10px', right: '10px',
+            background: 'rgba(79,110,247,0.15)', backdropFilter: 'blur(8px)',
+            border: '1px solid rgba(79,110,247,0.25)', borderRadius: '8px',
+            padding: '5px 8px',
+          }}>
+            <div style={{ fontSize: '8px', color: '#7c9eff', fontWeight: '600' }}>↑ 98%</div>
+            <div style={{ fontSize: '7px', color: '#475569' }}>Performance</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Feature cards */}
+      <div onClick={() => onSelect('features-1')} style={{
+        ...sel('features-1'),
+        display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px',
+        padding: '20px 24px 24px', background: '#0f172a',
+        borderTop: '1px solid rgba(255,255,255,0.04)',
+      }}>
+        {featureCards.map((card, i) => (
+          <div key={i} style={{
+            background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.06)',
+            borderRadius: '9px', padding: '14px', display: 'flex', flexDirection: 'column', gap: '9px',
+            transition: 'border-color 0.2s, background 0.2s',
+          }}
+            onMouseEnter={e=>{e.currentTarget.style.borderColor='rgba(79,110,247,0.2)';e.currentTarget.style.background='rgba(79,110,247,0.05)';}}
+            onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(255,255,255,0.06)';e.currentTarget.style.background='rgba(255,255,255,0.025)';}}
+          >
+            <div style={{
+              width: '40px', height: '40px', borderRadius: '10px',
+              background: 'rgba(79,110,247,0.1)', border: '1px solid rgba(79,110,247,0.18)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+            }}>{card.icon}</div>
+            <p style={{ fontSize: '10.5px', fontWeight: '600', color: '#e2e8f0', lineHeight: '1.3' }}>{card.title}</p>
+            <p style={{ fontSize: '8.5px', color: '#475569', lineHeight: '1.65' }}>{card.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const Canvas = ({ selectedId, onSelect }) => {
+  const [zoom, setZoom] = useState(85);
+  const [panX, setPanX] = useState(0);
+  const [panY, setPanY] = useState(0);
+  const [isPanning, setIsPanning] = useState(false);
+  const lastMouse = useRef({ x: 0, y: 0 });
+
+  const handleWheel = (e) => {
+    if (e.ctrlKey) {
+      e.preventDefault();
+      setZoom(z => Math.max(25, Math.min(200, z + (e.deltaY > 0 ? -8 : 8))));
+    }
+  };
+  const handleMouseDown = (e) => {
+    if (e.button === 1 || e.altKey) {
+      setIsPanning(true);
+      lastMouse.current = { x: e.clientX, y: e.clientY };
+      e.preventDefault();
+    }
+  };
+  const handleMouseMove = (e) => {
+    if (isPanning) {
+      setPanX(p => p + e.clientX - lastMouse.current.x);
+      setPanY(p => p + e.clientY - lastMouse.current.y);
+      lastMouse.current = { x: e.clientX, y: e.clientY };
+    }
+  };
+
+  return (
+    <div style={{ flex: 1, background: '#111827', position: 'relative', overflow: 'hidden', cursor: isPanning ? 'grabbing' : 'default' }}
+      onWheel={handleWheel} onMouseDown={handleMouseDown}
+      onMouseMove={handleMouseMove} onMouseUp={() => setIsPanning(false)}
+      onMouseLeave={() => setIsPanning(false)}
+    >
+      {/* Grid */}
+      <div style={{
+        position: 'absolute', inset: 0, pointerEvents: 'none',
+        backgroundImage: 'radial-gradient(circle, rgba(79,110,247,0.1) 1px, transparent 1px)',
+        backgroundSize: '26px 26px',
+        backgroundPosition: `${panX % 26}px ${panY % 26}px`,
+      }} />
+
+      {/* Project label */}
+      <div style={{
+        position: 'absolute', top: '14px', left: '50%', transform: 'translateX(-50%)',
+        fontSize: '11px', color: '#374151', fontWeight: '500', pointerEvents: 'none',
+        letterSpacing: '0.4px', userSelect: 'none',
+      }}>New Project – Landing Page</div>
+
+      {/* Zoom controls */}
+      <div style={{
+        position: 'absolute', bottom: '14px', right: '14px',
+        display: 'flex', alignItems: 'center', gap: '4px',
+        background: '#1e2533', borderRadius: '8px', padding: '4px 6px',
+        border: '1px solid #2d3748', zIndex: 10,
+      }}>
+        {[['−', () => setZoom(z => Math.max(25, z-10))], ['+', () => setZoom(z => Math.min(200, z+10))]].map(([label, fn], i) => (
+          <button key={i} onClick={fn} style={{
+            background: 'none', border: 'none', color: '#9ca3af', cursor: 'pointer',
+            fontSize: '17px', lineHeight: 1, padding: '0 4px',
+            fontFamily: 'monospace',
+          }}>{label}</button>
+        ))}
+        <span style={{ fontSize: '11px', color: '#6b7280', minWidth: '38px', textAlign: 'center' }}>{zoom}%</span>
+        <div style={{ width: '1px', height: '14px', background: '#2d3748' }} />
+        <button onClick={() => { setZoom(85); setPanX(0); setPanY(0); }} style={{
+          background: 'none', border: 'none', color: '#6b7280', cursor: 'pointer', fontSize: '10px', padding: '2px 4px',
+        }}>Fit</button>
+      </div>
+
+      {/* Canvas content */}
+      <div style={{
+        position: 'absolute', top: '50%', left: '50%',
+        transform: `translate(calc(-50% + ${panX}px), calc(-50% + ${panY}px)) scale(${zoom/100})`,
+        transformOrigin: 'center center',
+        transition: isPanning ? 'none' : 'transform 0.05s',
+      }}>
+        <LandingPreview selectedId={selectedId} onSelect={onSelect} />
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  RIGHT PANEL — INSPECTOR
+// ═══════════════════════════════════════════════════════════════
+
+const Slider = ({ label, value, min, max, onChange, suffix='' }) => (
+  <div style={{ padding: '3px 12px 7px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <span style={{ fontSize: '11px', color: '#6b7280' }}>{label}</span>
+      <span style={{ fontSize: '10px', color: '#9ca3af', background: '#1e2533', borderRadius: '4px', padding: '1px 5px' }}>{value}{suffix}</span>
+    </div>
+    <div style={{ position: 'relative', height: '5px', borderRadius: '2.5px', background: '#2d3748' }}>
+      <div style={{
+        position: 'absolute', left: 0, top: 0, height: '100%',
+        width: `${((value - min) / (max - min)) * 100}%`,
+        background: 'linear-gradient(90deg, #3b5bdb, #7c9eff)', borderRadius: '2.5px',
+        pointerEvents: 'none',
+      }}/>
+      <input type="range" min={min} max={max} value={value} onChange={e => onChange(Number(e.target.value))}
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '5px', opacity: 0, cursor: 'pointer', margin: 0 }}
+      />
+    </div>
+  </div>
+);
+
+const FSelect = ({ value, options, onChange, style={} }) => (
+  <div style={{ position: 'relative' }}>
+    <select value={value} onChange={e=>onChange(e.target.value)} style={{
+      width: '100%', background: '#1a2133', border: '1px solid #2d3748', borderRadius: '6px',
+      color: '#c9d1d9', fontSize: '11px', padding: '5px 24px 5px 8px',
+      cursor: 'pointer', outline: 'none', ...style,
+    }}>
+      {options.map(o=><option key={o} value={o}>{o}</option>)}
+    </select>
+    <div style={{ position: 'absolute', right: '7px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
+      <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 3L4 5.5L6.5 3" stroke="#6b7280" strokeWidth="1.2" strokeLinecap="round"/></svg>
+    </div>
+  </div>
+);
+
+const Toggle = ({ value, onChange }) => (
+  <div onClick={() => onChange(!value)} style={{
+    width: '32px', height: '17px', borderRadius: '8.5px', position: 'relative', cursor: 'pointer',
+    background: value ? 'linear-gradient(135deg, #3b5bdb, #4c6ef5)' : '#2d3748',
+    transition: 'background 0.2s', flexShrink: 0,
+    boxShadow: value ? '0 0 8px rgba(79,110,247,0.4)' : 'none',
+  }}>
+    <div style={{
+      position: 'absolute', top: '2px',
+      left: value ? 'calc(100% - 15px)' : '2px',
+      width: '13px', height: '13px', borderRadius: '50%', background: '#fff',
+      transition: 'left 0.2s', boxShadow: '0 1px 3px rgba(0,0,0,0.3)',
+    }}/>
+  </div>
+);
+
+const ColorPill = ({ label, value, onChange }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+    <span style={{ fontSize: '9.5px', color: '#6b7280' }}>{label}</span>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', background: '#1a2133', border: '1px solid #2d3748', borderRadius: '6px', padding: '4px 7px' }}>
+      <div style={{ position: 'relative', width: '14px', height: '14px', borderRadius: '3px', flexShrink: 0, overflow: 'hidden', border: '1px solid #4b5563' }}>
+        <div style={{ position: 'absolute', inset: 0, background: value }} />
+        <input type="color" value={value} onChange={e=>onChange(e.target.value)}
+          style={{ position: 'absolute', inset: '-2px', width: '200%', height: '200%', opacity: 0, cursor: 'pointer' }}
+        />
+      </div>
+      <span style={{ fontSize: '9.5px', color: '#6b7280', textTransform: 'uppercase', fontFamily: 'monospace' }}>
+        {value.replace('#','')}
+      </span>
+    </div>
+  </div>
+);
+
+const SectionTitle = ({ children, open, onToggle }) => (
+  <div onClick={onToggle} style={{
+    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+    padding: '7px 12px', cursor: 'pointer', userSelect: 'none',
+  }}>
+    <span style={{ fontSize: '11px', fontWeight: '600', color: '#e2e8f0' }}>{children}</span>
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }}>
+      <path d="M2 4L5 7L8 4" stroke="#6b7280" strokeWidth="1.3" strokeLinecap="round"/>
+    </svg>
+  </div>
+);
+
+const TemplateThumbnail = ({ type }) => {
+  const thumbs = {
+    minimalist: (
+      <div style={{ padding: '8px', background: '#f8fafc', height: '68px' }}>
+        <div style={{ height: '5px', background: '#94a3b8', borderRadius: '2px', width: '55%', marginBottom: '5px' }} />
+        <div style={{ height: '3px', background: '#cbd5e1', borderRadius: '1.5px', width: '80%', marginBottom: '3px' }} />
+        <div style={{ height: '3px', background: '#e2e8f0', borderRadius: '1.5px', width: '65%', marginBottom: '7px' }} />
+        <div style={{ display: 'flex', gap: '4px' }}>
+          {[40, 38, 42].map((h, i) => <div key={i} style={{ flex: 1, height: h, background: '#f1f5f9', borderRadius: '3px', border: '1px solid #e2e8f0' }} />)}
+        </div>
+      </div>
+    ),
+    ecommerce: (
+      <div style={{ padding: '6px', background: '#0f172a', height: '68px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
+          <div style={{ height: '9px', width: '60%', background: '#1e3a5f', borderRadius: '2px' }} />
+          <div style={{ height: '9px', width: '20%', background: '#3b5bdb', borderRadius: '2px' }} />
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '3px' }}>
+          {[0,1,2].map(i => (
+            <div key={i} style={{ background: '#1e293b', borderRadius: '3px', padding: '3px', border: '1px solid rgba(255,255,255,0.05)' }}>
+              <div style={{ height: '22px', background: 'linear-gradient(135deg,#2d3f6b,#1e2d5a)', borderRadius: '2px', marginBottom: '3px' }} />
+              <div style={{ height: '3px', background: '#334155', borderRadius: '1.5px' }} />
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+    portfolio: (
+      <div style={{ padding: '7px', background: '#1a1a2e', height: '68px' }}>
+        <div style={{ display: 'flex', gap: '7px', alignItems: 'center', marginBottom: '7px' }}>
+          <div style={{ width: '20px', height: '20px', borderRadius: '50%', background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', flexShrink: 0 }} />
+          <div>
+            <div style={{ height: '5px', width: '45px', background: '#c084fc', borderRadius: '2px', marginBottom: '3px' }} />
+            <div style={{ height: '3px', width: '30px', background: '#4b5563', borderRadius: '1.5px' }} />
+          </div>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3px' }}>
+          {[0,1,2,3].map(i => <div key={i} style={{ height: '18px', background: 'rgba(99,102,241,0.15)', borderRadius: '3px', border: '1px solid rgba(139,92,246,0.2)' }} />)}
+        </div>
+      </div>
+    ),
+    saas: (
+      <div style={{ padding: '6px', background: '#0d1117', height: '68px' }}>
+        <div style={{ display: 'flex', gap: '3px', alignItems: 'flex-end', height: '36px', marginBottom: '4px' }}>
+          {[{h:28,c:'#1e3a5f'},{h:18,c:'#1e2d5a'},{h:32,c:'#3b5bdb'},{h:15,c:'#1e2d5a'},{h:24,c:'#1e3a5f'}].map((b,i)=>(
+            <div key={i} style={{ flex: 1, height: b.h, background: b.c, borderRadius: '2px 2px 0 0' }} />
+          ))}
+        </div>
+        <div style={{ display: 'flex', gap: '3px' }}>
+          {['#3b5bdb','#1e3a5f','#1e2d5a'].map((c,i) => <div key={i} style={{ flex: 1, height: '8px', background: c, borderRadius: '2px' }} />)}
+        </div>
+      </div>
+    ),
+  };
+  return (
+    <div style={{ borderRadius: '6px 6px 0 0', overflow: 'hidden' }}>
+      {thumbs[type] || null}
+    </div>
+  );
+};
+
+const RightPanel = ({ inspector, onChange }) => {
+  const [openSections, setOpenSections] = useState({ gallery: true, inspector: true, typo: true, layout: true, bg: true, effects: true });
+  const [selectedTemplate, setSelectedTemplate] = useState(null);
+
+  const toggle = (k) => setOpenSections(p => ({...p, [k]: !p[k]}));
+
+  return (
+    <div style={{ width: '218px', background: '#0d1117', borderLeft: '1px solid #1e2533', display: 'flex', flexDirection: 'column', flexShrink: 0, overflowY: 'auto', overflowX: 'hidden' }}>
+      
+      {/* Section header */}
+      <div style={{ padding: '9px 12px 8px', borderBottom: '1px solid #1e2533', display: 'flex', alignItems: 'center', gap: '7px' }}>
+        <div style={{ width: '13px', height: '13px', borderRadius: '3px', background: 'linear-gradient(135deg,#e86a1a,#c44a00)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><rect x="0.5" y="0.5" width="7" height="7" rx="1" stroke="white" strokeWidth="0.8"/><line x1="0.5" y1="3" x2="7.5" y2="3" stroke="white" strokeWidth="0.6"/></svg>
+        </div>
+        <span style={{ fontSize: '12px', fontWeight: '600', color: '#e2e8f0' }}>Hero Section</span>
+      </div>
+
+      {/* Template Gallery */}
+      <div style={{ borderBottom: '1px solid #1e2533' }}>
+        <div onClick={() => toggle('gallery')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 12px', cursor: 'pointer' }}>
+          <span style={{ fontSize: '10px', fontWeight: '600', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.7px' }}>Template Gallery</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style={{ transform: openSections.gallery ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }}>
+            <path d="M2 4L5 7L8 4" stroke="#6b7280" strokeWidth="1.3" strokeLinecap="round"/>
+          </svg>
+        </div>
+        {openSections.gallery && (
+          <div style={{ padding: '0 8px 10px', display: 'flex', flexDirection: 'column', gap: '7px' }}>
+            {templates.map(t => (
+              <div key={t.id} onClick={() => setSelectedTemplate(t.id)} style={{
+                borderRadius: '7px', overflow: 'hidden', cursor: 'pointer',
+                border: selectedTemplate === t.id ? '1.5px solid #4f6ef7' : '1.5px solid #1e2533',
+                transition: 'border-color 0.15s',
+              }}>
+                <TemplateThumbnail type={t.thumbnail} />
+                <div style={{ padding: '5px 8px', background: '#141b22', borderTop: '1px solid #1e2533' }}>
+                  <span style={{ fontSize: '10px', fontWeight: '500', color: '#c9d1d9' }}>{t.name}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Inspector */}
+      <div onClick={() => toggle('inspector')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 12px', cursor: 'pointer', borderBottom: '1px solid #1e2533' }}>
+        <span style={{ fontSize: '10px', fontWeight: '600', color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.7px' }}>Inspector</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" style={{ transform: openSections.inspector ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }}>
+          <path d="M2 4L5 7L8 4" stroke="#6b7280" strokeWidth="1.3" strokeLinecap="round"/>
+        </svg>
+      </div>
+
+      {openSections.inspector && (
+        <>
+          {/* Typography */}
+          <div style={{ borderBottom: '1px solid #1e2533' }}>
+            <SectionTitle open={openSections.typo} onToggle={() => toggle('typo')}>Typography</SectionTitle>
+            {openSections.typo && (
+              <div style={{ padding: '0 12px 10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div>
+                  <span style={{ fontSize: '10px', color: '#6b7280', display: 'block', marginBottom: '4px' }}>Font Family</span>
+                  <FSelect value={inspector.typography.fontFamily} options={['Inter','Roboto','Poppins','DM Sans','Space Grotesk','Montserrat']} onChange={v=>onChange('typography','fontFamily',v)} />
+                </div>
+                <div>
+                  <span style={{ fontSize: '10px', color: '#6b7280', display: 'block', marginBottom: '4px' }}>Weight</span>
+                  <FSelect value={inspector.typography.weight} options={['Thin','Light','Regular','Medium','SemiBold','Bold','ExtraBold','Black']} onChange={v=>onChange('typography','weight',v)} />
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                  <div>
+                    <span style={{ fontSize: '10px', color: '#6b7280', display: 'block', marginBottom: '4px' }}>Size</span>
+                    <div style={{ display: 'flex', alignItems: 'center', background: '#1a2133', border: '1px solid #2d3748', borderRadius: '6px', overflow: 'hidden' }}>
+                      <input type="number" value={inspector.typography.size} onChange={e=>onChange('typography','size',Number(e.target.value))} style={{ flex: 1, background: 'none', border: 'none', outline: 'none', color: '#c9d1d9', fontSize: '11px', padding: '5px 6px', minWidth: 0 }} />
+                      <span style={{ fontSize: '9px', color: '#6b7280', padding: '0 6px 0 2px' }}>px</span>
+                    </div>
+                  </div>
+                  <div>
+                    <span style={{ fontSize: '10px', color: '#6b7280', display: 'block', marginBottom: '4px' }}>Line Height</span>
+                    <input type="number" step="0.1" value={inspector.typography.lineHeight} onChange={e=>onChange('typography','lineHeight',Number(e.target.value))} style={{ width: '100%', background: '#1a2133', border: '1px solid #2d3748', borderRadius: '6px', outline: 'none', color: '#c9d1d9', fontSize: '11px', padding: '5px 8px' }} />
+                  </div>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                  <ColorPill label="Color" value={inspector.typography.color} onChange={v=>onChange('typography','color',v)} />
+                  <ColorPill label="Light Color" value={inspector.typography.lightColor} onChange={v=>onChange('typography','lightColor',v)} />
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Layout */}
+          <div style={{ borderBottom: '1px solid #1e2533' }}>
+            <SectionTitle open={openSections.layout} onToggle={() => toggle('layout')}>Layout</SectionTitle>
+            {openSections.layout && (
+              <div style={{ paddingBottom: '8px' }}>
+                <Slider label="Padding" value={inspector.layout.padding} min={0} max={128} onChange={v=>onChange('layout','padding',v)} suffix="px" />
+                <Slider label="Margin" value={inspector.layout.margin} min={0} max={64} onChange={v=>onChange('layout','margin',v)} suffix="px" />
+                <div style={{ padding: '3px 12px 5px' }}>
+                  <span style={{ fontSize: '10px', color: '#6b7280', display: 'block', marginBottom: '4px' }}>Alignment</span>
+                  <FSelect value={inspector.layout.alignment} options={['Left','Center','Right','Justify']} onChange={v=>onChange('layout','alignment',v)} />
+                </div>
+                <div style={{ padding: '3px 12px 5px' }}>
+                  <span style={{ fontSize: '10px', color: '#6b7280', display: 'block', marginBottom: '4px' }}>Width</span>
+                  <FSelect value={inspector.layout.width} options={['Full','Auto','50%','75%','Custom']} onChange={v=>onChange('layout','width',v)} />
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Background */}
+          <div style={{ borderBottom: '1px solid #1e2533' }}>
+            <SectionTitle open={openSections.bg} onToggle={() => toggle('bg')}>Background</SectionTitle>
+            {openSections.bg && (
+              <div style={{ padding: '0 12px 12px', display: 'flex', flexDirection: 'column', gap: '9px' }}>
+                <div style={{ display: 'flex', gap: '9px' }}>
+                  <div style={{
+                    width: '62px', height: '62px', borderRadius: '9px', flexShrink: 0,
+                    background: `linear-gradient(135deg, ${inspector.background.color1}, ${inspector.background.color2})`,
+                    border: '1px solid #2d3748', cursor: 'pointer',
+                    boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.04)',
+                  }} />
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '7px' }}>
+                    <ColorPill label="Color 1" value={inspector.background.color1} onChange={v=>onChange('background','color1',v)} />
+                    <ColorPill label="Color 2" value={inspector.background.color2} onChange={v=>onChange('background','color2',v)} />
+                  </div>
+                </div>
+                <button style={{
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
+                  background: '#1a2133', border: '1.5px dashed #2d3748', borderRadius: '7px',
+                  padding: '7px', color: '#6b7280', fontSize: '11px', cursor: 'pointer',
+                  transition: 'all 0.15s',
+                }}
+                  onMouseEnter={e=>{e.currentTarget.style.borderColor='#4f6ef7';e.currentTarget.style.color='#7c9eff';}}
+                  onMouseLeave={e=>{e.currentTarget.style.borderColor='#2d3748';e.currentTarget.style.color='#6b7280';}}
+                >
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+                    <path d="M5.5 1V8M2 4.5L5.5 1L9 4.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="0.5" y1="10" x2="10.5" y2="10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
+                  </svg>
+                  Upload
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Effects */}
+          <div>
+            <SectionTitle open={openSections.effects} onToggle={() => toggle('effects')}>Effects</SectionTitle>
+            {openSections.effects && (
+              <div style={{ padding: '0 12px 12px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ fontSize: '11px', color: '#9ca3af', flexShrink: 0 }}>Shadow</span>
+                  <div style={{ flex: 1, height: '4px', borderRadius: '2px', background: '#2d3748', position: 'relative' }}>
+                    <div style={{ width: '72%', height: '100%', background: 'linear-gradient(90deg,#3b5bdb,#7c9eff)', borderRadius: '2px' }} />
+                  </div>
+                  <FSelect value={inspector.effects.shadow} options={['None','Small','Medium','Large','XL']}
+                    onChange={v=>onChange('effects','shadow',v)}
+                    style={{ width: '64px', fontSize: '10px', padding: '4px 20px 4px 6px' }}
+                  />
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '11px', color: '#9ca3af' }}>Glassmorphism</span>
+                  <Toggle value={inspector.effects.glassmorphism} onChange={v=>onChange('effects','glassmorphism',v)} />
+                </div>
+              </div>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  APP ROOT
+// ═══════════════════════════════════════════════════════════════
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('tiger');
+  const [selectedId, setSelectedId] = useState('hero-section');
+  const [inspector, setInspector] = useState(defaultInspector);
+
+  const handleChange = useCallback((key, subKey, value) => {
+    setInspector(prev => ({ ...prev, [key]: { ...prev[key], [subKey]: value } }));
+  }, []);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', width: '100vw', height: '100vh', background: '#0a0d12', overflow: 'hidden' }}>
+      <TopBar activeTab={activeTab} onTabChange={setActiveTab} />
+      <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+        <LeftSidebar selectedId={selectedId} onSelect={setSelectedId} />
+        <Canvas selectedId={selectedId} onSelect={setSelectedId} />
+        <RightPanel inspector={inspector} onChange={handleChange} />
+      </div>
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

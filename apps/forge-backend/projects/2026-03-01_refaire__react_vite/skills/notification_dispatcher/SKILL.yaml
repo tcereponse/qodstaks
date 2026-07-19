@@ -1,0 +1,69 @@
+name: notification_dispatcher
+description: A unified hub for dispatching multi-channel notifications (Email, Telegram, Discord, Push). Subscribes to system events, manages user preferences, and handles channel-specific formatting and delivery.
+metadata:
+  category: infrastructure
+  complexity: medium
+  critical_path: false
+version: "1.0.0"
+last_tested: "2026-03-01"
+compatibility:
+  - Resend (Email)
+  - Telegram Bot API
+  - Discord Webhooks
+  - Web Push API
+inputs:
+  - name: event_payload
+    type: object
+    description: The payload from an internal system event (e.g., { type: 'order.created', orderId: '123', userId: 'abc' }).
+    required: true
+  - name: tenant_id
+    type: string
+    description: The tenant context for fetching brand-specific notification templates and settings.
+    required: true
+outputs:
+  - name: delivery_results
+    type: array
+    description: Array of results per channel attempt, e.g., [{ channel: 'email', status: 'sent', messageId: '...' }, { channel: 'telegram', status: 'failed', error: '...' }].
+  - name: user_preferences
+    type: object
+    description: The aggregated notification preferences for the target user(s) involved in the event.
+behavior:
+  - step: Listen for events from the EventBus.
+    action: `src/Level2_TransmissionNetwork/NotificationHub.ts` subscribes to relevant events (order.*, user.*, inventory.*) on the `EventBus`.
+  - step: Determine recipients and fetch preferences.
+    action: For the `event_payload`, query the database via `src/Level4_IndustrialSupply/DatabaseClient.ts` to find target users and their notification preferences.
+  - step: Render channel-specific content.
+    action: Use template files (e.g., `templates/email/order_created.html`) and the `event_payload` to generate formatted messages for each enabled channel.
+  - step: Dispatch notifications concurrently.
+    action: For each enabled channel (email, telegram, etc.), call the respective service client (Resend SDK, Telegram bot API) to send the message.
+  - step: type: mcp_tool_call
+    tool: mcp__resend__send_email
+    params:
+      to: "{{user.email}}"
+      subject: "Your LUXE Store Order #{{orderId}}"
+      html: "{{rendered_html_content}}"
+      from: "notifications@{{tenant_id}}.luxe.store"
+    purpose: Delegate the actual email sending to the Resend MCP server, ensuring reliable delivery and tracking.
+  - step: Log results and handle failures.
+    action: Record each attempt's status in the `delivery_results` output and persist to a notifications log table. For failures, implement retry logic for transient errors.
+test_scenarios:
+  happy_path:
+    - `order.created` event triggers. User has email and Telegram enabled. Output `delivery_results` shows both sent successfully.
+  edge_cases:
+    - User has all notifications disabled. No dispatch attempts are made.
+    - Event payload contains multiple recipients (e.g., admin alert).
+  error_cases:
+    - Email service (Resend) is temporarily down. Retry logic is triggered and logged.
+    - Invalid Telegram chat ID. Mark channel as failed for that user and update preferences.
+error_handling:
+  template_rendering_error:
+    recovery_action: Fall back to a plain-text default template and log the error.
+  channel_service_error:
+    recovery_action: Retry up to 3 times with exponential backoff. If all retries fail, log critically and optionally queue for later manual review.
+  missing_user_preferences:
+    recovery_action: Apply tenant-level default preferences.
+safety_guidelines:
+  - Respect user opt-outs and communication preferences strictly.
+  - Do not include sensitive information (full payment details) in certain channels like push notifications.
+  - Validate all dynamic content in templates to prevent injection attacks.
+  - Implement rate limiting per user/channel to prevent notification spam.

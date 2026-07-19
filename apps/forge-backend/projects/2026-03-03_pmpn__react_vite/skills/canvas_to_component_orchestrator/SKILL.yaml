@@ -1,0 +1,58 @@
+name: Canvas to Component Orchestrator
+description: Transforms Canvas design specifications into fully interactive React components with pixel-perfect fidelity and real-time state synchronization
+version: "1.0.0"
+last_tested: "2026-03-03"
+compatibility: ["React 19", "TypeScript 5.5", "Socket.IO 4.7", "Framer Motion 11"]
+inputs:
+  - name: canvas_json
+    type: object
+    description: Canvas design specification with component definitions and interactions
+    required: true
+  - name: session_id
+    type: string
+    description: User session identifier for real-time collaboration
+    required: false
+outputs:
+  - name: react_components
+    type: array
+    description: Generated React components with interaction handlers
+  - name: state_schema
+    type: object
+    description: TypeScript interfaces for component state management
+  - name: animation_config
+    type: object
+    description: Framer Motion animation configurations
+behavior:
+  - step: Parse and validate Canvas JSON structure
+    action: Validate incoming Canvas specification against schema
+    file: apps/luxe-store-frontend/src/lib/canvas/CanvasProcessor.ts
+  - step: Extract component definitions and interaction mappings
+    action: Transform Canvas elements into React component blueprints
+    file: apps/luxe-store-frontend/src/lib/canvas/InteractionMapper.ts
+  - type: mcp_tool_call
+    tool: mcp__figma__get_design_tokens
+    params:
+      path: "design_system.json"
+      include_components: true
+  - step: Generate TypeScript interfaces for state management
+    action: Create type-safe state schemas based on component interactions
+    file: apps/luxe-store-frontend/src/types/canvas-generated.ts
+  - step: Build React components with Framer Motion animations
+    action: Assemble components with proper styling and animation hooks
+    file: apps/luxe-store-frontend/src/components/canvas/CanvasRenderer.tsx
+  - step: Initialize real-time synchronization for collaborative features
+    action: Connect components to WebSocket for live updates
+    file: apps/luxe-store-frontend/src/lib/realtime/SyncEngine.ts
+test_scenarios:
+  - happy_path: Complete Canvas spec with all component types
+  - edge_case: Canvas with nested interactive elements
+  - error_case: Malformed Canvas JSON with missing required fields
+error_handling:
+  validation_error: Log error and return fallback UI components
+  network_timeout: Retry connection with exponential backoff
+  schema_mismatch: Use default component templates with warnings
+safety_guidelines:
+  - Validate all user inputs before component generation
+  - Sanitize dynamic content to prevent XSS attacks
+  - Implement rate limiting for Canvas processing requests
+  - Use Content Security Policy for generated components

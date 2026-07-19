@@ -1,0 +1,55 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/path/to/canvasmoi-project"
+      ],
+      "env": {}
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://localhost:5432/canvasmoi"
+      ],
+      "env": {
+        "PGPASSWORD": "your_password_here"
+      }
+    },
+    "web-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-web-search"
+      ],
+      "env": {
+        "SERPAPI_API_KEY": "your_serpapi_key_here"
+      }
+    },
+    "canvas-parser": {
+      "command": "node",
+      "args": [
+        "./src/Substation/CanvasParser.js"
+      ],
+      "env": {
+        "NODE_ENV": "development",
+        "CANVAS_API_KEY": "your_canvas_api_key_here"
+      }
+    },
+    "component-factory": {
+      "command": "node",
+      "args": [
+        "./src/Substation/ComponentFactory.js"
+      ],
+      "env": {
+        "NODE_ENV": "development",
+        "NEXTUI_VERSION": "2.4.0",
+        "FRAMER_MOTION_VERSION": "11.11.7"
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+name: stripe_billing_orchestrator
+description: Manages the complete Stripe billing lifecycle for multi-tenant SaaS. Handles subscription creation/updates/cancellation, usage-based metering, invoice generation, webhook processing, and synchronizes billing status with internal tenant records.
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility: ["Stripe API", "Prisma", "PostgreSQL"]
+inputs:
+  - name: event_type
+    type: string
+    description: Stripe webhook event type (e.g., customer.subscription.created, invoice.paid)
+    required: true
+  - name: stripe_event_payload
+    type: object
+    description: Full event object from Stripe webhook
+    required: true
+  - name: tenant_id
+    type: string
+    description: Internal tenant ID for UI-initiated actions (e.g., upgrade plan)
+    required: false
+outputs:
+  - name: updated_tenant
+    type: object
+    description: Updated Tenant record with new subscription status, plan, and limits
+  - name: created_invoice
+    type: object
+    description: Created Invoice record in internal database
+behavior:
+  - step: Verify Stripe webhook signature
+    action: For webhook calls, validate signature using Stripe secret to prevent forgery
+    file: apps/api/src/modules/billing/webhooks/stripe.webhook.ts
+  - step: Route event to appropriate handler
+    action: Switch statement on `event_type` to call specific service method
+    file: apps/api/src/modules/billing/billing.service.ts
+  - step: Handle subscription lifecycle events
+    action: For events like `created`, `updated`, `deleted`, sync status to `Tenant.subscriptionStatus` and `Subscription` Prisma model
+    file: apps/api/src/prisma/schema.prisma
+  - step: Handle invoice events
+    action: For `invoice.paid`, `invoice.payment_failed`, update `Invoice` model and tenant's billing status
+  - step: Report usage for metered billing
+    action: Periodically call Stripe API to report usage counts (e.g., AI queries, storage GB) from internal metrics
+    file: apps/api/src/modules/billing/subscriptions/subscription.service.ts
+  - step: Handle UI-initiated checkout
+    action: Create Stripe Checkout Session for `tenant_id`, passing `client_reference_id` as tenant_id
+    file: apps/web/src/app/(dashboard)/billing/page.tsx
+  - step: type: mcp_tool_call
+    tool: mcp__billing__record_transaction
+    params:
+      tenant_id: "{{tenant_id}}"
+      amount: "{{invoice_amount}}"
+      currency: "{{currency}}"
+      status: "{{payment_status}}"
+test_scenarios:
+  - happy_path: New tenant subscribes via Stripe Checkout, webhook syncs `active` status, dashboard unlocks
+  - edge_case: Subscription renews but payment fails (tenant status set to `past_due`, features limited)
+  - error_case: Stripe webhook received twice (idempotency handled via Stripe event ID)
+  - error_case: Database update fails after successful Stripe charge (manual reconciliation needed)
+error_handling:
+  webhook_signature_invalid: Respond with HTTP 401 and log security alert
+  database_update_failed: Retry update 3 times, then queue for manual review and notify admin
+  stripe_api_error: Implement exponential backoff for retries on idempotent operations
+safety_guidelines:
+  - Never expose Stripe secret keys in client-side code or logs
+  - Use idempotency keys for all Stripe API calls to prevent duplicate charges
+  - Regularly audit `Tenant` vs Stripe Customer status for drift
+  - Encrypt sensitive customer billing details stored in `Invoice` model

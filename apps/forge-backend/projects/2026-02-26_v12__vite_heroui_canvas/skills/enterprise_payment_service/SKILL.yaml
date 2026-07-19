@@ -1,0 +1,86 @@
+name: enterprise_payment_service
+description: Pentagon Level 3 payment processing service with Stripe integration, subscription management, invoicing, and multi-tenant billing isolation
+version: "1.0.0"
+last_tested: "2026-02-26"
+compatibility: ["Stripe API", "React 18+", "TypeScript 5.0+", "PostgreSQL", "Redis"]
+inputs:
+  - name: payment_intent
+    type: object
+    description: Payment intent with amount, currency, and customer details
+    required: true
+  - name: tenant_context
+    type: object
+    description: Tenant context for billing isolation and configuration
+    required: true
+  - name: user_context
+    type: object
+    description: Authenticated user making the payment
+    required: true
+  - name: subscription_plan
+    type: object
+    description: Subscription plan details for recurring payments
+    required: false
+outputs:
+  - name: payment_result
+    type: object
+    description: Payment processing result with status and transaction ID
+  - name: customer_record
+    type: object
+    description: Updated or created Stripe customer record
+  - name: invoice_details
+    type: object
+    description: Generated invoice details for the transaction
+  - name: subscription_details
+    type: object
+    description: Subscription details for recurring payments
+behavior:
+  - step: Validate payment request
+    action: Validate input against business rules and tenant limits
+    file: src/Level3_Substation/PaymentService.ts
+  - step: Create/retrieve Stripe customer
+    action: Create customer in Stripe or retrieve existing
+    file: src/Level3_Substation/PaymentService.ts
+  - step: Process payment based on type
+    action: Handle one-time payment or subscription creation
+    file: src/Level3_Substation/PaymentService.ts
+  - step: Update tenant billing records
+    action: Update local database with payment information
+    file: src/Level4_Microgrid/DatabaseClient.ts
+  - step: Generate invoice
+    action: Create invoice in Stripe and store locally
+    file: src/Level3_Substation/PaymentService.ts
+  - step: Cache result for performance
+    action: Cache payment result in Redis for quick retrieval
+    file: src/Level4_Microgrid/RedisCache.ts
+  - step: Send payment confirmation
+    action: Trigger notification via NotificationService
+    file: src/Level3_Substation/NotificationService.ts
+  - type: mcp_tool_call
+    tool: mcp__stripe__create_payment_intent
+    params:
+      amount: "{{amount}}"
+      currency: "{{currency}}"
+      customer: "{{customer_id}}"
+      metadata:
+        tenantId: "{{tenant_id}}"
+        userId: "{{user_id}}"
+test_scenarios:
+  - happy_path: Successful one-time payment
+  - happy_path: Subscription creation with trial period
+  - happy_path: Invoice generation and delivery
+  - edge_case: Payment with coupon/discount
+  - edge_case: International payment with currency conversion
+  - error_case: Insufficient funds
+  - error_case: Card declined
+  - error_case: Network timeout during processing
+error_handling:
+  payment_declined: "Return user-friendly error, suggest alternative payment method"
+  stripe_api_error: "Retry with exponential backoff, log for monitoring"
+  validation_error: "Return detailed validation errors to client"
+  duplicate_payment: "Detect and prevent duplicate payment attempts"
+safety_guidelines:
+  - "Never log full credit card details"
+  - "Use PCI-compliant Stripe Elements for card collection"
+  - "Implement idempotency keys for all payment requests"
+  - "Regularly audit payment logs for anomalies"
+  - "Maintain separate Stripe accounts per tenant for data isolation"

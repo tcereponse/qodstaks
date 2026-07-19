@@ -1,0 +1,202 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize project structure with Pentagon Architecture 2.0",
+    "status": "pending",
+    "file_ref": "/apps/v5canvas-web",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Set up core package structure with clean separation",
+    "status": "pending",
+    "file_ref": "/packages/@v5canvas/core",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Implement Canvas Parser interface",
+    "status": "pending",
+    "file_ref": "/packages/@v5canvas/parser",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Create UI component foundation",
+    "status": "pending",
+    "file_ref": "/packages/@v5canvas/ui",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Set up build system and dependencies",
+    "status": "pending",
+    "file_ref": "/package.json",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement Canvas Parser service",
+    "status": "pending",
+    "file_ref": "/services/canvas-processor/src/canvas-parser.js",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Create Component Factory with Factory pattern",
+    "status": "pending",
+    "file_ref": "/services/canvas-processor/src/component-factory.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Build Style Engine for CSS generation",
+    "status": "pending",
+    "file_ref": "/services/style-engine/src/style-engine.js",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Implement Interaction Router",
+    "status": "pending",
+    "file_ref": "/services/interaction-router/src/interaction-router.js",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Create Gateway API endpoints",
+    "status": "pending",
+    "file_ref": "/apps/v5canvas-web/src/gateway/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Implement Event Bus (Singleton)",
+    "status": "pending",
+    "file_ref": "/src/transmission/event-bus.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Build Interaction Dispatcher",
+    "status": "pending",
+    "file_ref": "/src/transmission/interaction-dispatcher.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Create Canvas Processor business logic",
+    "status": "pending",
+    "file_ref": "/src/substation/canvas-processor.js",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Implement Validation Engine",
+    "status": "pending",
+    "file_ref": "/src/substation/validation-engine.js",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Add Transformation Logic",
+    "status": "pending",
+    "file_ref": "/src/substation/transformation-logic.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Implement Canvas Store",
+    "status": "pending",
+    "file_ref": "/src/microgrid/canvas-store.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Create Style Cache",
+    "status": "pending",
+    "file_ref": "/src/microgrid/style-cache.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Build Component Registry",
+    "status": "pending",
+    "file_ref": "/src/microgrid/component-registry.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Implement UI State management",
+    "status": "pending",
+    "file_ref": "/src/enduser/ui-state.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Create Interaction State tracker",
+    "status": "pending",
+    "file_ref": "/src/enduser/interaction-state.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Integrate all Pentagon layers",
+    "status": "pending",
+    "file_ref": "/apps/v5canvas-web/src/main.js",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Implement end-to-end canvas processing pipeline",
+    "status": "pending",
+    "file_ref": "/packages/@v5canvas/engine",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Add comprehensive error handling",
+    "status": "pending",
+    "file_ref": "/src/substation/error-handler.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Create performance monitoring",
+    "status": "pending",
+    "file_ref": "/src/transmission/realtime-manager.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 2
+  }
+]

@@ -1,0 +1,60 @@
+name: widget_context_collector
+description: Collects and packages real-time page context, user behavior, and metadata from the end-user's browser for AI context enrichment.
+version: "1.0.0"
+last_tested: "2026-02-19"
+compatibility:
+  - react
+  - typescript
+  - vanilla-js
+inputs:
+  - name: page_load_event
+    type: event
+    description: Triggered on widget initialization.
+  - name: user_interaction_event
+    type: event
+    description: Clicks, scrolls, form interactions (configurable).
+  - name: conversation_start_event
+    type: event
+    description: Triggered when user opens chat widget.
+outputs:
+  - name: context_package
+    type: object
+    description: Structured context data sent with each message.
+    structure:
+      url: string
+      pageTitle: string
+      referrer: string
+      viewport: object
+      timeOnPage: number
+      interactionEvents: array
+      localStorageKeys: array (anonymized)
+behavior:
+  - step: Initialize collector on widget load.
+    action: Set up listeners for page events and interactions defined in website configuration.
+    details: Logic in `apps/widget/src/lib/contextCollector.ts`.
+  - step: Capture baseline page data.
+    action: Collect URL, title, referrer, viewport size, and timestamp.
+    details: Use browser `window` and `document` APIs.
+  - step: Record user interactions.
+    action: Log anonymized interaction events (e.g., 'clicked #add-to-cart').
+    details: Use event delegation on document body, filtered by configurable selectors.
+  - step: Package context on message send.
+    action: Assemble current context state and attach to the message payload.
+    details: Function `getCurrentContext()` called from `apps/widget/src/components/ChatInput.tsx`.
+  - step: Transmit context with message.
+    action: Send context package as part of the `metadata` field to the Central layer.
+    details: Via `convex/messages.ts` `sendMessage` mutation.
+test_scenarios:
+  - happy_path: Context collected and sent successfully with first message.
+  - edge_case: Single Page Application (SPA) navigation, context updates on route change.
+  - edge_case: User has 'do not track' enabled, anonymizes data appropriately.
+  - error_case: LocalStorage access blocked by browser policy, fails gracefully.
+error_handling:
+  context_serialization_error:
+    recovery_action: Send minimal context (URL only) and log warning.
+  excessive_data_volume:
+    recovery_action: Truncate interaction event history to last 20 events.
+safety_guidelines:
+  - Do not collect or transmit personally identifiable information (PII) without explicit consent.
+  - Anonymize all data where possible (e.g., hash localStorage keys).
+  - Context collection must be transparent and configurable by the website admin.

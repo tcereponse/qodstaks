@@ -1,0 +1,48 @@
+{
+  "version": "nucleus-v2",
+  "forgeVersion": "2.0.0",
+  "generatedAt": "2026-02-20T00:51:32.779Z",
+  "projectName": "audit_nuclear_test",
+  "sourcePromptPreview": "Application SaaS multi-tenant avec Stripe, authentification OAuth, agent IA avec RAG, websockets temps reel et dashboard admin\n\n--- FULL PROJECT SCOPE ---\nProject Name: audit_nuclear_test\nBusiness & Technical Objective: Deliver a production-ready implementation for audit_nuclear_test on stack turborepo-nest. Primary directive: Application SaaS multi-tenant avec Stripe, authentification OAuth, agent IA avec RAG, websockets temps reel et dashboard admin\nExternal Documentation:\n- none\n\nIMPORTANT: G",
+  "targetEngine": "turborepo-nest",
+  "stackLabel": "Turborepo (Next + Nest)",
+  "isComplex": true,
+  "canonicalStructure": {
+    "monorepo": true,
+    "apps": [
+      "web",
+      "api"
+    ],
+    "packages": [
+      "database"
+    ],
+    "services": [],
+    "rootFiles": [
+      "package.json",
+      "pnpm-workspace.yaml"
+    ],
+    "dbEngine": "prisma",
+    "authStrategy": "custom"
+  },
+  "meta": {
+    "tokensUsed": 107736
+  },
+  "artifactRoots": {
+    "specs": "specs/",
+    "tiger": ".tiger/",
+    "skills": "skills/",
+    "buildOutput": "e:/Qodstaks/staks-build/audit_nuclear_test__turborepo_nest"
+  },
+  "requiredArtifacts": [
+    "specs/BLUEPRINT.md",
+    "specs/IMPLEMENTATION_PLAN.md",
+    "blueprint.md",
+    "implementation_plan.md",
+    "nuclear_manifest.json",
+    "README.md",
+    ".tiger/LLMDOC/01_CONTEXT.md",
+    ".tiger/LLMDOC/02_ARCHITECTURE.md",
+    ".tiger/LLMDOC/03_IMPLEMENTATION.md",
+    ".tiger/LLMDOC/04_SKILLS_ROUTING.md"
+  ]
+}

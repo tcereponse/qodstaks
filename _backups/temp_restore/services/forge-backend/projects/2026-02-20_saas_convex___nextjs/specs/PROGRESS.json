@@ -1,0 +1,175 @@
+{
+  "project": "saas_convex_",
+  "generatedAt": "2026-02-20T01:25:45.076Z",
+  "forgeVersion": "2.0.0",
+  "completionPercent": 0,
+  "totalTasks": 26,
+  "completedTasks": 0,
+  "phases": {
+    "phase_1": {
+      "total": 6,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P1-T1",
+          "title": "Initialize Next.js project with TypeScript, Tailwind CSS, and Convex",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T2",
+          "title": "Set up project structure with Pentagon Architecture folders",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T3",
+          "title": "Configure Convex backend with initial schema",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T4",
+          "title": "Implement authentication layout and routes",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T5",
+          "title": "Create protected dashboard layout",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T6",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_2": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P2-T1",
+          "title": "Implement Convex real-time hooks and utilities",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T2",
+          "title": "Create event bus system for cross-module communication",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T3",
+          "title": "Build WebSocket connection manager for chat",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T4",
+          "title": "Set up multi-channel notification dispatcher",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_3": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P3-T1",
+          "title": "Implement AI Agent Orchestrator with handoff logic",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T2",
+          "title": "Create Memory System for storing/retrieving training data",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T3",
+          "title": "Build Conversation Engine for message routing",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T4",
+          "title": "Integrate AI providers (Claude/OpenAI)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_4": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P4-T1",
+          "title": "Build embeddable Chat Widget TypeScript SDK",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T2",
+          "title": "Create Admin Dashboard main page with live conversations",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T3",
+          "title": "Implement Sites management interface",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T4",
+          "title": "Build Conversations view with user context",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_5": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P5-T1",
+          "title": "Implement Stripe subscription management",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T2",
+          "title": "Add file upload handling for screenshots/attachments",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T3",
+          "title": "Create scheduled jobs for memory processing",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T4",
+          "title": "Build analytics and reporting dashboard",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    }
+  }
+}

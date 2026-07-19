@@ -1,0 +1,260 @@
+# Guide d'Implémentation Technique pour l'Équipe de Développement - Projet QOD
+
+Ce document fournit des instructions détaillées et des extraits de code pour mettre en œuvre les fonctionnalités clés du projet QOD : le service de routage multi-LLM, les composants d'interface utilisateur "Cyber-Terminal" et le tunnel de connexion distant automatisé.
+
+---
+
+## 1. Implémentation du Prototype de Routage Multi-LLM (`OpenClawService`)
+
+L'objectif est de construire un service capable de diriger les requêtes vers différents fournisseurs de modèles de langage (LLM) de manière dynamique. Pour ce prototype, nous nous concentrerons sur OpenAI et DeepSeek.
+
+### 1.1. Structure du Service
+
+Créez un nouveau fichier `openclaw-service.ts` dans le répertoire `gateway/src/services/`. Ce service exportera une classe `OpenClawService` qui centralisera la logique de communication avec les LLMs.
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/services/openclaw-service.ts`
+
+```typescript
+import { Socket } from 'socket.io';
+// Importez les SDK nécessaires, par exemple, 'openai'
+// const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+// Définir les types pour les fournisseurs et les messages
+type Provider = 'openai' | 'deepseek';
+
+interface ChatMessage {
+  prompt: string;
+  provider: Provider;
+}
+
+export class OpenClawService {
+  constructor() {
+    // Initialiser les clients pour chaque fournisseur si nécessaire
+  }
+
+  async handleMessage(message: ChatMessage, socket: Socket) {
+    console.log(`Routing prompt to ${message.provider}`);
+
+    // Logique de streaming
+    try {
+      const stream = this.getProviderStream(message.provider, message.prompt);
+      const messageId = `msg_${Date.now()}`;
+
+      for await (const chunk of stream) {
+        const content = chunk.choices[0]?.delta?.content || '';
+        if (content) {
+          socket.emit('chat:stream', { id: messageId, content });
+        }
+      }
+      socket.emit('chat:end', { id: messageId });
+    } catch (error) {
+      console.error(`Error streaming from ${message.provider}:`, error);
+      socket.emit('chat:error', { message: 'Failed to get response from provider.' });
+    }
+  }
+
+  private getProviderStream(provider: Provider, prompt: string) {
+    switch (provider) {
+      case 'openai':
+        // return openai.chat.completions.create({ model: 'gpt-4o', messages: [{ role: 'user', content: prompt }], stream: true });
+        throw new Error('OpenAI provider not fully implemented.'); // Placeholder
+      case 'deepseek':
+        // Logique pour appeler l'API de DeepSeek en streaming
+        throw new Error('DeepSeek provider not implemented.'); // Placeholder
+      default:
+        throw new Error(`Unsupported provider: ${provider}`);
+    }
+  }
+}
+```
+
+### 1.2. Intégration dans le Gateway
+
+Modifiez le fichier `gateway/src/index.ts` pour utiliser ce nouveau service lorsque des messages WebSocket sont reçus.
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/index.ts`
+
+```typescript
+// ... (imports existants)
+import { OpenClawService } from './services/openclaw-service'; // Assurez-vous que le chemin est correct
+
+// ... (initialisation express, io, etc.)
+
+const openClawService = new OpenClawService();
+
+io.on('connection', (socket) => {
+  console.log('A user connected via WebSocket');
+
+  socket.on('chat:message', (message) => {
+    console.log('Received chat message:', message);
+    // Transférer le message au service de routage
+    openClawService.handleMessage(message, socket);
+  });
+
+  socket.on('disconnect', () => {
+    console.log('User disconnected');
+  });
+});
+
+// ... (server.listen)
+```
+
+---
+
+## 2. Génération des Composants UI "Cyber-Terminal"
+
+Ces composants React Native, stylisés avec NativeWind, formeront le cœur de l'interface mobile. Ils doivent être placés dans le répertoire `mobile/src/components/`.
+
+### 2.1. `TerminalBox`
+
+Ce composant sert de conteneur principal pour l'affichage des messages du chat, avec un style distinctif.
+
+**Chemin :** `/home/ubuntu/project_docs/mobile/src/components/Terminal/TerminalBox.tsx`
+
+```tsx
+import React from 'react';
+import { View, ScrollView, Text } from 'react-native';
+import { styled } from 'nativewind';
+
+const StyledView = styled(View);
+const StyledScrollView = styled(ScrollView);
+
+interface TerminalBoxProps {
+  children: React.ReactNode;
+}
+
+export const TerminalBox: React.FC<TerminalBoxProps> = ({ children }) => {
+  const scrollViewRef = React.useRef<ScrollView>(null);
+
+  return (
+    <StyledView className="flex-1 bg-[#0D1117] border-2 border-[#00F5FF] p-3 rounded-md shadow-lg shadow-[#00F5FF]/50">
+      <StyledScrollView
+        ref={scrollViewRef}
+        onContentSizeChange={() => scrollViewRef.current?.scrollToEnd({ animated: true })}
+        showsVerticalScrollIndicator={false}
+      >
+        {children}
+      </StyledScrollView>
+    </StyledView>
+  );
+};
+```
+
+### 2.2. `ChatInput`
+
+Ce composant fournit le champ de saisie pour l'utilisateur, avec une apparence cohérente.
+
+**Chemin :** `/home/ubuntu/project_docs/mobile/src/components/Chat/ChatInput.tsx`
+
+```tsx
+import React from 'react';
+import { TextInput, View, TouchableOpacity, Text } from 'react-native';
+import { styled } from 'nativewind';
+
+const StyledInput = styled(TextInput);
+const StyledView = styled(View);
+const StyledButton = styled(TouchableOpacity);
+const StyledText = styled(Text);
+
+interface ChatInputProps {
+  value: string;
+  onChange: (text: string) => void;
+  onSubmit: () => void;
+}
+
+export const ChatInput: React.FC<ChatInputProps> = ({ value, onChange, onSubmit }) => {
+  return (
+    <StyledView className="flex-row items-center bg-gray-900/80 border-t border-[#00F5FF]/50 p-2">
+      <StyledInput
+        className="flex-1 text-white font-mono text-base p-3 bg-gray-800 rounded-lg border border-cyan-700"
+        placeholder="/commande ou message..."
+        placeholderTextColor="#6b7280"
+        value={value}
+        onChangeText={onChange}
+        onSubmitEditing={onSubmit}
+        autoCapitalize="none"
+        autoCorrect={false}
+      />
+      <StyledButton onPress={onSubmit} className="ml-2 bg-[#FF6B35] p-3 rounded-lg">
+        <StyledText className="text-white font-bold">Send</StyledText>
+      </StyledButton>
+    </StyledView>
+  );
+};
+```
+
+---
+
+## 3. Configuration du Tunnel `ngrok` Automatisé
+
+Pour faciliter les tests sur des appareils mobiles via un réseau 4G/5G, le Gateway peut démarrer automatiquement un tunnel `ngrok` et afficher l'URL publique.
+
+### 3.1. Installation de la Dépendance
+
+Ajoutez le package `ngrok` aux dépendances de développement de votre Gateway.
+
+```bash
+cd /home/ubuntu/project_docs/gateway
+npm install ngrok
+```
+
+### 3.2. Script d'Automatisation
+
+Créez un fichier utilitaire pour gérer le tunnel.
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/utils/tunnel.ts`
+
+```typescript
+import ngrok from 'ngrok';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+export async function setupTunnel(port: number): Promise<string | null> {
+  if (!process.env.NGROK_AUTH_TOKEN) {
+    console.warn('NGROK_AUTH_TOKEN not found in .env file. Skipping tunnel setup.');
+    console.warn('Create an account at https://ngrok.com to get an auth token.');
+    return null;
+  }
+
+  try {
+    const url = await ngrok.connect({
+      addr: port,
+      proto: 'http',
+      authtoken: process.env.NGROK_AUTH_TOKEN,
+    });
+    console.log(`🚀 Tunnel Public ngrok Actif : ${url}`);
+    return url;
+  } catch (error) {
+    console.error('❌ Failed to start ngrok tunnel:', error);
+    return null;
+  }
+}
+```
+
+### 3.3. Lancement au Démarrage du Gateway
+
+Modifiez `gateway/src/index.ts` pour appeler cette fonction au démarrage du serveur.
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/index.ts`
+
+```typescript
+// ... (imports existants)
+import { setupTunnel } from './utils/tunnel'; // Assurez-vous que le chemin est correct
+
+// ... (code existant)
+
+const PORT = process.env.PORT || 3100;
+
+server.listen(PORT, () => {
+  console.log(`✅ QOD Gateway is running on http://localhost:${PORT}`);
+  console.log(`✅ WebSocket server is listening on port ${PORT}`);
+
+  // Démarrer le tunnel ngrok si en mode développement
+  if (process.env.NODE_ENV === 'development') {
+    setupTunnel(Number(PORT));
+  }
+});
+```
+
+Ce guide fournit les bases solides pour que votre équipe puisse commencer à construire ces trois fonctionnalités essentielles. Chaque section peut être étendue avec une gestion d'erreurs plus robuste, des configurations supplémentaires et des tests unitaires. Bon développement !

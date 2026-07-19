@@ -1,0 +1,93 @@
+name: architecture_blueprint_mentor
+description: >
+  Verify alignment of ideas, features, or modules with the GameForge Blueprint, Vision, Core Technical Objectives, and Pentagon Architecture.
+metadata:
+  source_spec: "TASK.md"
+  version: 1.0.0
+  domain: architecture
+  created_at: "2026-02-18T01:24:33.473Z"
+inputs:
+  - name: idea_description
+    description: >
+      Description of the feature, module, or architectural change proposed (what it does, who uses it, and why).
+    type: string
+    required: true
+
+  - name: target_layer
+    description: >
+      Target layer in the architecture where you plan to place this element.
+    type: string
+    required: true
+    enum:
+      - gateway
+      - events
+      - domain
+      - persistence
+      - ui
+
+  - name: constraints
+    description: >
+      Optional constraints to consider (performance, security, scalability, etc.).
+    type: string
+    required: false
+
+outputs:
+  - name: alignment_score
+    description: >
+      Score or classification indicating how well the proposal fits the blueprint (e.g., 0.0–1.0 or low/medium/high).
+    type: string
+
+  - name: recommended_domain
+    description: >
+      Recommended functional domain for this feature (project / scene / asset / gameplay / quality / skills).
+    type: string
+
+  - name: risks
+    description: >
+      List of potential architectural violations or long-term risks identified.
+    type: array
+    items:
+      type: object
+      properties:
+        severity:
+          type: string
+        description:
+          type: string
+        suggested_mitigation:
+          type: string
+
+  - name: suggested_changes
+    description: >
+      Concrete recommendations to improve alignment (layer, responsibilities, dependencies, boundaries).
+    type: array
+    items:
+      type: string
+
+behavior: |
+  1. Read the Vision, Core Technical Objectives, Pentagon Architecture and Data Models from BLUEPRINT.md (located in specs/).
+  2. Analyze the `idea_description` and map it to:
+     - one or more functional domains (project, scene, asset, gameplay, quality, skills),
+     - the proposed `target_layer`.
+  3. Evaluate if the chosen `target_layer` is appropriate:
+     - Gateway: entrypoints, API, IPC.
+     - Events: event bus, CQRS, integration events.
+     - Domain: business rules and domain services only.
+     - Persistence: repositories, mappers, database access.
+     - UI: rendering, state, user interaction (no business logic).
+  4. Compute an `alignment_score` based on how well the idea respects:
+     - separation of concerns between layers,
+     - domain boundaries,
+     - non-functional requirements (performance, scalability, security, memory).
+  5. Populate `risks` when:
+     - a lower layer depends on a higher one (e.g., Domain → UI),
+     - business logic leaks into UI or persistence,
+     - constraints from the blueprint are violated.
+  6. Provide `suggested_changes`:
+     - adjustments of layer placement,
+     - recommended domain and module path,
+     - refactor suggestions to improve alignment.
+safety_guidelines: |
+  - Strictly adhere to the Blueprint; do not approve shortcuts that violate separation of concerns or layer boundaries.
+  - Never recommend placing business logic directly in UI or persistence layers.
+  - If the Blueprint is ambiguous or silent on a topic, request clarification instead of inventing new architecture.
+  - Prefer incremental improvements and explicit refactor suggestions over radical rewrites without justification.

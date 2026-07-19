@@ -1,0 +1,64 @@
+name: payment_webhook_dispatcher
+description: Handles incoming Stripe webhooks, validates signatures, updates the database via Prisma, and triggers downstream actions (e.g., granting access, sending notifications). Ensures idempotency and PCI-DSS compliance.
+metadata:
+  category: backend
+  complexity: medium
+  stateful: true
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility:
+  - stripe-api
+  - prisma-orm
+  - node-js
+inputs:
+  - name: raw_request_body
+    type: string
+    description: Raw HTTP POST body from Stripe
+  - name: stripe_signature_header
+    type: string
+    description: Value of the 'Stripe-Signature' HTTP header
+  - name: stripe_webhook_secret
+    type: string
+    description: The endpoint's secret for verifying signatures, fetched from environment.
+outputs:
+  - name: database_update_result
+    type: object
+    description: Result of the Prisma transaction updating the Payment and User models.
+  - name: notification_jobs_queued
+    type: array
+    description: Array of job IDs for downstream notifications (Discord/Telegram, email).
+behavior:
+  - step: Construct event
+    action: Use Stripe SDK to construct a WebhookEvent from the raw body and signature, verifying it against the secret.
+    file: src/modules/payments/webhookHandler.js
+  - step: Check idempotency
+    action: Query the database using the Stripe event ID to ensure this event hasn't been processed already.
+    file: src/modules/payments/webhookHandler.js
+  - step: Route event type
+    action: Switch on `event.type` (e.g., 'checkout.session.completed', 'invoice.paid', 'payment_intent.failed').
+    file: src/modules/payments/webhookHandler.js
+  - step: Update database
+    action: Execute a Prisma transaction to update the Payment record and related User (e.g., set premium status).
+    file: src/modules/payments/webhookHandler.js
+  - step: Trigger downstream actions
+    action: For successful payments, queue jobs for Discord role assignment, Telegram notification, and asset access grant.
+    file: src/modules/payments/webhookHandler.js
+  - step: Acknowledge receipt
+    action: Return a 200 HTTP response to Stripe.
+    file: src/modules/payments/webhookHandler.js
+  - type: mcp_tool_call
+    tool: mcp__database__execute_query
+    params:
+      connection_string: ${env.DATABASE_URL}
+      query: "SELECT id FROM payments WHERE stripe_event_id = '${event.id}' LIMIT 1;"
+test_scenarios:
+  - happy_path: Valid 'checkout.session.completed' webhook received, user upgraded to premium, notifications sent.
+  - edge_case: Duplicate webhook received with same event ID. Process is skipped, idempotency confirmed.
+  - error_case: Webhook signature verification fails. Respond with HTTP 401 and log the attempt.
+error_handling:
+  prisma_transaction_failed: Rollback transaction, log detailed error, respond to Stripe with 500 to trigger retry.
+  notification_queue_failed: Log error but do not fail the webhook. Retry notification via a separate cron job.
+safety_guidelines:
+  - NEVER log the full raw request body or webhook secret.
+  - Ensure database updates are atomic within transactions.
+  - Webhook endpoint must be served over HTTPS in production.

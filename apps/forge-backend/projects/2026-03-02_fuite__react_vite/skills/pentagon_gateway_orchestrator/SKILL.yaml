@@ -1,0 +1,67 @@
+name: pentagon_gateway_orchestrator
+description: Acts as the Central Controller (Level 1), managing initial request routing, authentication, rate limiting, and feature flag evaluation for the entire application.
+metadata:
+  category: system_orchestration
+  complexity: critical
+  domain: backend_infrastructure
+version: "1.0.0"
+last_tested: "2026-03-02"
+compatibility:
+  - node
+  - express
+  - redis
+inputs:
+  - name: incoming_http_request
+    type: object
+    description: Raw HTTP request object (method, path, headers, body).
+  - name: tenant_identifier
+    type: string
+    description: Extracted tenant ID from subdomain or JWT token.
+outputs:
+  - name: authenticated_request_context
+    type: object
+    description: Enriched request object with user session, tenant info, and evaluated feature flags.
+  - name: routing_directive
+    type: object
+    description: Instruction on which service (Level 2/3) or static asset to route to.
+  - name: rate_limit_status
+    type: object
+    description: Result of the rate limit check (allowed, throttled, blocked).
+behavior:
+  - step: Extract tenant ID from request hostname or Authorization header.
+    file: src/Level1_CentralController/AuthGateway.ts
+  - step: Validate JWT token and load user session from the shared session store (Redis).
+    file: src/Level1_CentralController/AuthGateway.ts
+  - step: Check request against distributed rate limit counters (per IP, per user, per endpoint).
+    file: src/Level1_CentralController/RateLimiter.ts
+  - step: Evaluate feature flags for this user/tenant to enable/disable specific functionalities.
+    file: src/Level1_CentralController/FeatureFlags.ts
+  - step: Determine target service based on API path prefix (e.g., /api/v1/products -> ProductService).
+    file: src/Level1_CentralController/APIGateway.ts
+  - step: Log the authenticated request context for audit trail.
+    file: src/Level1_CentralController/AuditLogger.ts
+  - type: mcp_tool_call
+    tool: mcp__server__proxy_request
+    params:
+      target_service: "{routing_directive.service}"
+      context: "{authenticated_request_context}"
+test_scenarios:
+  happy_path:
+    - Valid admin JWT to /api/v1/dashboard/stats routes to AnalyticsService with admin role.
+  edge_cases:
+    - Request from a new region triggers a gradual feature rollout flag.
+    - High-volume API call from a single IP triggers rate limit throttle, not a hard block.
+  error_cases:
+    - Expired JWT token results in a 401 redirect to /auth/refresh.
+    - Missing tenant identifier results in a 400 error with guidance.
+error_handling:
+  authentication_failure:
+    recovery_action: Return 401/403, clear invalid session cookie, log security event.
+  rate_limit_exceeded:
+    recovery_action: Return 429 with Retry-After header, log for DDoS analysis.
+  service_unavailable:
+    recovery_action: Return 503, serve cached response if available, trigger alert.
+safety_guidelines:
+  - Never expose internal service errors or stack traces to the client.
+  - Implement strict CORS policies and security headers (HSTS, CSP).
+  - Regularly rotate JWT signing keys and rate limit rule sets.

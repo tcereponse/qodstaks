@@ -1,0 +1,93 @@
+name: multi_channel_notification_dispatcher
+description: Fan-out notification system across Telegram, Discord, email, and push channels
+metadata:
+  category: infrastructure
+  complexity: medium
+  requires_external_apis: true
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility:
+  - convex
+  - nextjs
+  - resend
+  - telegram_bot_api
+  - discord_webhook
+inputs:
+  - name: notification_event
+    type: object
+    description: Notification payload with type and data
+    required: true
+  - name: recipient_channels
+    type: array
+    description: Array of channel configurations to notify
+    required: true
+  - name: priority
+    type: enum
+    values: [low, normal, high, critical]
+    description: Notification priority level
+    required: false
+    default: normal
+outputs:
+  - name: delivery_results
+    type: array
+    description: Results per channel with status and message ID
+  - name: failed_channels
+    type: array
+    description: Channels that failed delivery
+  - name: notification_id
+    type: string
+    description: System notification ID for tracking
+behavior:
+  - step: Parse notification event
+    action: Validate and extract notification data
+    file: lib/notifications/dispatcher.ts
+    function: parseNotificationEvent
+  - step: Load channel templates
+    action: Fetch formatted templates per channel type
+    file: lib/notifications/templates/
+    function: loadTemplates
+  - step: Dispatch to Telegram
+    action: Send via Telegram Bot API
+    type: mcp_tool_call
+    tool: mcp__telegram__send_message
+    params:
+      chat_id: "{{chat_id}}"
+      text: "{{formatted_message}}"
+      parse_mode: "HTML"
+  - step: Dispatch to Discord
+    action: Send via Discord Webhook
+    file: lib/notifications/channels/discord.ts
+    function: sendDiscordNotification
+  - step: Dispatch to Email
+    action: Send via Resend API
+    file: lib/notifications/channels/email.ts
+    function: sendEmailNotification
+  - step: Dispatch to Push
+    action: Send browser/device push notification
+    file: lib/notifications/channels/push.ts
+    function: sendPushNotification
+  - step: Record delivery results
+    action: Log all delivery attempts in Convex
+    file: convex/_system/notifications.ts
+    function: recordNotificationDelivery
+test_scenarios:
+  - happy_path: All channels deliver successfully
+  - edge_case: Partial delivery with some failures
+  - error_case: Invalid channel configuration
+  - edge_case: High priority notification with retry
+error_handling:
+  channel_failure:
+    recovery_action: "Retry failed channel, continue with others"
+    retry: true
+    max_retries: 3
+  rate_limit_exceeded:
+    recovery_action: "Queue notification with exponential backoff"
+    retry: true
+  template_error:
+    recovery_action: "Use fallback template, log error"
+    retry: false
+safety_guidelines:
+  - "Never expose API keys in logs"
+  - "Validate all recipient addresses/channels"
+  - "Implement rate limiting per channel"
+  - "Encrypt sensitive notification content"

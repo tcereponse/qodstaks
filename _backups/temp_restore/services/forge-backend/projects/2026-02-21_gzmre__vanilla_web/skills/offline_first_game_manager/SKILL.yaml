@@ -1,0 +1,56 @@
+name: offline_first_game_manager
+description: Manages game CRUD operations with offline-first architecture, handling local IndexedDB storage and cloud synchronization with conflict resolution
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility: ["vanilla-js", "indexeddb", "service-worker", "web-components"]
+inputs:
+  - name: game_data
+    type: object
+    description: Game object with title, platform, status, tags, etc.
+  - name: operation
+    type: string
+    description: CRUD operation - 'create', 'read', 'update', 'delete', 'sync'
+  - name: sync_token
+    type: string
+    optional: true
+    description: Token for cloud synchronization
+outputs:
+  - name: result
+    type: object
+    description: Operation result with status and data
+  - name: sync_status
+    type: object
+    optional: true
+    description: Cloud synchronization status
+behavior:
+  - step: Validate input game data structure
+    action: Validate required fields and data types
+  - step: Check online status
+    action: Determine if device is online via navigator.onLine
+  - step: type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "/src/substation/game-manager.js"
+  - step: Execute local operation in IndexedDB
+    action: Perform CRUD operation in local database
+    file: "/src/microgrid/local-database.js"
+  - step: If online, queue sync operation
+    action: Add operation to sync queue for cloud synchronization
+    file: "/src/transmission/sync-manager.js"
+  - step: Emit event for UI update
+    action: Notify UI components of data change
+    file: "/src/transmission/event-bus.js"
+test_scenarios:
+  - happy_path: Create game while online - should save locally and sync to cloud
+  - happy_path: Update game while offline - should save locally and queue sync
+  - edge_case: Conflict resolution when same game modified on two devices
+  - error_case: IndexedDB quota exceeded - should trigger cleanup workflow
+error_handling:
+  indexeddb_error: Retry with exponential backoff, fallback to localStorage
+  network_error: Queue operation for later sync, notify user
+  validation_error: Return detailed error messages for user correction
+safety_guidelines:
+  - Sanitize all user input to prevent XSS
+  - Validate game data against schema before storage
+  - Implement rate limiting for sync operations
+  - Encrypt sensitive user data in local storage

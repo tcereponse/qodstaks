@@ -1,0 +1,64 @@
+name: frontend_animation_orchestrator
+description: Orchestrates cinematic scroll animations and video transitions for the devgame frontend. Manages three animation families (auto-blur, auto-take-full, auto-display) and the hero video switcher, ensuring memory-efficient asset loading and cleanup.
+metadata:
+  category: frontend
+  complexity: high
+  requires_dom: true
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility:
+  - vanilla-js
+  - intersection-observer-api
+  - css-custom-properties
+inputs:
+  - name: scroll_position
+    type: number
+    description: Current window scroll position in pixels
+  - name: viewport_height
+    type: number
+    description: Current viewport height in pixels
+  - name: hero_video_sources
+    type: array
+    description: Array of video source URLs for the hero section switcher
+outputs:
+  - name: active_animation_state
+    type: object
+    description: Map of section IDs to their current animation class (e.g., 'auto-blur--active')
+  - name: active_hero_video
+    type: string
+    description: URL of the currently playing hero video
+behavior:
+  - step: Initialize animation observer
+    action: Set up IntersectionObserver for all sections with data-animation-family attributes.
+    file: assets/js/app.js
+  - step: Calculate trigger points
+    action: For each observed section, calculate dynamic trigger points based on viewport height and animation type.
+    file: assets/js/app.js
+  - step: Apply animation classes
+    action: Add/remove CSS classes (e.g., 'auto-take-full--active') based on intersection ratio and scroll direction.
+    file: assets/js/app.js
+  - step: Manage hero video switcher
+    action: Listen for clicks on the 'Next' button, preload the next video, and perform a smooth crossfade transition.
+    file: assets/js/app.js
+  - step: Cleanup video elements
+    action: Pause and remove source elements for videos that are far out of viewport to manage memory.
+    file: assets/js/app.js
+  - step: Handle responsive breakpoint
+    action: On window resize to <650px, disable certain heavy parallax effects and adjust animation thresholds.
+    file: assets/js/app.js
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write
+    params:
+      path: logs/frontend_animation.log
+      content: "Animation state updated for section: ${sectionId}"
+test_scenarios:
+  - happy_path: User scrolls smoothly through page, all animations trigger correctly at expected points.
+  - edge_case: User scrolls very fast (flick). Animations should still apply but may skip intermediate states.
+  - error_case: IntersectionObserver not supported (very old browser). Should fall back to scroll event listener with debounce.
+error_handling:
+  video_load_error: Log error to console, display a static fallback background image, and remove the faulty source from the rotation.
+  memory_warning: Aggressively clean up video elements and cached images, log warning.
+safety_guidelines:
+  - Ensure animations do not trigger vestibular disorders (respect prefers-reduced-motion).
+  - Video autoplay must be muted and have `playsinline` attribute for mobile.
+  - Do not attach passive: false listeners to touch/scroll events for performance.

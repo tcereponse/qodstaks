@@ -1,0 +1,194 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Project Structure & Core Entry Points",
+    "status": "pending",
+    "file_ref": "/index.html, /main.js, /style.css",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Set up Design Tokens and Global Styles",
+    "status": "pending",
+    "file_ref": "/style.css",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Implement Central Interaction Manager",
+    "status": "pending",
+    "file_ref": "/src/events/InteractionManager.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Create Canvas Data Store",
+    "status": "pending",
+    "file_ref": "/src/data/CanvasStore.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement Navigation Service",
+    "status": "pending",
+    "file_ref": "/src/events/NavigationService.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Build Modal Service",
+    "status": "pending",
+    "file_ref": "/src/events/ModalService.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Create Interaction State Manager",
+    "status": "pending",
+    "file_ref": "/src/data/InteractionState.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Develop Canvas Parser",
+    "status": "pending",
+    "file_ref": "/src/logic/CanvasParser.js",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Implement Style Mapper",
+    "status": "pending",
+    "file_ref": "/src/logic/StyleMapper.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Build Interaction Binder",
+    "status": "pending",
+    "file_ref": "/src/logic/InteractionBinder.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Create Theme Configuration Manager",
+    "status": "pending",
+    "file_ref": "/src/data/ThemeConfig.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Build Main Canvas Renderer Component",
+    "status": "pending",
+    "file_ref": "/src/components/CanvasRenderer.js",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Create Custom Canvas Button Component",
+    "status": "pending",
+    "file_ref": "/src/components/CanvasButton.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Implement Glassmorphism Card Component",
+    "status": "pending",
+    "file_ref": "/src/components/GlassCard.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Develop Modal Container UI",
+    "status": "pending",
+    "file_ref": "/src/ui/ModalContainer.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Integrate All Services into Main Application",
+    "status": "pending",
+    "file_ref": "/main.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Implement Performance Monitoring & Bundle Optimization",
+    "status": "pending",
+    "file_ref": "Performance Configuration",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Conduct Cross-Browser & Responsive Testing",
+    "status": "pending",
+    "file_ref": "Testing Suite",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Final Accessibility Audit & WCAG Compliance Check",
+    "status": "pending",
+    "file_ref": "Accessibility Audit",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

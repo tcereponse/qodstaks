@@ -1,0 +1,105 @@
+name: Canvas Engine Orchestrator
+description: Manages the lifecycle and rendering of the dynamic welcome canvas with high-performance animations and memory hygiene
+version: "1.0.0"
+last_tested: "2026-03-11"
+compatibility:
+  - React 18+
+  - TypeScript 5.0+
+  - Canvas API
+  - Vite 5.0+
+inputs:
+  - name: canvasId
+    type: string
+    description: DOM ID of the canvas element
+    required: true
+  - name: interactionEngine
+    type: InteractionEngine
+    description: Reference to interaction provider for event handling
+    required: true
+  - name: themeConfig
+    type: object
+    description: Color theme configuration from UI_ATOMIC_CATALOG
+    required: true
+outputs:
+  - name: canvasContext
+    type: CanvasRenderingContext2D
+    description: Active canvas rendering context
+  - name: animationController
+    type: object
+    description: Controller with start(), stop(), and cleanup() methods
+behavior:
+  - step: Initialize canvas context and validate dimensions
+    action: Get canvas element by ID and obtain 2D context
+    file: src/Level5_EndUser/components/WelcomeCanvas.tsx
+  - step: Set up animation frame loop with performance optimization
+    action: Implement requestAnimationFrame with delta time calculation
+    file: src/Level5_EndUser/hooks/useCanvasAnimation.ts
+  - step: Render initial canvas elements based on CanvasElement contracts
+    action: Draw Tiger Road Colore theme elements (paths, shapes, text)
+    file: src/Level5_EndUser/components/WelcomeCanvas.tsx
+  - step: Bind interaction handlers to canvas elements
+    action: Map CanvasElement.interaction to mouse/touch events
+    file: src/Level5_EndUser/components/WelcomeCanvas.tsx
+  - step: Implement memory cleanup on component unmount
+    action: Cancel animation frame, clear event listeners, nullify references
+    file: src/Level5_EndUser/hooks/useCanvasAnimation.ts
+  - type: mcp_tool_call
+    tool: mcp__file_system__write_file
+    params:
+      path: "src/Level5_EndUser/utils/canvasPerformanceMonitor.ts"
+      content: |
+        // Performance monitoring utility for sub-100ms latency guarantee
+        export class CanvasPerformanceMonitor {
+          private lastFrameTime: number = 0;
+          private frameTimes: number[] = [];
+          
+          measureFrameTime(): number {
+            const now = performance.now();
+            const frameTime = now - this.lastFrameTime;
+            this.lastFrameTime = now;
+            this.frameTimes.push(frameTime);
+            
+            // Keep only last 60 frames
+            if (this.frameTimes.length > 60) {
+              this.frameTimes.shift();
+            }
+            
+            return frameTime;
+          }
+          
+          getAverageFrameTime(): number {
+            if (this.frameTimes.length === 0) return 0;
+            return this.frameTimes.reduce((a, b) => a + b) / this.frameTimes.length;
+          }
+          
+          isUnder100ms(): boolean {
+            return this.getAverageFrameTime() < 100;
+          }
+        }
+test_scenarios:
+  - name: Happy Path - Canvas Initialization and Animation
+    steps:
+      - Canvas element exists in DOM with correct ID
+      - 2D context successfully obtained
+      - Animation loop starts without errors
+      - Initial frame renders within 100ms
+  - name: Edge Case - High DPI/Retina Displays
+    steps:
+      - Canvas scales properly for devicePixelRatio > 1
+      - No blurriness on high-resolution displays
+      - Performance remains under 100ms threshold
+  - name: Error Case - Missing Canvas Element
+    steps:
+      - Graceful error handling when canvasId doesn't exist
+      - Console warning with recovery suggestion
+      - No application crash
+error_handling:
+  CanvasContextError: "Fall back to static SVG representation and log detailed error"
+  AnimationFrameOverflow: "Throttle animation frames and warn developer"
+  MemoryLeakDetected: "Force garbage collection and restart animation loop"
+safety_guidelines:
+  - Always use useRef for canvas element references to prevent memory leaks
+  - Implement automatic cleanup on window unload or component unmount
+  - Validate all canvas operations with try-catch blocks
+  - Limit maximum frame rate to 60fps to prevent GPU overuse
+  - Use offscreen canvas for complex pre-rendering operations

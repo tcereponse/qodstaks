@@ -1,0 +1,61 @@
+name: tenant_isolator
+description: A middleware and data access layer that ensures strict isolation between different organizations (tenants). It intercepts all requests at Level 1 (Central Controller) and Level 4 (Microgrid) to inject tenant context (tenant_id) and scope database queries, file storage, and cache keys.
+metadata:
+  author: Systems Integration Team
+  category: Security & Data
+  tags: [multi-tenancy, isolation, middleware, security, pentagon-level1, pentagon-level4]
+version: "1.0.0"
+last_tested: "2026-03-02"
+compatibility: ["Node.js 20+", "PostgreSQL 15+", "Prisma 6.0+", "Redis 7+", "Cloudflare R2"]
+inputs:
+  - name: incoming_request
+    type: object
+    description: The HTTP request object (headers, JWT, body).
+    required: true
+  - name: database_query
+    type: object
+    description: A Prisma query object before execution.
+    required: false
+  - name: storage_key
+    type: string
+    description: A key for cache (Redis) or object storage (R2).
+    required: false
+outputs:
+  - name: tenant_context
+    type: object
+    description: An object containing the verified tenant_id and user role.
+  - name: scoped_database_query
+    type: object
+    description: The original query modified with WHERE clauses for tenant isolation.
+  - name: namespaced_storage_key
+    type: string
+    description: The original key prefixed with the tenant_id (e.g., 'tenant_abc123/logo.png').
+behavior:
+  - step: Extract JWT from Authorization header and decode to get user and tenant claims.
+    file: src/Level1_CentralController/AuthGateway.ts::extractTenantFromJWT
+  - step: Validate that the tenant in the JWT matches any 'X-Tenant-ID' header (if present) for security.
+    file: src/Level1_CentralController/AuthGateway.ts::validateTenantHeader
+  - step: Attach the verified tenant_context object to the request object for downstream use.
+    file: src/Level1_CentralController/AuthGateway.ts::attachContext
+  - step: (For DB) Intercept Prisma client calls to automatically add `where: { tenantId: context.tenant_id }` to relevant models.
+    file: src/Level4_Microgrid/DatabaseClient.ts::createScopedClient
+  - step: (For Cache/Storage) Prefix all keys with `tenant_<id>:` (Redis) or `tenants/<id>/` (R2).
+    file: src/Level4_Microgrid/RedisCache.ts::scopedKey
+    file: src/Level4_Microgrid/R2Storage.ts::scopedPath
+  - type: mcp_tool_call
+    tool: mcp__postgres__query
+    params:
+      query: "SELECT * FROM audit_logs WHERE tenant_id = '{{ tenant_context.tenant_id }}' AND event_type = 'auth' ORDER BY created_at DESC LIMIT 5;"
+      database: "staks_saas_prod"
+test_scenarios:
+  - happy_path: User from Tenant A can only see and modify data belonging to Tenant A.
+  - edge_case: A request lacks a JWT but has an X-Tenant-ID header; middleware blocks the request with 401.
+  - error_case: Database query is constructed without a tenant filter; the scoped client automatically injects it, preventing data leak.
+error_handling:
+  invalid_jwt: Return HTTP 401 Unauthorized.
+  tenant_mismatch: Return HTTP 403 Forbidden and log a security alert.
+  missing_tenant_context: Block database/cache operations and throw an internal server error (500).
+safety_guidelines:
+  - The tenant context must be established from a cryptographically signed JWT, never from user-provided input alone.
+  - Apply tenant isolation at the lowest possible data layer (database) for defense-in-depth.
+  - Regularly audit database queries and cache keys to ensure no tenant prefix is missing.

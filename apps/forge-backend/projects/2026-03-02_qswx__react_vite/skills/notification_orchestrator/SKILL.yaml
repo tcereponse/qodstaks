@@ -1,0 +1,52 @@
+name: notification_orchestrator
+description: Manages the multi-channel notification system. It receives events from the system (Level 3 Substation), determines the recipient's preferred channels and tenant rules, formats the message, and dispatches it via the appropriate service (Expo Push, Telegram Bot, Discord Webhook, Email SMTP) through Level 2 (Transmission Network).
+metadata:
+  author: Systems Integration Team
+  category: Communication
+  tags: [notifications, multi-channel, expo, telegram, discord, email, pentagon-level2, pentagon-level3]
+version: "1.0.0"
+last_tested: "2026-03-02"
+compatibility: ["Node.js 20+", "Expo Server SDK", "node-telegram-bot-api", "discord.js", "nodemailer", "Redis"]
+inputs:
+  - name: notification_event
+    type: object
+    description: The event triggering the notification (e.g., { type: 'INVOICE_PAID', tenant_id, user_id, data: {...} }).
+    required: true
+outputs:
+  - name: delivery_receipts
+    type: array
+    description: An array of results from each attempted delivery channel (e.g., [{channel: 'push', status: 'sent', messageId: '...'}, ...]).
+behavior:
+  - step: Look up the target user's notification preferences and tenant's configuration for the event type.
+    file: src/Level3_Substation/features/notifications/NotificationService.ts::getRecipientConfig
+  - step: Format the message content (title, body, deep link) based on the event type and channel templates.
+    file: src/Level3_Substation/features/notifications/NotificationService.ts::formatMessage
+  - step: For each enabled channel, dispatch the formatted message via the dedicated hub in Level 2.
+    file: src/Level2_TransmissionNetwork/NotificationHub.ts::dispatch
+    sub_steps:
+      - Push: Send to Expo Push Token via their HTTP/2 API.
+      - Telegram: Send via the registered Bot API.
+      - Discord: Post to a configured webhook URL.
+      - Email: Send via SMTP using a transactional email service.
+  - step: Persist a record of the notification and its delivery status in the database for history and analytics.
+    file: src/Level3_Substation/features/notifications/NotificationService.ts::logDelivery
+  - type: mcp_tool_call
+    tool: mcp__server_events__emit
+    params:
+      event_name: "notification_dispatched"
+      data:
+        event_type: "{{ notification_event.type }}"
+        tenant_id: "{{ notification_event.tenant_id }}"
+        channels: "{{ delivery_receipts.map(r => r.channel) }}"
+test_scenarios:
+  - happy_path: Invoice paid event triggers a push notification to the user's mobile app and an email receipt.
+  - edge_case: User has disabled push notifications; orchestrator only sends email and logs the skipped channel.
+  - error_case: Telegram Bot API is down; orchestrator marks that channel as failed, sends via other channels, and retries later.
+error_handling:
+  channel_failure: Log the error, attempt other configured channels, and queue the failed channel for retry.
+  user_not_found: Silently discard the notification event (prevents spam).
+  template_error: Fall back to a generic system message template and alert developers.
+safety_guidelines:
+  - Never include sensitive information (e.g., full payment details) in push notifications or Discord messages.
+  - Respect user opt-outs and tenant-level notification policies strictly.
+  - Implement rate limiting per user/tenant per channel to prevent abuse.

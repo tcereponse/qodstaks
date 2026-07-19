@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: gamezz-app-dev
+    ports:
+      - "3000:3000"
+      - "9229:9229" # Node.js debug port
+    environment:
+      - NODE_ENV=development
+      - DEBUG=true
+      - API_BASE_URL=http://localhost:3000
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=${POSTGRES_DB:-gamezz}
+      - DB_USER=${POSTGRES_USER:-gamezz_user}
+      - DB_PASSWORD=${POSTGRES_PASSWORD:-gamezz_password}
+      - REDIS_HOST=cache
+      - REDIS_PORT=6379
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./package.json:/app/package.json
+      - ./package-lock.json:/app/package-lock.json
+      - app-data:/app/data
+      - /app/node_modules
+    command: npm run dev
+    stdin_open: true
+    tty: true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  db:
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-gamezz_dev}
+      - POSTGRES_USER=${POSTGRES_USER:-gamezz_dev_user}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-gamezz_dev_password}
+    ports:
+      - "5433:5432"
+
+  cache:
+    ports:
+      - "6380:6379"
+
+volumes:
+  app-data:
+  postgres-data:
+  redis-data:

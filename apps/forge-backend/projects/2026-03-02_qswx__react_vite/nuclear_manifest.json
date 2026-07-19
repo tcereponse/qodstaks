@@ -1,0 +1,43 @@
+{
+  "version": "nucleus-v2",
+  "forgeVersion": "2.0.0",
+  "generatedAt": "2026-03-02T07:38:12.186Z",
+  "projectName": "qswx",
+  "targetEngine": "react-vite",
+  "isComplex": true,
+  "canonicalStructure": {
+    "monorepo": true,
+    "apps": [
+      "web",
+      "mobile"
+    ],
+    "packages": [
+      "shared"
+    ],
+    "services": [
+      "api-gateway",
+      "event-bus",
+      "notification-service",
+      "payment-service",
+      "media-service",
+      "widget-sdk-service"
+    ],
+    "rootFiles": [
+      "package.json",
+      "pnpm-workspace.yaml",
+      "docker-compose.yml",
+      ".env.example"
+    ],
+    "dbEngine": "prisma",
+    "authStrategy": "custom"
+  },
+  "meta": {
+    "tokensUsed": 0
+  },
+  "artifactRoots": {
+    "specs": "specs/",
+    "tiger": ".tiger/",
+    "skills": "skills/",
+    "buildOutput": "e:/Qodstaks/staks-build/qswx"
+  }
+}

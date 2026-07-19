@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      target: development
+    environment:
+      - NODE_ENV=development
+      - DEBUG=true
+      - HOT_RELOAD=true
+    ports:
+      - "${APP_PORT:-3000}:3000"
+      - "9229:9229"  # Node.js debug port
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./package.json:/app/package.json
+      - ./package-lock.json:/app/package-lock.json
+      - ./index.html:/app/index.html
+      - ./assets:/app/assets
+      - ./uploads:/app/uploads
+    command: npm run dev
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+        - action: rebuild
+          path: ./package.json
+        - action: rebuild
+          path: ./package-lock.json
+
+  db:
+    environment:
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    volumes:
+      - ./docker/postgres/init-dev.sql:/docker-entrypoint-initdb.d/init-dev.sql
+
+  cache:
+    command: redis-server --appendonly yes
+
+volumes:
+  uploads:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./uploads

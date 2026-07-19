@@ -1,0 +1,57 @@
+name: audio_processing_pipeline
+description: Manages the end-to-end flow of audio messages from client-side recording to transcribed text display in the conversation.
+version: "1.0.0"
+last_tested: "2026-02-19"
+compatibility:
+  - convex
+  - react
+  - cloudflare-r2
+inputs:
+  - name: audio_blob
+    type: blob
+    description: Raw audio data recorded from the user's microphone.
+  - name: conversation_metadata
+    type: object
+    description: `conversationId` and `websiteId` for context.
+    structure:
+      conversationId: string
+      websiteId: string
+outputs:
+  - name: transcribed_message
+    type: object
+    description: The audio transcribed to text, stored as a regular message.
+    structure:
+      conversationId: string
+      text: string
+      audioUrl: string
+      messageId: string
+behavior:
+  - step: Client-side recording and upload.
+    action: Use browser MediaRecorder API to capture audio. Upload blob directly to Cloudflare R2.
+    details: Function in `apps/widget/src/components/AudioRecorder.tsx`. Generate pre-signed upload URL via convex action `convex/audio.ts` `generateUploadUrl`.
+  - step: Store audio reference in Convex.
+    action: Create a pending `audio_messages` record with the R2 URL and metadata.
+    details: Convex mutation `convex/audio.ts` `createAudioMessage`.
+  - step: Trigger transcription.
+    action: Call AI transcription service with the R2 audio URL.
+    details: Use `mcp__openai__audio.transcriptions.create` from a Convex action or scheduled job.
+  - step: Process transcription result.
+    action: Update the `audio_messages` record with transcribed text and status. Create a standard text message in the conversation.
+    details: Convex mutation `convex/audio.ts` `finalizeAudioMessage` and `convex/messages.ts` `sendMessage`.
+  - step: Display in UI.
+    action: Widget and Admin Dashboard show the text with an audio playback button linked to the R2 URL.
+    details: Message component in `apps/widget/src/components/Message.tsx` checks for `audioUrl` property.
+test_scenarios:
+  - happy_path: User records audio, it's transcribed and appears as text in the chat.
+  - edge_case: Very short audio clip (<1 second) is rejected as likely accidental.
+  - edge_case: Poor quality audio results in low-confidence transcription, marked for review.
+  - error_case: Transcription API fails, message remains in 'pending' state, retried by scheduled job.
+error_handling:
+  upload_failure:
+    recovery_action: Inform user 'Upload failed, please try again' and discard blob.
+  transcription_failure:
+    recovery_action: Retry transcription up to 3 times via scheduled job. If all fail, mark message with error state for admin review.
+safety_guidelines:
+  - Audio recordings are temporary training data for transcription only. Establish and communicate a data retention policy (e.g., delete after 30 days).
+  - Obtain explicit user consent before activating microphone.
+  - All R2 buckets must have strict CORS policies and private access by default.

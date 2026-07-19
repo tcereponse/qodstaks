@@ -1,0 +1,59 @@
+name: real_time_sync_engine
+description: Manages real-time data synchronization for features like live inventory and collaborative product views. Uses WebSockets for client-server comms and a Redis pub/sub for cross-service event broadcasting.
+metadata:
+  author: Systems Integration Team
+  category: transmission_network
+  complexity: high
+version: "1.0.0"
+last_tested: "2026-03-03"
+compatibility:
+  - "Socket.IO v4.0+"
+  - "Redis v7.0+"
+  - "PostgreSQL v15+"
+inputs:
+  - name: sync_entities
+    type: array
+    description: List of entity types to sync (e.g., ['product.inventory', 'cart.session']).
+    required: true
+  - name: client_session_id
+    type: string
+    description: Unique identifier for the frontend client session.
+    required: true
+outputs:
+  - name: sync_channel
+    type: object
+    description: Object with methods to subscribe/unsubscribe to real-time updates.
+  - name: live_data
+    type: object
+    description: Continuously updated stream of data for subscribed entities.
+behavior:
+  - step: Establish WebSocket connection.
+    action: Client connects to `WebSocketManager` via Socket.IO. File: `src/Level2_TransmissionNetwork/WebSocketManager.ts`.
+  - step: Subscribe to entities.
+    action: Send `sync_entities` array to server. Server subscribes to corresponding Redis channels.
+  - step: Handle server-sent updates.
+    action: Listen on Socket.IO for `entity_update` events. Update a local Zustand store slice.
+  - type: mcp_tool_call
+    tool: mcp__file_system__read
+    params:
+      path: "src/Level4_IndustrialSupply/shared/RedisCache.ts"
+    description: Verify the pattern for Redis channel names (e.g., `entity:product:inventory:${productId}`).
+  - step: Broadcast local changes (for collaboration).
+    action: When user performs an action (e.g., viewing a product), emit a `client_event` to the server, which publishes to Redis.
+  - step: Manage connection lifecycle.
+    action: Handle disconnect/reconnect, with automatic re-subscription and optional state catch-up.
+test_scenarios:
+  - happy_path: Product inventory change on admin panel reflects on all live storefronts within 500ms.
+  - happy_path: Two users on a collaborative product view see each other's cursors/annotations.
+  - edge_case: Client disconnects and reconnects, successfully resubscribes and receives missed updates.
+  - error_case: WebSocket server is down; engine falls back to polling with exponential backoff.
+  - error_case: Malformed update message is discarded and logged.
+error_handling:
+  WebSocketConnectionError: "Fall back to HTTP polling mechanism and attempt to reconnect."
+  RedisPublishError: "Log error and queue event for retry. Notify monitoring."
+  MessageParsingError: "Discard the unparsable message and log the incident."
+safety_guidelines:
+  - "Authenticate and authorize all WebSocket connections using the same JWT as HTTP API."
+  - "Validate all data received via WebSocket against the same schemas used for HTTP APIs."
+  - "Implement rate limiting per connection for client-originated events to prevent abuse."
+  - "Use separate Redis channels per tenant for data isolation in multi-tenant setup."

@@ -1,0 +1,52 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "."],
+      "env": {}
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/v9canvas"],
+      "env": {
+        "PGPASSWORD": "${env:PGPASSWORD}"
+      }
+    },
+    "redis": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-redis", "redis://localhost:6379"],
+      "env": {}
+    },
+    "web-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"],
+      "env": {
+        "SERPAPI_KEY": "${env:SERPAPI_KEY}"
+      }
+    },
+    "stripe": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-stripe"],
+      "env": {
+        "STRIPE_SECRET_KEY": "${env:STRIPE_SECRET_KEY}"
+      }
+    },
+    "canvas-parser": {
+      "command": "node",
+      "args": ["./mcp-servers/canvas-parser/index.js"],
+      "env": {
+        "NODE_ENV": "production",
+        "CANVAS_API_KEY": "${env:CANVAS_API_KEY}"
+      }
+    },
+    "media-processor": {
+      "command": "node",
+      "args": ["./mcp-servers/media-processor/index.js"],
+      "env": {
+        "NODE_ENV": "production",
+        "AWS_ACCESS_KEY": "${env:AWS_ACCESS_KEY}",
+        "AWS_SECRET_KEY": "${env:AWS_SECRET_KEY}"
+      }
+    }
+  }
+}

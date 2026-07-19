@@ -1,0 +1,48 @@
+name: Central Controller
+version: 1.0.0
+description: Level 1 Gateway orchestrator. Handles initial request routing, security validation, and widget SDK loading for the Live Support Chat SaaS.
+metadata:
+  author: Systems Integration Team
+  architecture_level: 1
+  primary_technology: TypeScript/Convex
+inputs:
+  - name: incoming_request
+    type: object
+    description: HTTP request object containing headers, body, and query parameters.
+    required: true
+  - name: request_type
+    type: string
+    description: Type of request (e.g., 'widget_load', 'api_call', 'webhook').
+    required: true
+    enum: [widget_load, api_call, webhook, health_check]
+outputs:
+  - name: validated_request
+    type: object
+    description: Sanitized and validated request payload ready for Level 2 processing.
+  - name: security_error
+    type: object
+    description: Error response if security checks fail (e.g., invalid API key, rate limit exceeded).
+  - name: widget_script
+    type: string
+    description: JavaScript payload for initializing the chat widget on a client website.
+behavior:
+  - step: 1
+    action: Identify request type from path, headers, or body.
+    condition: request_type is provided or inferred.
+  - step: 2
+    action: Apply SecurityMiddleware (Auth, Rate Limiting, XSS Validation).
+    condition: For all request_types except 'health_check'.
+  - step: 3
+    action: If request_type is 'widget_load', execute WidgetLoader to generate and return the initialization script.
+    condition: request_type == 'widget_load' and security passes.
+  - step: 4
+    action: If request_type is 'api_call', validate payload structure and forward to ApiGateway.
+    condition: request_type == 'api_call' and security passes.
+  - step: 5
+    action: Route the validated_request to the Level 2 Transmission Network.
+    condition: Security passes and request is not a direct widget load.
+safety_guidelines:
+  - Never expose internal API keys or database identifiers in error messages.
+  - Enforce strict CORS policies based on the requesting website's domain.
+  - Log all security failures for audit, but return generic error messages to the client.
+  - Validate and sanitize all user-provided data before processing.

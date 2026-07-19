@@ -1,0 +1,368 @@
+# Guide d'Implémentation Technique Avancé pour l'Équipe de Développement - Projet QOD
+
+Ce document approfondit les aspects techniques de l'intégration des fournisseurs de modèles de langage (LLM) réels, la mise en place du wizard de création de projet "Nuclear" et l'implémentation de l'authentification JWT pour sécuriser le Gateway.
+
+---
+
+## 1. Intégration des Fournisseurs LLM Réels et Logique de Basculement
+
+Pour une robustesse accrue et une flexibilité dans le choix des modèles, l'intégration des SDK officiels et une stratégie de basculement sont essentielles.
+
+### 1.1. Installation des SDK
+
+Ajoutez les dépendances nécessaires dans le `package.json` du Gateway, puis exécutez `npm install`.
+
+```json
+// gateway/package.json
+{
+  // ...
+  "dependencies": {
+    "openai": "^4.x.x",
+    "deepseek-node": "^1.x.x", // Exemple, vérifiez le package officiel de DeepSeek
+    // ... autres dépendances
+  }
+}
+```
+
+### 1.2. Configuration et Initialisation des Clients LLM
+
+Utilisez les variables d'environnement pour stocker les clés API de manière sécurisée.
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/services/llm-providers.ts`
+
+```typescript
+import OpenAI from 'openai';
+// import DeepSeek from 'deepseek-node'; // Exemple
+
+interface LLMProvider {
+  streamChatCompletion(messages: any[]): AsyncIterable<any>;
+}
+
+class OpenAILLMProvider implements LLMProvider {
+  private client: OpenAI;
+  constructor() {
+    this.client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  }
+
+  async *streamChatCompletion(messages: any[]): AsyncIterable<any> {
+    const stream = await this.client.chat.completions.create({
+      model: 'gpt-4o',
+      messages: messages,
+      stream: true,
+    });
+    for await (const chunk of stream) {
+      yield chunk;
+    }
+  }
+}
+
+class DeepSeekLLMProvider implements LLMProvider {
+  // private client: DeepSeek;
+  constructor() {
+    // this.client = new DeepSeek({ apiKey: process.env.DEEPSEEK_API_KEY });
+  }
+
+  async *streamChatCompletion(messages: any[]): AsyncIterable<any> {
+    // Implémentation de l'appel à l'API DeepSeek en streaming
+    // Exemple simplifié:
+    console.log('DeepSeek is not fully implemented yet, simulating response.');
+    yield { choices: [{ delta: { content: 'Simulated DeepSeek response: ' } }] };
+    await new Promise(resolve => setTimeout(resolve, 100));
+    yield { choices: [{ delta: { content: 'Hello from DeepSeek!' } }] };
+  }
+}
+
+export const openaiProvider = new OpenAILLMProvider();
+export const deepseekProvider = new DeepSeekLLMProvider();
+
+export const getLLMProvider = (providerName: string): LLMProvider => {
+  switch (providerName) {
+    case 'openai':
+      return openaiProvider;
+    case 'deepseek':
+      return deepseekProvider;
+    default:
+      throw new Error(`Unknown LLM provider: ${providerName}`);
+  }
+};
+```
+
+### 1.3. Logique de Basculement (`OpenClawService`)
+
+Modifiez `openclaw-service.ts` pour utiliser les fournisseurs réels et implémenter une logique de basculement.
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/services/openclaw-service.ts`
+
+```typescript
+import { Socket } from 'socket.io';
+import { getLLMProvider } from './llm-providers';
+
+type Provider = 'openai' | 'deepseek'; // Ajoutez d'autres si nécessaire
+
+interface ChatMessage {
+  prompt: string;
+  provider: Provider;
+  context?: any; // Pour l'injection de Blueprint/LLMDOC
+}
+
+export class OpenClawService {
+  async handleMessage(message: ChatMessage, socket: Socket) {
+    const providersToTry: Provider[] = [message.provider, 'openai', 'deepseek']; // Ordre de basculement
+    let lastError: any = null;
+
+    for (const currentProvider of providersToTry) {
+      try {
+        console.log(`Attempting to use LLM provider: ${currentProvider}`);
+        const llmProvider = getLLMProvider(currentProvider);
+        const messages = [{ role: 'user', content: message.prompt }]; // Adaptez pour le contexte
+
+        const stream = llmProvider.streamChatCompletion(messages);
+        const messageId = `msg_${Date.now()}`;
+
+        for await (const chunk of stream) {
+          const content = chunk.choices[0]?.delta?.content || '';
+          if (content) {
+            socket.emit('chat:stream', { id: messageId, content });
+          }
+        }
+        socket.emit('chat:end', { id: messageId });
+        return; // Succès, sortir de la boucle
+      } catch (error) {
+        console.error(`Error with ${currentProvider} provider:`, error.message);
+        lastError = error;
+      }
+    }
+
+    // Si tous les fournisseurs ont échoué
+    socket.emit('chat:error', { message: `All LLM providers failed: ${lastError?.message || 'Unknown error'}` });
+  }
+}
+```
+
+---
+
+## 2. Création du Wizard de Projet "Nuclear" (`ProjectManager`)
+
+Le `ProjectManager` sera responsable de la détection des templates de projet et de la génération de nouvelles structures de projet à la demande de l'utilisateur mobile.
+
+### 2.1. Structure du Service `ProjectManager`
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/services/project-manager.ts`
+
+```typescript
+import * as fs from 'fs/promises';
+import * as path from 'path';
+
+interface ProjectTemplate {
+  name: string;
+  description: string;
+  path: string;
+}
+
+export class ProjectManagerService {
+  private templatesDir: string;
+  private projectsBaseDir: string;
+
+  constructor() {
+    this.templatesDir = path.join(process.cwd(), 'templates', 'projects'); // Chemin vers les templates
+    this.projectsBaseDir = path.join(process.cwd(), 'user_projects'); // Où les projets seront créés
+    fs.mkdir(this.projectsBaseDir, { recursive: true }); // Assurez-vous que le répertoire existe
+  }
+
+  async listTemplates(): Promise<ProjectTemplate[]> {
+    const templateNames = await fs.readdir(this.templatesDir);
+    const templates: ProjectTemplate[] = [];
+    for (const name of templateNames) {
+      const templatePath = path.join(this.templatesDir, name);
+      const stat = await fs.stat(templatePath);
+      if (stat.isDirectory()) {
+        // Lire un fichier de configuration du template si disponible (ex: template.json)
+        templates.push({ name, description: `Template for ${name}`, path: templatePath });
+      }
+    }
+    return templates;
+  }
+
+  async createProject(templateName: string, projectName: string): Promise<string> {
+    const templatePath = path.join(this.templatesDir, templateName);
+    const projectPath = path.join(this.projectsBaseDir, projectName);
+
+    const templateExists = await fs.stat(templatePath).then(stat => stat.isDirectory()).catch(() => false);
+    if (!templateExists) {
+      throw new Error(`Project template '${templateName}' not found.`);
+    }
+
+    await fs.mkdir(projectPath, { recursive: true });
+    await fs.cp(templatePath, projectPath, { recursive: true }); // Copie récursive
+
+    // TODO: Implémenter le remplacement de variables dans les fichiers du projet
+    console.log(`Project '${projectName}' created from template '${templateName}' at ${projectPath}`);
+    return projectPath;
+  }
+}
+```
+
+### 2.2. Intégration dans le Gateway (API REST)
+
+Exposez des endpoints REST pour lister les templates et créer des projets.
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/api/projects.ts`
+
+```typescript
+import { Router } from 'express';
+import { ProjectManagerService } from '../services/project-manager';
+
+const router = Router();
+const projectManager = new ProjectManagerService();
+
+router.get('/templates', async (req, res) => {
+  try {
+    const templates = await projectManager.listTemplates();
+    res.json(templates);
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to list templates', error: error.message });
+  }
+});
+
+router.post('/projects', async (req, res) => {
+  const { templateName, projectName } = req.body;
+  if (!templateName || !projectName) {
+    return res.status(400).json({ message: 'templateName and projectName are required.' });
+  }
+  try {
+    const projectPath = await projectManager.createProject(templateName, projectName);
+    res.status(201).json({ message: 'Project created successfully', path: projectPath });
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to create project', error: error.message });
+  }
+});
+
+export default router;
+```
+
+Ajoutez ce routeur à `gateway/src/index.ts`:
+
+```typescript
+// ...
+import projectRoutes from './api/projects';
+
+// ...
+app.use('/api/projects', projectRoutes);
+// ...
+```
+
+---
+
+## 3. Mise en place de l'Authentification JWT
+
+L'authentification JWT sécurisera la communication entre l'application mobile et le Gateway, tant pour les requêtes HTTP que pour les WebSockets.
+
+### 3.1. Génération et Vérification de JWT
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/utils/jwt.ts`
+
+```typescript
+import jwt from 'jsonwebtoken';
+
+const JWT_SECRET = process.env.JWT_SECRET || 'your_super_secret_jwt_key'; // À remplacer par une clé forte
+const JWT_EXPIRES_IN = '1h';
+
+export const generateToken = (payload: object): string => {
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+};
+
+export const verifyToken = (token: string): string | object => {
+  return jwt.verify(token, JWT_SECRET);
+};
+```
+
+### 3.2. Middleware d'Authentification pour Express
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/middleware/auth.ts`
+
+```typescript
+import { Request, Response, NextFunction } from 'express';
+import { verifyToken } from '../utils/jwt';
+
+export const authenticateJWT = (req: Request, res: Response, next: NextFunction) => {
+  const authHeader = req.headers.authorization;
+
+  if (authHeader) {
+    const token = authHeader.split(' ')[1];
+    try {
+      const user = verifyToken(token); // Le payload vérifié
+      (req as any).user = user; // Attacher l'utilisateur à l'objet Request
+      next();
+    } catch (error) {
+      return res.sendStatus(403); // Jeton invalide ou expiré
+    }
+  } else {
+    res.sendStatus(401); // Pas de jeton fourni
+  }
+};
+```
+
+Appliquez ce middleware aux routes API protégées dans `gateway/src/index.ts`:
+
+```typescript
+// ...
+import { authenticateJWT } from './middleware/auth';
+
+// Routes publiques
+app.get('/health', (req, res) => { /* ... */ });
+app.post('/login', (req, res) => { 
+  // Logique d'authentification ici, puis générer et renvoyer le JWT
+  const token = generateToken({ userId: 'someUser' });
+  res.json({ token });
+});
+
+// Appliquer le middleware à toutes les routes API suivantes
+app.use('/api/*', authenticateJWT); 
+app.use('/api/projects', projectRoutes);
+// ...
+```
+
+### 3.3. Sécurisation des Connexions WebSocket
+
+Socket.IO permet d'authentifier les connexions via un middleware.
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/websocket/auth.ts`
+
+```typescript
+import { Socket } from 'socket.io';
+import { verifyToken } from '../utils/jwt';
+
+export const socketAuthMiddleware = (socket: Socket, next: (err?: Error) => void) => {
+  const token = socket.handshake.auth.token;
+
+  if (!token) {
+    return next(new Error('Authentication error: Token not provided.'));
+  }
+
+  try {
+    const user = verifyToken(token);
+    (socket as any).user = user; // Attacher l'utilisateur au socket
+    next();
+  } catch (error) {
+    next(new Error('Authentication error: Invalid or expired token.'));
+  }
+};
+```
+
+Appliquez ce middleware dans `gateway/src/index.ts`:
+
+```typescript
+// ...
+import { socketAuthMiddleware } from './websocket/auth';
+
+// ...
+io.use(socketAuthMiddleware);
+
+io.on('connection', (socket) => {
+  console.log('A user connected via WebSocket', (socket as any).user); // Accéder aux infos utilisateur
+  // ...
+});
+// ...
+```
+
+Ce guide fournit les bases pour une intégration robuste des LLM, une gestion de projet flexible et une sécurité essentielle. N'oubliez pas de gérer les erreurs de manière appropriée et d'ajouter des tests unitaires pour chaque composant. Bon codage !

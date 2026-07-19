@@ -1,0 +1,48 @@
+name: Widget State Manager
+version: 1.0.0
+description: Level 5 EndUser module managing the client-side state for the chat widget using Zustand. Handles UI visibility, message list, connection status, and local interactions.
+metadata:
+  author: Frontend Platform Team
+  architecture_level: 5
+  primary_technology: TypeScript, React, Zustand
+inputs:
+  - name: convex_connection
+    type: object
+    description: The active connection to the Convex backend for real-time queries and mutations.
+    required: true
+  - name: website_config
+    type: object
+    description: Configuration loaded for this specific website (colors, position, welcome message).
+    required: true
+  - name: user_events
+    type: object
+    description: Local UI events (open/close widget, send message, start audio recording).
+    required: true
+outputs:
+  - name: ui_state
+    type: object
+    description: The complete Zustand store state, consumed by the WidgetUI React component.
+  - name: actions_to_backend
+    type: object
+    description: Dispatched actions (mutations) to be sent to the Convex backend (e.g., sendMessage, uploadAudio).
+  - name: local_effects
+    type: object
+    description: Instructions for local UI effects (play sound, show notification, toggle visibility).
+behavior:
+  - step: 1
+    action: Initialize the Zustand store with website_config and set up real-time subscriptions to the user's conversation via convex_connection.
+  - step: 2
+    action: Listen for user_events. Translate them into state updates (e.g., toggling isOpen) or actions_to_backend (e.g., sending a message).
+  - step: 3
+    action: Receive real-time updates from Convex (new messages, status changes) and update the ui_state accordingly.
+  - step: 4
+    action: Derive local_effects from state changes (e.g., if a new message arrives and widget is minimized, trigger a notification sound).
+  - step: 5
+    action: Persist critical state (e.g., current conversation ID) in localStorage to survive page refreshes.
+  - step: 6
+    action: Provide a clean API (hooks) for the WidgetUI component to read state and dispatch actions.
+safety_guidelines:
+  - The store must be serializable. Do not store complex objects like functions or DOM elements.
+  - State updates must be immutable to ensure proper React re-renders.
+  - Sanitize any message text before displaying it in the UI to prevent XSS.
+  - Implement optimistic updates for actions like sending messages, with rollback logic on failure.

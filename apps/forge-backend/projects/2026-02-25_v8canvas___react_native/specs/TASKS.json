@@ -1,0 +1,322 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize monorepo structure with TurboRepo",
+    "status": "pending",
+    "file_ref": "/package.json & /turbo.json",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Configure TypeScript strict mode across all packages",
+    "status": "pending",
+    "file_ref": "/tsconfig.base.json",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Set up shared types package",
+    "status": "pending",
+    "file_ref": "/packages/shared-types",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Create UI components package with NextUI integration",
+    "status": "pending",
+    "file_ref": "/packages/ui-components",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Implement Pentagon Level 1 skeleton (Central Controller)",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/src/Level1_CentralController",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Set up authentication guard with JWT",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/src/Level1_CentralController/AuthGuard.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T7",
+    "phase": 1,
+    "title": "Configure API Gateway routing",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/src/Level1_CentralController/APIGateway.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T8",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Create Canvas parser package structure",
+    "status": "pending",
+    "file_ref": "/packages/canvas-parser",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Implement style mapper (CSS → React Native)",
+    "status": "pending",
+    "file_ref": "/packages/canvas-parser/src/StyleMapper.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Build component builder with NextUI generation",
+    "status": "pending",
+    "file_ref": "/packages/canvas-parser/src/ComponentBuilder.ts",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Develop interaction compiler (interactions → executable code)",
+    "status": "pending",
+    "file_ref": "/packages/canvas-parser/src/InteractionCompiler.ts",
+    "estimated_hours": 12
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Create parser factory pattern",
+    "status": "pending",
+    "file_ref": "/packages/canvas-parser/src/ParserFactory.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T6",
+    "phase": 2,
+    "title": "Implement validation strategies for Canvas JSON",
+    "status": "pending",
+    "file_ref": "/packages/canvas-parser/src/ValidationStrategy.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T7",
+    "phase": 2,
+    "title": "Add unit tests for parser components",
+    "status": "pending",
+    "file_ref": "/packages/canvas-parser/__tests__",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T8",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Set up Pentagon Level 2 (Transmission Network)",
+    "status": "pending",
+    "file_ref": "/services/websocket-server",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Implement WebSocket manager with connection pooling",
+    "status": "pending",
+    "file_ref": "/services/websocket-server/src/WebSocketManager.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Create event bus with Redis Pub/Sub",
+    "status": "pending",
+    "file_ref": "/services/websocket-server/src/EventBus.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Build live sync engine for design updates",
+    "status": "pending",
+    "file_ref": "/services/websocket-server/src/LiveSyncEngine.ts",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Add presence tracking for user status",
+    "status": "pending",
+    "file_ref": "/services/websocket-server/src/PresenceTracker.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Configure notification dispatcher (Push/Telegram/Discord)",
+    "status": "pending",
+    "file_ref": "/services/websocket-server/src/NotificationDispatcher.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T7",
+    "phase": 3,
+    "title": "Implement rate limiting in API Gateway",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/src/Level1_CentralController/RateLimiter.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T8",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Set up Pentagon Level 3 (Substation)",
+    "status": "pending",
+    "file_ref": "/services",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Implement payment processor with Stripe",
+    "status": "pending",
+    "file_ref": "/services/api-gateway/src/PaymentProcessor",
+    "estimated_hours": 12
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Create media service for audio/image processing",
+    "status": "pending",
+    "file_ref": "/services/media-processor",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Build cron manager for scheduled tasks",
+    "status": "pending",
+    "file_ref": "/services/cron-manager",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Develop widget SDK for third-party integration",
+    "status": "pending",
+    "file_ref": "/packages/sdk",
+    "estimated_hours": 15
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Implement multi-tenant routing in AuthGuard",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/src/Level1_CentralController/AuthGuard.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T7",
+    "phase": 4,
+    "title": "Add health monitoring system",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/src/Level1_CentralController/HealthMonitor.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T8",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Configure Pentagon Level 4 (Microgrid)",
+    "status": "pending",
+    "file_ref": "/services/api-gateway/src/Database",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Set up Drizzle ORM schemas and migrations",
+    "status": "pending",
+    "file_ref": "/services/api-gateway/src/Database/schema.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Implement Redis caching layer",
+    "status": "pending",
+    "file_ref": "/services/api-gateway/src/CacheLayer/RedisClient.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Build mobile app with Expo Router",
+    "status": "pending",
+    "file_ref": "/apps/mobile-app",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Integrate canvas parser into mobile runtime",
+    "status": "pending",
+    "file_ref": "/apps/mobile-app/src/runtime",
+    "estimated_hours": 12
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Implement offline support strategy",
+    "status": "pending",
+    "file_ref": "/apps/mobile-app/src/offline",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T7",
+    "phase": 5,
+    "title": "Add performance monitoring and memory optimization",
+    "status": "pending",
+    "file_ref": "/apps/mobile-app/src/performance",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T8",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

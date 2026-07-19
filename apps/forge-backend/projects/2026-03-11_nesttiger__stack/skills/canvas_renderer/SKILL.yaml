@@ -1,0 +1,140 @@
+name: canvas_renderer
+description: Transforms Canvas JSON specifications into interactive HeroUI components with glassmorphism effects and dark theme adherence. Handles recursive node rendering and style application.
+metadata:
+  category: ui_component
+  complexity: medium
+  author: Tiger Road Colore Team
+version: "1.0.0"
+last_tested: "2026-03-11"
+compatibility:
+  - React 18+
+  - TypeScript 5.0+
+  - HeroUI Design System
+  - Tailwind CSS
+inputs:
+  - name: canvasDefinition
+    type: CanvasNode[]
+    description: Array of CanvasNode objects defining the UI structure
+    required: true
+  - name: interactionContext
+    type: InteractionContextType
+    description: Context providing interaction functions (openUrl, navigate, showNotification)
+    required: true
+outputs:
+  - name: renderedUI
+    type: React.ReactElement
+    description: Fully rendered HeroUI component tree
+behavior:
+  - step: Validate Canvas JSON structure against CanvasNode interface
+    action: TypeScript type checking at compile time
+  - step: Create CanvasRenderer component at src/Level5_EndUser/components/CanvasRenderer.tsx
+    action: Implement recursive rendering function
+  - step: Map CanvasNode types to HeroUI components
+    action: Switch statement converting 'button' → HeroUI Button, 'text' → HeroUI Text, etc.
+  - step: Apply glassmorphism styles and dark theme classes
+    action: Merge inline styles from canvasDefinition.style with Tailwind classes
+  - step: Attach interaction handlers from canvasDefinition.interactions
+    action: Connect onClick handlers to interactionContext functions
+  - step: Render child nodes recursively for container types
+    action: Depth-first traversal of canvasDefinition.children
+  - step: Return complete React component tree
+    action: Render to DOM via ReactDOM
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "src/Level5_EndUser/components/CanvasRenderer.tsx"
+      content: |
+        import React from 'react';
+        import { Button, Card, Text } from '@heroui/react';
+        import { useInteraction } from '../engine/bindings/InteractionProvider';
+        import { CanvasNode } from '../../../.tiger/LLMDOC/INTERFACE_CONTRACTS.md';
+        
+        interface CanvasRendererProps {
+          nodes: CanvasNode[];
+        }
+        
+        export const CanvasRenderer: React.FC<CanvasRendererProps> = ({ nodes }) => {
+          const { openUrl, navigate, showNotification } = useInteraction();
+          
+          const renderNode = (node: CanvasNode): React.ReactElement => {
+            const handleInteraction = () => {
+              if (node.interactions?.onClick) {
+                const { action, payload } = node.interactions.onClick;
+                switch (action) {
+                  case 'openUrl': openUrl(payload); break;
+                  case 'navigate': navigate(payload); break;
+                  case 'showNotification': showNotification(payload); break;
+                }
+              }
+            };
+            
+            const baseClasses = `${node.className || ''} dark:bg-gray-900/50 backdrop-blur-sm`;
+            
+            switch (node.type) {
+              case 'button':
+                return (
+                  <Button 
+                    key={node.id}
+                    onClick={handleInteraction}
+                    className={baseClasses}
+                    style={node.style}
+                  >
+                    {node.content}
+                  </Button>
+                );
+              case 'text':
+                return (
+                  <Text 
+                    key={node.id}
+                    className={baseClasses}
+                    style={node.style}
+                  >
+                    {node.content}
+                  </Text>
+                );
+              case 'container':
+                return (
+                  <Card 
+                    key={node.id}
+                    className={`${baseClasses} border border-white/10`}
+                    style={node.style}
+                  >
+                    {node.children?.map(renderNode)}
+                  </Card>
+                );
+              case 'image':
+                return (
+                  <img 
+                    key={node.id}
+                    src={node.content}
+                    className={baseClasses}
+                    style={node.style}
+                    alt="Canvas image"
+                  />
+                );
+              default:
+                return <div key={node.id}>Unknown node type</div>;
+            }
+          };
+          
+          return <>{nodes.map(renderNode)}</>;
+        };
+test_scenarios:
+  - scenario: Happy path - Valid canvas with all node types
+    input: Complete CanvasNode array with button, text, container, image
+    expected: All components render with correct styles and interactions
+  - scenario: Edge case - Empty canvas array
+    input: []
+    expected: Renders empty fragment without errors
+  - scenario: Error case - Invalid node type
+    input: [{ type: 'invalid', id: '1', content: 'test' }]
+    expected: Falls back to default div with error message
+error_handling:
+  invalid_node_type: Render fallback UI with console warning
+  missing_interaction_context: Throw clear error during development
+  style_conflict: Prefer inline styles over Tailwind classes for conflicts
+safety_guidelines:
+  - Sanitize all dynamic content in node.content to prevent XSS
+  - Validate image URLs before rendering
+  - Implement React.memo for performance optimization with large canvases
+  - Use React.StrictMode during development

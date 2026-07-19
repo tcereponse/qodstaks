@@ -1,0 +1,20 @@
+{
+  "name": "tiger-road-colore-welcome",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter tiger-road-colore-welcome dev",
+    "build": "pnpm --filter tiger-road-colore-welcome build",
+    "preview": "pnpm --filter tiger-road-colore-welcome preview",
+    "lint": "pnpm --filter tiger-road-colore-welcome lint"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.6",
+    "typescript": "^5.7.3"
+  }
+}

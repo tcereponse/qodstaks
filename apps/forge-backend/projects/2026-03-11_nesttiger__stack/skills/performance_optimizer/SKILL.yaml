@@ -1,0 +1,142 @@
+name: performance_optimizer
+description: Ensures First Contentful Paint < 1.0s and interaction latency < 100ms through Vite optimizations, code splitting, and asset management.
+metadata:
+  category: build_tooling
+  complexity: high
+  author: Tiger Road Colore Team
+version: "1.0.0"
+last_tested: "2026-03-11"
+compatibility:
+  - Vite 5.0+
+  - TypeScript 5.0+
+  - React 18+
+inputs:
+  - name: sourceCode
+    type: TypeScript/React files
+    description: Application source code in src/ directory
+    required: true
+  - name: canvasJson
+    type: JSON file
+    description: Canvas definition file (optional, for CDN separation)
+    required: false
+outputs:
+  - name: optimizedBuild
+    type: Static assets
+    description: Minified, bundled, and optimized production build
+behavior:
+  - step: Configure Vite for React and TypeScript
+    action: Update vite.config.ts with React plugin and type checking
+  - step: Implement code splitting for CanvasRenderer
+    action: Use React.lazy for dynamic imports
+  - step: Optimize asset loading
+    action: Preload critical CSS, defer non-critical JavaScript
+  - step: Configure build optimizations
+    action: Enable minification, tree shaking, and chunk splitting
+  - step: Set up CDN-ready asset output
+    action: Configure base path and asset naming
+  - step: Generate performance budget report
+    action: Integrate web-vitals library
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "vite.config.ts"
+      content: |
+        import { defineConfig } from 'vite';
+        import react from '@vitejs/plugin-react';
+        import { visualizer } from 'rollup-plugin-visualizer';
+        
+        export default defineConfig({
+          plugins: [
+            react({
+              jsxImportSource: '@emotion/react',
+              babel: {
+                plugins: ['@emotion/babel-plugin'],
+              },
+            }),
+            visualizer({
+              filename: 'dist/stats.html',
+              gzipSize: true,
+              brotliSize: true,
+            }),
+          ],
+          build: {
+            target: 'es2020',
+            minify: 'terser',
+            terserOptions: {
+              compress: {
+                drop_console: true,
+                drop_debugger: true,
+              },
+            },
+            rollupOptions: {
+              output: {
+                manualChunks: {
+                  vendor: ['react', 'react-dom'],
+                  heroui: ['@heroui/react'],
+                },
+                assetFileNames: 'assets/[name]-[hash][extname]',
+                chunkFileNames: 'chunks/[name]-[hash].js',
+                entryFileNames: 'entries/[name]-[hash].js',
+              },
+            },
+            chunkSizeWarningLimit: 1000,
+          },
+          server: {
+            port: 3000,
+            open: true,
+          },
+          preview: {
+            port: 3000,
+          },
+        });
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "src/Level5_EndUser/main.tsx"
+      content: |
+        import React from 'react';
+        import ReactDOM from 'react-dom/client';
+        import { HeroUIProvider } from '@heroui/react';
+        import { InteractionProvider } from './engine/bindings/InteractionProvider';
+        import App from './App';
+        import './index.css';
+        
+        // Preload critical resources
+        const preloadCriticalAssets = () => {
+          const link = document.createElement('link');
+          link.rel = 'preload';
+          link.href = '/src/Level5_EndUser/index.css';
+          link.as = 'style';
+          document.head.appendChild(link);
+        };
+        
+        preloadCriticalAssets();
+        
+        ReactDOM.createRoot(document.getElementById('root')!).render(
+          <React.StrictMode>
+            <HeroUIProvider theme="dark">
+              <InteractionProvider>
+                <App />
+              </InteractionProvider>
+            </HeroUIProvider>
+          </React.StrictMode>
+        );
+test_scenarios:
+  - scenario: Happy path - Production build completes successfully
+    action: Run 'npm run build'
+    expected: Build completes with no errors, assets optimized
+  - scenario: Performance test - Lighthouse audit
+    action: Run Lighthouse on local build
+    expected: FCP < 1.0s, Interaction latency < 100ms
+  - scenario: Edge case - Large canvas JSON file
+    input: 1MB+ canvas definition
+    expected: Code splitting prevents main bundle bloat
+error_handling:
+  build_failure: Provide detailed error output with file references
+  performance_regression: Fail build if budget exceeded in CI
+  chunk_too_large: Warn and suggest manual chunk configuration
+safety_guidelines:
+  - Regular dependency updates to patch security vulnerabilities
+  - Content Security Policy headers in production
+  - Subresource Integrity for CDN assets
+  - Regular performance audits with Lighthouse CI

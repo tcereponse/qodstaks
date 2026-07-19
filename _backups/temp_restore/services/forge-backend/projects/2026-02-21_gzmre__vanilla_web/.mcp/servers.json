@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "/path/to/gzmre-project"
+      ],
+      "env": {}
+    },
+    "sqlite": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-sqlite",
+        "/path/to/gzmre-project/data/gzmre.db"
+      ],
+      "env": {}
+    },
+    "http": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-http"
+      ],
+      "env": {}
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-postgres"
+      ],
+      "env": {
+        "PG_CONNECTION_STRING": "postgresql://localhost:5432/gzmre"
+      }
+    }
+  }
+}

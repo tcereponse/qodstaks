@@ -1,0 +1,70 @@
+name: canvas_parser
+description: Transforms canvas JSON specifications into React component trees with pixel-perfect fidelity and full interactivity support. Implements deterministic mapping from visual elements to NextUI components.
+metadata:
+  version: "1.0.0"
+  last_tested: "2026-02-25"
+  compatibility: ["React 18+", "TypeScript 5.0+", "NextUI 2.0+", "Framer Motion 10+"]
+inputs:
+  - name: canvas_json
+    type: CanvasSpecification
+    description: JSON object containing canvas design specifications
+    required: true
+  - name: component_registry
+    type: ComponentRegistry
+    description: Registry mapping canvas types to React components
+    required: false
+    default: "src/gateway/canvas-parser/registry.ts"
+  - name: interaction_config
+    type: InteractionConfig
+    description: Configuration for interaction handlers
+    required: false
+    default: "src/transmission/interaction-handler/config.ts"
+outputs:
+  - name: component_tree
+    type: ReactElement
+    description: Rendered React component tree with all interactions bound
+  - name: parsed_metadata
+    type: CanvasMetadata
+    description: Metadata about the parsing process including performance metrics
+behavior:
+  - type: validation
+    description: Validate canvas JSON against interface contract
+    file: "src/substation/validation/canvas-validator.ts"
+  - type: transformation
+    description: Transform canvas elements to React component structure
+    file: "src/gateway/canvas-parser/transformer.ts"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "src/gateway/canvas-parser/component-mappings.json"
+  - type: mapping
+    description: Map canvas types to NextUI components with style preservation
+    file: "src/gateway/canvas-parser/mapper.ts"
+  - type: interaction_binding
+    description: Bind interaction triggers to appropriate handlers
+    file: "src/transmission/interaction-handler/binder.ts"
+  - type: optimization
+    description: Apply performance optimizations for large component trees
+    file: "src/microgrid/cache/component-cache.ts"
+test_scenarios:
+  - happy_path:
+      description: Parse valid canvas JSON with 100+ elements
+      expected: Component tree renders in <100ms with all interactions bound
+  - edge_case:
+      description: Parse canvas with nested groups and complex interactions
+      expected: Deep nesting preserved, interactions work at all levels
+  - error_case:
+      description: Invalid canvas JSON with missing required fields
+      expected: Graceful error with detailed validation messages
+error_handling:
+  validation_error:
+    recovery_action: Return structured error with field-level validation details
+  mapping_error:
+    recovery_action: Fall back to generic container component with warning
+  performance_error:
+    recovery_action: Implement virtualized rendering for large canvases
+safety_guidelines:
+  - Sanitize all dynamic content to prevent XSS attacks
+  - Validate interaction targets to prevent navigation to malicious URLs
+  - Implement rate limiting for interaction triggers
+  - Use React.memo and useMemo to prevent unnecessary re-renders

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Turborepo monorepo structure",
+    "status": "pending",
+    "file_ref": "turbo.json",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Configure shared TypeScript and ESLint configs",
+    "status": "pending",
+    "file_ref": "packages/config/",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Set up PostgreSQL database with Prisma schema",
+    "status": "pending",
+    "file_ref": "packages/database/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Implement core multi-tenancy middleware and filters",
+    "status": "pending",
+    "file_ref": "apps/api/src/core/middleware/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Configure Docker and Docker Compose for local development",
+    "status": "pending",
+    "file_ref": "docker-compose.yml",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement OAuth2 authentication (Google, GitHub, Microsoft)",
+    "status": "pending",
+    "file_ref": "apps/api/src/modules/auth/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Set up Stripe billing with subscriptions and webhooks",
+    "status": "pending",
+    "file_ref": "apps/api/src/modules/billing/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Create WebSocket gateway for real-time monitoring",
+    "status": "pending",
+    "file_ref": "apps/api/src/modules/events/websocket.gateway.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Implement notification service (Email, Telegram, Discord)",
+    "status": "pending",
+    "file_ref": "apps/api/src/modules/events/",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Configure R2/S3 storage for secure file uploads",
+    "status": "pending",
+    "file_ref": "apps/api/src/modules/storage/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Set up vector database (PgVector/Weaviate) for RAG",
+    "status": "pending",
+    "file_ref": "packages/database/vector/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Implement RAG service with nuclear domain knowledge base",
+    "status": "pending",
+    "file_ref": "apps/api/src/modules/ai-agent/rag.service.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Create AI agent controller and prompt templates",
+    "status": "pending",
+    "file_ref": "apps/api/src/modules/ai-agent/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Build audio processing module for transcription",
+    "status": "pending",
+    "file_ref": "apps/api/src/modules/audio/",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Implement cron jobs for data maintenance and reports",
+    "status": "pending",
+    "file_ref": "apps/api/src/modules/cron/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Build Next.js 14 app with App Router and layout",
+    "status": "pending",
+    "file_ref": "apps/web/src/app/layout.tsx",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Implement authentication pages and protected routes",
+    "status": "pending",
+    "file_ref": "apps/web/src/app/(auth)/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Create user dashboard with real-time monitoring widgets",
+    "status": "pending",
+    "file_ref": "apps/web/src/app/(dashboard)/",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Build admin interface for client and system management",
+    "status": "pending",
+    "file_ref": "apps/web/src/app/admin/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Develop React Widget SDK for external integration",
+    "status": "pending",
+    "file_ref": "packages/widget-sdk/",
+    "estimated_hours": 12
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Implement comprehensive audit trail and logging",
+    "status": "pending",
+    "file_ref": "apps/api/src/core/audit/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Set up encryption (AES-256) for sensitive data",
+    "status": "pending",
+    "file_ref": "apps/api/src/core/security/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Configure CI/CD pipeline with testing",
+    "status": "pending",
+    "file_ref": ".github/workflows/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Prepare production deployment configuration",
+    "status": "pending",
+    "file_ref": "deploy/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Performance optimization and load testing setup",
+    "status": "pending",
+    "file_ref": "scripts/load-test/",
+    "estimated_hours": 6
+  }
+]

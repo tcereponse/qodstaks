@@ -1,0 +1,419 @@
+# Guide d'Installation QOD
+## De Zéro à Opérationnel en 15 Minutes
+
+---
+
+## 🎯 Objectif
+
+Installer **QOD** sur un PC vierge et le connecter à l'application mobile pour contrôler votre ordinateur depuis votre téléphone.
+
+---
+
+## 📋 Prérequis PC (À Installer)
+
+### 1. **Node.js** (Obligatoire)
+
+**Pourquoi ?** QOD Gateway tourne sur Node.js
+
+**Installation** :
+1. Télécharger : https://nodejs.org/
+2. Choisir : **LTS (Long Term Support)** - Version 18 ou 20
+3. Installer avec les options par défaut
+4. Vérifier :
+   ```cmd
+   node --version
+   npm --version
+   ```
+
+### 2. **Git** (Optionnel mais recommandé)
+
+**Pourquoi ?** Pour cloner le projet facilement
+
+**Installation** :
+1. Télécharger : https://git-scm.com/
+2. Installer avec les options par défaut
+
+### 3. **ngrok** (Pour Accès Distant)
+
+**Pourquoi ?** Pour accéder à QOD depuis l'extérieur (4G, autre WiFi)
+
+**Installation** :
+1. Créer compte gratuit : https://ngrok.com/
+2. Télécharger : https://ngrok.com/download
+3. Extraire `ngrok.exe` dans `C:\ngrok\`
+4. Authentifier :
+   ```cmd
+   ngrok authtoken VOTRE_TOKEN
+   ```
+
+---
+
+## 📱 Prérequis Mobile
+
+### Android
+- **Version** : Android 8.0+ (API 26+)
+- **Espace** : 100 MB libre
+- **Connexion** : WiFi ou 4G/5G
+
+### iOS (Optionnel)
+- **Version** : iOS 13+
+- **Espace** : 100 MB libre
+
+---
+
+## 🚀 Installation QOD (PC)
+
+### Méthode 1 : Installation Automatique (Recommandée)
+
+```cmd
+# Télécharger et installer QOD
+cd C:\
+git clone https://github.com/votre-repo/qod.git
+cd qod
+npm run setup
+```
+
+Le script `setup` fait automatiquement :
+- Installation des dépendances
+- Configuration de la base de données
+- Génération du token JWT
+- Démarrage du Gateway
+
+### Méthode 2 : Installation Manuelle
+
+#### Étape 1 : Télécharger QOD
+
+```cmd
+# Option A : Avec Git
+git clone https://github.com/votre-repo/qod.git
+cd qod
+
+# Option B : Sans Git
+# Télécharger le ZIP depuis GitHub
+# Extraire dans C:\qod
+cd C:\qod
+```
+
+#### Étape 2 : Installer les Dépendances
+
+```cmd
+# Installer toutes les dépendances
+npm install
+```
+
+**Durée** : 2-5 minutes (selon connexion Internet)
+
+#### Étape 3 : Configuration
+
+```cmd
+# Créer le fichier .env
+copy .env.example .env
+```
+
+**Éditer `.env`** :
+```env
+# Port du serveur
+PORT=3100
+
+# Clé secrète JWT (générer une clé aléatoire)
+JWT_SECRET=votre_cle_secrete_aleatoire_ici
+
+# Clés API (optionnel au début)
+DEEPSEEK_API_KEY=
+OPENAI_API_KEY=
+GEMINI_API_KEY=
+```
+
+#### Étape 4 : Initialiser la Base de Données
+
+```cmd
+# Créer la base de données
+npm run db:init
+```
+
+#### Étape 5 : Générer le Token d'Authentification
+
+```cmd
+# Générer un token pour l'app mobile
+npm run generate-token
+```
+
+**Résultat** :
+```
+✅ Token généré : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+📱 Utilisez ce token dans l'app mobile
+```
+
+**⚠️ IMPORTANT** : Copiez ce token, vous en aurez besoin dans l'app mobile !
+
+---
+
+## 🖥️ Démarrage du Serveur QOD
+
+### Mode Local (WiFi uniquement)
+
+```cmd
+npm run start
+```
+
+**Résultat** :
+```
+✅ QOD Gateway démarré
+🌐 Local : http://192.168.1.100:3100
+📱 Connectez votre mobile sur le même WiFi
+```
+
+### Mode Distant (WiFi + Internet)
+
+```cmd
+npm run start:remote
+```
+
+**Résultat** :
+```
+✅ QOD Gateway démarré
+🌐 Local : http://192.168.1.100:3100
+🌍 Distant : https://abc123.ngrok.io
+📱 Utilisez l'URL ngrok pour l'accès distant
+```
+
+---
+
+## 📱 Installation App Mobile
+
+### Android
+
+#### Méthode 1 : Google Play Store (Futur)
+1. Ouvrir Google Play Store
+2. Chercher "QOD"
+3. Installer
+
+#### Méthode 2 : APK Direct
+1. Télécharger `QOD.apk` depuis GitHub Releases
+2. Autoriser installation depuis sources inconnues
+3. Installer l'APK
+
+### iOS (Futur)
+1. Ouvrir App Store
+2. Chercher "QOD"
+3. Installer
+
+---
+
+## 🔗 Connexion Mobile ↔ PC
+
+### Première Connexion
+
+1. **Ouvrir l'app QOD** sur le téléphone
+
+2. **Choisir le mode de connexion** :
+   - **Local** : Si sur le même WiFi que le PC
+   - **Distant** : Si en 4G ou autre réseau
+
+3. **Entrer les informations** :
+
+   **Mode Local** :
+   ```
+   URL : http://192.168.1.100:3100
+   Token : [le token généré précédemment]
+   ```
+
+   **Mode Distant** :
+   ```
+   URL : https://abc123.ngrok.io
+   Token : [le même token]
+   ```
+
+4. **Appuyer sur "Connecter"**
+
+5. **✅ Connecté !**
+
+---
+
+## ✅ Vérification de l'Installation
+
+### Sur le PC
+
+```cmd
+# Vérifier que le serveur tourne
+curl http://localhost:3100/health
+```
+
+**Résultat attendu** :
+```json
+{
+  "status": "ok",
+  "version": "1.0.0",
+  "uptime": 123
+}
+```
+
+### Sur le Mobile
+
+1. Dashboard doit afficher :
+   - ✅ Connecté
+   - Modèle IA actif
+   - Projets récents
+
+2. Tester le chat :
+   - Aller dans Chat
+   - Taper "Bonjour"
+   - Recevoir une réponse de Tiger IA
+
+---
+
+## 🔧 Configuration des Clés API
+
+### Depuis le PC
+
+Éditer `.env` :
+```env
+DEEPSEEK_API_KEY=sk-votre_cle_deepseek
+OPENAI_API_KEY=sk-votre_cle_openai
+GEMINI_API_KEY=votre_cle_gemini
+```
+
+Redémarrer le serveur :
+```cmd
+npm run restart
+```
+
+### Depuis le Mobile
+
+1. Aller dans **Config**
+2. Sélectionner **Clés API**
+3. Ajouter/Modifier les clés
+4. Sauvegarder
+
+---
+
+## 🌐 Configuration Réseau
+
+### Firewall Windows
+
+**Autoriser le port 3100** :
+
+1. Ouvrir **Pare-feu Windows**
+2. **Règles de trafic entrant** → **Nouvelle règle**
+3. Type : **Port**
+4. Port : **3100**
+5. Action : **Autoriser**
+6. Nom : **QOD Gateway**
+
+### Trouver l'IP Locale
+
+```cmd
+ipconfig
+```
+
+Chercher : **Adresse IPv4** (ex: 192.168.1.100)
+
+---
+
+## 🚨 Dépannage
+
+### Problème : "Impossible de se connecter"
+
+**Solutions** :
+1. Vérifier que le serveur tourne sur le PC
+2. Vérifier que le téléphone est sur le même WiFi (mode local)
+3. Vérifier le firewall
+4. Vérifier l'IP et le port
+
+### Problème : "Token invalide"
+
+**Solutions** :
+1. Régénérer le token : `npm run generate-token`
+2. Copier le nouveau token dans l'app mobile
+3. Reconnecter
+
+### Problème : "ngrok ne fonctionne pas"
+
+**Solutions** :
+1. Vérifier que ngrok est installé : `ngrok version`
+2. Vérifier l'authentification : `ngrok authtoken VOTRE_TOKEN`
+3. Redémarrer : `npm run start:remote`
+
+### Problème : "Chat ne répond pas"
+
+**Solutions** :
+1. Vérifier qu'au moins une clé API est configurée
+2. Vérifier la connexion Internet
+3. Voir les logs du serveur
+
+---
+
+## 📊 Résumé : Temps d'Installation
+
+| Étape | Durée | Obligatoire |
+|-------|-------|-------------|
+| Installer Node.js | 5 min | ✅ Oui |
+| Installer Git | 3 min | ⚠️ Recommandé |
+| Installer ngrok | 2 min | ⚠️ Si accès distant |
+| Télécharger QOD | 1 min | ✅ Oui |
+| Installer dépendances | 3 min | ✅ Oui |
+| Configuration | 2 min | ✅ Oui |
+| Installer app mobile | 1 min | ✅ Oui |
+| Première connexion | 1 min | ✅ Oui |
+| **TOTAL** | **15-20 min** | |
+
+---
+
+## 🎯 Checklist Rapide
+
+### Sur le PC
+- [ ] Node.js installé
+- [ ] QOD téléchargé
+- [ ] Dépendances installées (`npm install`)
+- [ ] `.env` configuré
+- [ ] Token généré
+- [ ] Serveur démarré (`npm run start`)
+- [ ] Firewall configuré
+
+### Sur le Mobile
+- [ ] App QOD installée
+- [ ] Token copié
+- [ ] URL du serveur notée
+- [ ] Connexion établie
+- [ ] Chat testé
+
+---
+
+## 🚀 Démarrage Rapide (TL;DR)
+
+```cmd
+# Sur le PC
+cd C:\
+git clone https://github.com/votre-repo/qod.git
+cd qod
+npm install
+npm run setup
+npm run start
+
+# Copier le token affiché
+# Installer l'app mobile
+# Entrer l'URL et le token
+# ✅ C'est parti !
+```
+
+---
+
+## 📝 Notes Importantes
+
+1. **Première fois** : Comptez 15-20 minutes pour tout installer
+2. **Ensuite** : 30 secondes pour démarrer (juste lancer le serveur)
+3. **Clés API** : Pas obligatoires au début, mais nécessaires pour le chat IA
+4. **ngrok** : Gratuit mais limité (1 tunnel), payant pour usage intensif
+5. **Sécurité** : Gardez votre token secret !
+
+---
+
+## 🆘 Support
+
+- **Documentation** : https://github.com/votre-repo/qod/wiki
+- **Issues** : https://github.com/votre-repo/qod/issues
+- **Discord** : https://discord.gg/qod
+
+---
+
+**QOD - Contrôlez votre PC depuis votre poche** 🚀📱

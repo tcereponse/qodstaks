@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "saas-convex-filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "/path/to/saas-convex"],
+      "env": {}
+    },
+    "saas-convex-postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/saas_convex"],
+      "env": {
+        "PGPASSWORD": "your_postgres_password"
+      }
+    },
+    "saas-convex-convex": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-convex", "--project", "saas-convex", "--deployment", "prod"],
+      "env": {
+        "CONVEX_DEPLOY_KEY": "your_convex_deploy_key"
+      }
+    },
+    "saas-convex-web-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"],
+      "env": {
+        "SERPER_API_KEY": "your_serper_api_key"
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+name: multi_tenant_auth_orchestrator
+description: Orchestrates OAuth2 authentication flows with strict multi-tenant isolation, tenant-specific RBAC, and session management. Handles Google, GitHub, Microsoft providers and integrates tenant context into all downstream operations.
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility: ["NextAuth.js", "Prisma", "PostgreSQL", "Redis"]
+inputs:
+  - name: provider
+    type: string
+    description: OAuth provider (google, github, microsoft)
+    required: true
+  - name: tenant_id
+    type: string
+    description: Unique identifier for the client/tenant
+    required: true
+  - name: callback_code
+    type: string
+    description: Authorization code from OAuth provider callback
+    required: false
+outputs:
+  - name: user_session
+    type: object
+    description: Authenticated user object with tenant context, roles, and JWT token
+  - name: redirect_url
+    type: string
+    description: URL to redirect user after auth flow
+behavior:
+  - step: Validate tenant existence and active status
+    action: Query Prisma for tenant in `apps/api/src/prisma/schema.prisma`
+    condition: Tenant must be active and not suspended
+  - step: Initiate OAuth flow with provider
+    action: Construct provider-specific OAuth URL with tenant_id in state parameter
+    file: apps/api/src/modules/auth/strategies/google.strategy.ts
+  - step: Handle OAuth callback
+    action: Exchange code for tokens, fetch user profile from provider
+    file: apps/api/src/modules/auth/auth.service.ts
+  - step: Create or update user with tenant isolation
+    action: Upsert user in `User` model, ensuring `tenantId` matches and enforcing unique email per tenant
+    file: apps/api/src/prisma/schema.prisma
+  - step: Generate tenant-scoped JWT session
+    action: Create JWT with `tenantId`, `userId`, and RBAC roles from `UserRole` model
+    file: apps/api/src/modules/auth/auth.controller.ts
+  - step: Set session cookie and redirect
+    action: Set HTTP-only cookie, redirect to tenant-specific dashboard
+    file: apps/web/src/app/(auth)/callback/route.ts
+  - step: type: mcp_tool_call
+    tool: mcp__security__audit_log
+    params:
+      event: "user_authentication"
+      user_id: "{{user_id}}"
+      tenant_id: "{{tenant_id}}"
+      status: "success"
+test_scenarios:
+  - happy_path: New user from Google OAuth signs up for active tenant 'nuclear-facility-a'
+  - edge_case: User exists in tenant 'a' tries to sign into tenant 'b' with same email (should create new isolated account)
+  - error_case: OAuth provider returns invalid code (should redirect to error page)
+  - error_case: Tenant is suspended (should block login)
+error_handling:
+  invalid_oauth_code: Redirect to /auth/error?code=invalid_code
+  tenant_not_found: Redirect to /auth/error?code=tenant_invalid
+  provider_error: Log error, retry once, then show user-friendly message
+safety_guidelines:
+  - Never log OAuth tokens or secrets
+  - Validate redirect URLs to prevent open redirects
+  - Enforce rate limiting on auth endpoints
+  - Use HTTP-only, secure, same-site cookies for sessions

@@ -1,0 +1,26 @@
+{
+  "name": "gzmre-web",
+  "version": "1.0.0",
+  "description": "The Notion for video games - A minimalist, customizable game collection tracker.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write .",
+    "lint": "eslint ."
+  },
+  "keywords": ["games", "collection", "tracker", "pwa"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "prettier": "^3.0.0",
+    "eslint": "^8.0.0"
+  },
+  "dependencies": {
+    "uuid": "^9.0.0",
+    "marked": "^9.0.0",
+    "idb": "^8.0.0"
+  }
+}

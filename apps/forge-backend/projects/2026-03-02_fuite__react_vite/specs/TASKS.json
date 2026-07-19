@@ -1,0 +1,290 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Monorepo Structure",
+    "status": "pending",
+    "file_ref": "/package.json & /turbo.json",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Configure Core Tooling (TypeScript, ESLint, Prettier)",
+    "status": "pending",
+    "file_ref": "/tsconfig.json & /eslint.config.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Setup Shared UI Kit Package",
+    "status": "pending",
+    "file_ref": "/packages/ui-kit/package.json",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Setup Shared Utilities Package",
+    "status": "pending",
+    "file_ref": "/packages/shared-utils/package.json",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Setup Canvas Engine Package",
+    "status": "pending",
+    "file_ref": "/packages/canvas-engine/package.json",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Setup Widget SDK Package",
+    "status": "pending",
+    "file_ref": "/packages/widget-sdk/package.json",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T7",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Setup API Gateway Service",
+    "status": "pending",
+    "file_ref": "/services/gateway/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Setup Notification Service",
+    "status": "pending",
+    "file_ref": "/services/notification-service/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Setup Payment Service",
+    "status": "pending",
+    "file_ref": "/services/payment-service/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Setup Media Service",
+    "status": "pending",
+    "file_ref": "/services/media-service/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Setup Canvas Service",
+    "status": "pending",
+    "file_ref": "/services/canvas-service/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T6",
+    "phase": 2,
+    "title": "Implement Central Event Bus",
+    "status": "pending",
+    "file_ref": "/services/gateway/src/Level2_TransmissionNetwork/EventBus.ts",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P2-T7",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Initialize Customer Web App (Vite + React)",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-web/",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Initialize Admin Dashboard App (Vite + React)",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-admin/",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Implement Level 1 Central Controller (Gateway)",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-web/src/Level1_CentralController/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Implement Level 2 Transmission Network",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-web/src/Level2_TransmissionNetwork/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Implement Level 3 Substation (Business Logic)",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-web/src/Level3_Substation/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Integrate UI Kit and Canvas Engine",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-web/src/components/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T7",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Implement Core Canvas Parser",
+    "status": "pending",
+    "file_ref": "/packages/canvas-engine/src/parser/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Build NextUI Component Renderer",
+    "status": "pending",
+    "file_ref": "/packages/canvas-engine/src/renderer/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Implement Interaction System (Triggers/Bindings)",
+    "status": "pending",
+    "file_ref": "/packages/canvas-engine/src/interactions/",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Create State Management Bindings (Zustand)",
+    "status": "pending",
+    "file_ref": "/packages/canvas-engine/src/state/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Develop Canvas Preview Component",
+    "status": "pending",
+    "file_ref": "/packages/ui-kit/src/CanvasPreview.tsx",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Integrate Engine with Admin Dashboard",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-admin/src/features/canvas/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T7",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Implement Product Catalog & Search",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-web/src/Level3_Substation/features/products/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Build Shopping Cart & Checkout",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-web/src/Level3_Substation/features/cart/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Integrate Stripe Payment Flow",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-web/src/Level3_Substation/features/payments/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Implement User Authentication & Multi-tenancy",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-web/src/Level3_Substation/features/auth/",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Build Admin Analytics Dashboard",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-admin/src/features/dashboard/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Add Real-time Notifications",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-web/src/Level2_TransmissionNetwork/NotificationHub.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T7",
+    "phase": 5,
+    "title": "Performance & SEO Optimization",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-web/vite.config.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T8",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  }
+]

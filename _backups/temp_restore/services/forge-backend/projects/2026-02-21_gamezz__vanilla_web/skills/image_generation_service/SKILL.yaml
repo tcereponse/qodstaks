@@ -1,0 +1,94 @@
+name: image_generation_service
+description: Manages the generation, caching, and serving of game cover images using AI models, with fallback to placeholder system.
+metadata:
+  category: media_processing
+  complexity: high
+  execution_time: slow
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility:
+  - vanilla_web
+  - canvas_api
+  - external_apis
+  - es6+
+inputs:
+  - name: game_data
+    type: object
+    description: Game metadata used to generate image prompt
+    required: true
+  - name: style_preference
+    type: string
+    description: Artistic style for image generation
+    required: false
+  - name: use_cache
+    type: boolean
+    description: Whether to check cache first
+    required: false
+    default: true
+outputs:
+  - name: image_url
+    type: string
+    description: URL or data URL of generated image
+  - name: generation_metadata
+    type: object
+    description: Details about the generation process
+behavior:
+  - step: Check cache for existing image
+    action: Look for cached image based on game ID and style
+    file: assets/js/cache-manager.js
+  - step: Build generation prompt
+    action: Create detailed prompt from game metadata
+    file: assets/js/image-generator.js
+  - step: Generate image via AI service
+    action: Call external AI image generation API
+    file: assets/js/image-generator.js
+  - type: mcp_tool_call
+    tool: mcp__image_generation__generate
+    params:
+      prompt: "{{game_data.title}} video game cover, {{game_data.genres.join(', ')}} genre, {{style_preference}} style, professional artwork"
+      size: "512x512"
+      quality: "high"
+  - step: Process and optimize image
+    action: Resize, compress, and format image for web
+    file: assets/js/image-generator.js
+  - step: Cache generated image
+    action: Store in local storage with metadata
+    file: assets/js/local-storage.js
+  - step: Create GeneratedImage record
+    action: Save generation details to data store
+    file: assets/js/image-generator.js
+  - step: Return image data
+    action: Provide URL and metadata to caller
+    file: assets/js/image-generator.js
+test_scenarios:
+  happy_path:
+    - Generate image for new game with complete metadata
+    - Retrieve cached image for existing game
+    - Generate with specific artistic style
+    - Batch generate for multiple games
+  edge_cases:
+    - Generate for game with minimal metadata
+    - Handle AI service rate limiting
+    - Generate for very long game titles
+    - Handle unsupported image formats
+  error_cases:
+    - AI service unavailable
+    - Invalid game data for prompt generation
+    - Storage quota exceeded for cache
+    - Network timeout during generation
+error_handling:
+  api_error:
+    recovery_action: Fallback to placeholder generation, queue for retry
+    retry: true
+  generation_error:
+    recovery_action: Use simpler prompt, try alternative style
+    retry: true
+  cache_error:
+    recovery_action: Use in-memory cache, limit cache size
+    retry: false
+safety_guidelines:
+  - Validate AI service responses for inappropriate content
+  - Implement rate limiting to prevent abuse
+  - Cache images with appropriate expiration
+  - Provide attribution for AI-generated content
+  - Offer opt-out for AI image generation

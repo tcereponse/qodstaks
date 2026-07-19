@@ -1,0 +1,78 @@
+name: design_system_integrator
+description: Integrates Canvas styles with NextUI design system and manages theme configuration
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["NextUI 2.x", "Canvas JSON v2", "React 18+"]
+inputs:
+  - name: canvas_styles
+    type: object
+    description: Style object from Canvas component
+    required: true
+  - name: nextui_theme
+    type: object
+    description: Current NextUI theme configuration
+    required: false
+    default: {}
+  - name: design_tokens
+    type: object
+    description: Project design tokens (colors, spacing, etc.)
+    required: false
+    default: {}
+outputs:
+  - name: mapped_styles
+    type: object
+    description: CSS-in-JS styles compatible with NextUI
+  - name: component_props
+    type: object
+    description: NextUI component props derived from styles
+  - name: theme_updates
+    type: object
+    description: Updates to apply to NextUI theme provider
+behavior:
+  - step: Map color values
+    action: Convert Canvas color values to NextUI color tokens
+    file: src/logic/StyleMapper.js
+  - step: Convert spacing units
+    action: Transform px/rem values to NextUI spacing scale
+    file: src/logic/StyleMapper.js
+  - step: Apply glassmorphism utilities
+    action: Generate CSS for backdrop-filter and background gradients
+    file: src/logic/StyleMapper.js
+  - step: Generate variant mappings
+    action: Map style combinations to NextUI component variants
+    file: src/logic/StyleMapper.js
+  - step: Update theme configuration
+    action: Merge Canvas styles into NextUI theme object
+    file: src/data/ThemeConfig.js
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "src/data/theme-config.json"
+      content: "{{theme_updates}}"
+test_scenarios:
+  - scenario: Map Canvas colors to NextUI tokens
+    input:
+      canvas_styles: {"backgroundColor": "#0070f3", "color": "#ffffff"}
+      design_tokens: {"colors": {"primary": "#0070f3"}}
+    expected_output: {"backgroundColor": "$primary", "color": "$white"}
+  - scenario: Convert spacing with design tokens
+    input:
+      canvas_styles: {"padding": "16px", "margin": "24px"}
+      design_tokens: {"spacing": {"4": "16px", "6": "24px"}}
+    expected_output: {"padding": "$4", "margin": "$6"}
+  - scenario: Generate glassmorphism styles
+    input:
+      canvas_styles: {"backdropFilter": "blur(10px)", "background": "rgba(255,255,255,0.1)"}
+    expected_output: Complete CSS-in-JS object with vendor prefixes
+error_handling:
+  color_mapping_error:
+    recovery_action: Fallback to hex value with console warning
+  unit_conversion_error:
+    recovery_action: Use original value, log conversion issue
+  theme_merge_error:
+    recovery_action: Preserve existing theme, apply styles inline
+safety_guidelines:
+  - Validate all color values for proper format
+  - Limit CSS property values to prevent performance issues
+  - Sanitize CSS custom property names
+  - Implement caching for frequently used style mappings

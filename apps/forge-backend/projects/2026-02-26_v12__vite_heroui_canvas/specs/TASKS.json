@@ -1,0 +1,242 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Pentagon Architecture Structure",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level1_CentralController/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Configure TypeScript Strict Mode & Shared Types",
+    "status": "pending",
+    "file_ref": "/packages/shared-types/",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Setup Vite Build Configuration",
+    "status": "pending",
+    "file_ref": "/apps/frontend/vite.config.ts",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Install and Configure HeroUI",
+    "status": "pending",
+    "file_ref": "/apps/frontend/",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Create Core React Application Shell",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/App.tsx",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement CanvasRenderer Component",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level5_EndUser/canvas/CanvasRenderer.tsx",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Create StyleMapper Utility",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level5_EndUser/canvas/StyleMapper.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Build InteractionEngine",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level5_EndUser/engine/InteractionEngine.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Implement BindingRegistry",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level5_EndUser/engine/BindingRegistry.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Create CanvasProcessor Service",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level3_Substation/CanvasProcessor.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T6",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Implement Zustand StateManager",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level5_EndUser/StateManager.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Create WebSocketManager",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level2_TransmissionNetwork/WebSocketManager.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Build EventBus System",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level2_TransmissionNetwork/EventBus.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Implement AuthGateway",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level1_CentralController/AuthGateway.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Create API Client Package",
+    "status": "pending",
+    "file_ref": "/packages/api-client/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Implement PaymentService with Stripe",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level3_Substation/PaymentService.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Create NotificationService",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level3_Substation/NotificationService.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Build FileUploadService",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level3_Substation/FileUploadService.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Implement DatabaseClient with Drizzle",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level4_Microgrid/DatabaseClient.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Create RedisCache Service",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level4_Microgrid/RedisCache.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Build Main Dashboard Component",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level5_EndUser/Dashboard.tsx",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Create ComponentLibrary",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level5_EndUser/ComponentLibrary.tsx",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Implement AnimationController with Framer Motion",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level5_EndUser/AnimationController.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Create Custom React Hooks",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level5_EndUser/hooks/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Build WidgetSDKService",
+    "status": "pending",
+    "file_ref": "/apps/frontend/src/Level3_Substation/WidgetSDKService.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

@@ -1,0 +1,63 @@
+name: Multi-Channel Notification Orchestrator
+description: Unified notification system delivering order updates across Telegram, Discord, Email, and Push notifications with delivery tracking
+version: "1.0.0"
+last_tested: "2026-03-03"
+compatibility: ["Telegram Bot API 6.8", "Discord.js 14.14", "Resend 2.0", "Web Push API"]
+inputs:
+  - name: notification_event
+    type: object
+    description: Event triggering notification (order, inventory, system)
+    required: true
+  - name: user_channels
+    type: array
+    description: User's preferred notification channels and settings
+    required: true
+  - name: message_template
+    type: string
+    description: Template for notification content with variables
+    required: false
+outputs:
+  - name: delivery_status
+    type: object
+    description: Status of notification delivery across all channels
+  - name: user_preferences
+    type: object
+    description: Updated notification preferences based on engagement
+  - name: analytics_data
+    type: object
+    description: Metrics on notification open rates and engagement
+behavior:
+  - step: Parse notification event and determine priority
+    action: Classify event type and set delivery urgency
+    file: apps/luxe-store-frontend/src/lib/notifications/NotificationHub.ts
+  - step: Load user notification preferences from database
+    action: Retrieve channel settings and delivery rules
+    file: apps/luxe-store-frontend/src/lib/database/DatabaseClient.ts
+  - type: mcp_tool_call
+    tool: mcp__telegram__send_message
+    params:
+      chat_id: "{{user.telegram_chat_id}}"
+      text: "{{notification.message}}"
+      parse_mode: "HTML"
+  - step: Format message for each channel with proper templating
+    action: Apply channel-specific formatting and media attachments
+    file: apps/luxe-store-frontend/src/lib/notifications/MessageFormatter.ts
+  - step: Dispatch notifications with retry logic
+    action: Send through appropriate APIs with error handling
+    file: apps/luxe-store-frontend/src/lib/notifications/ChannelDispatcher.ts
+  - step: Track delivery and engagement metrics
+    action: Monitor opens, clicks, and user responses
+    file: apps/luxe-store-frontend/src/lib/analytics/NotificationAnalytics.ts
+test_scenarios:
+  - happy_path: Order confirmation sent to all user channels
+  - edge_case: User with no enabled notification channels
+  - error_case: Telegram API rate limit exceeded
+error_handling:
+  channel_failure: Fallback to next available channel
+  template_error: Use default notification template
+  rate_limit: Queue notification with exponential backoff
+safety_guidelines:
+  - Never send sensitive information via insecure channels
+  - Implement opt-out mechanisms for all notification types
+  - Rate limit notifications per user to prevent spam
+  - Encrypt user channel identifiers in database

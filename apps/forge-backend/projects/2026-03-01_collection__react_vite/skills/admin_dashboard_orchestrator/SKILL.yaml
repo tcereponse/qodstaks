@@ -1,0 +1,47 @@
+name: admin_dashboard_orchestrator
+description: Coordinates all backend logic and data flow for the admin-dashboard application. Provides CRUD operations, aggregates analytics, and manages platform-wide settings.
+version: "1.0.0"
+last_tested: "2026-03-01"
+compatibility: ["react-admin", "tanstack-query", "@standard-nuclear/core"]
+inputs:
+  - name: admin_action
+    type: object
+    description: Request from the admin UI (resource, operation, filters, data)
+    required: true
+  - name: user_context
+    type: object
+    description: Admin user's role and permissions
+    required: true
+outputs:
+  - name: action_result
+    type: object
+    description: Result of the CRUD operation or data query
+  - name: system_events
+    type: array
+    description: List of events emitted to other Pentagon levels as side effects
+behavior:
+  - step: Authorize admin action
+    action: Verify user_context has required permissions for the resource and operation (e.g., 'products:delete').
+    file: src/Level3_Substation/features/dashboard/authz.ts
+  - step: Execute business logic for resource
+    action: Route to the appropriate feature module (products, orders, users). Perform validation, apply business rules, and persist changes.
+    file: src/Level3_Substation/features/dashboard/
+  - step: Invalidate caches and update indices
+    action: Clear relevant Redis caches and trigger search index updates for modified data (e.g., after product update).
+    file: src/Level3_Substation/features/dashboard/
+  - type: mcp_tool_call
+    tool: mcp__analytics_server__update_aggregates
+    params:
+      aggregate_type: "daily_sales"
+      date: "{{current_date}}"
+  - step: Emit system events and notifications
+    action: Emit events to Level 2 EventBus (e.g., 'product:updated') and send relevant notifications to other admins or users if needed.
+    file: src/Level2_TransmissionNetwork/EventBus.ts
+test_scenarios:
+  - happy_path: Admin with 'admin' role successfully updates a product price, caches are cleared, and event is emitted.
+  - edge_case: Admin with 'support' role attempts to delete a user and receives a 403 Forbidden.
+  - error_case: Bulk product import with malformed data fails gracefully, providing a detailed error report.
+error_handling:
+  AuthorizationError: Log the attempt, return 403. Notify security admin of repeated unauthorized attempts.
+  DataIntegrityError: Rollback database transaction, log error, return 400 with validation details.
+safety_guidelines: All admin actions must be audited (who, what, when). Implement confirmation dialogs for destructive operations. Enforce two-factor authentication for sensitive admin accounts.

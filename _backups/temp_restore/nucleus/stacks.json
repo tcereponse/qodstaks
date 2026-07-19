@@ -1,0 +1,303 @@
+[
+    {
+        "id": "expostack",
+        "label": "ExpoStack (Hono + tRPC)",
+        "icon": "📦",
+        "desc": "Fullstack App & Backend",
+        "category": "monorepo",
+        "simpleArch": "app/ (Expo Router), server/ (Hono), drizzle/schema.ts, shared/",
+        "complexArch": "app/(tabs)/, app/_layout.tsx, server/_core/, server/routes/, drizzle/migrations/, components/ui/, shared/types.ts",
+        "recommendedSkills": [
+            "react-native-skills",
+            "composition-patterns",
+            "webapp-testing"
+        ]
+    },
+    {
+        "id": "expostack-ai",
+        "label": "ExpoStack AI-Native",
+        "icon": "🤖",
+        "desc": "Optimized for Agents",
+        "category": "monorepo",
+        "simpleArch": "app/chat/, server/agents/, shared/schemas/",
+        "complexArch": "app/orchestration/, server/services/ai/, server/skills/, lib/vector-db/, shared/prompts.ts",
+        "recommendedSkills": [
+            "coding-agent",
+            "context-fundamentals",
+            "bdi-mental-states"
+        ]
+    },
+    {
+        "id": "expostack-realtime",
+        "label": "ExpoStack Real-time",
+        "icon": "⚡",
+        "desc": "Sync & Collaboration",
+        "category": "monorepo",
+        "simpleArch": "app/rooms/, server/websockets/, shared/events/",
+        "complexArch": "app/multiplayer/, server/ws-handlers/, server/state-manager/, shared/sync-protocol.ts",
+        "recommendedSkills": [
+            "react-native-skills",
+            "composition-patterns"
+        ]
+    },
+    {
+        "id": "expostack-offline",
+        "label": "ExpoStack Offline-First",
+        "icon": "📶",
+        "desc": "Local Database Sync",
+        "category": "monorepo",
+        "simpleArch": "app/db-local/, server/sync-api/, shared/models/",
+        "complexArch": "app/storage/sqlite/, server/replication-log/, server/conflict-resolver/, shared/schema.ts",
+        "recommendedSkills": [
+            "react-native-skills",
+            "context-optimization"
+        ]
+    },
+    {
+        "id": "turborepo-nest",
+        "label": "Turborepo (Next + Nest)",
+        "icon": "🏗️",
+        "desc": "Monorepo Fullstack",
+        "category": "monorepo",
+        "simpleArch": "apps/web/, apps/api/, packages/ui/, turbo.json",
+        "complexArch": "apps/web/src/{app,components}, apps/api/src/{modules,shared}, packages/config/, packages/database/ (Prisma/Drizzle), turbo.json",
+        "recommendedSkills": [
+            "project-development",
+            "composition-patterns",
+            "webapp-testing"
+        ]
+    },
+    {
+        "id": "turborepo-python",
+        "label": "Turborepo (Next + Python)",
+        "icon": "🏗️",
+        "desc": "Monorepo AI/Data",
+        "category": "monorepo",
+        "simpleArch": "apps/web/, services/api/ (FastAPI), packages/shared/, turbo.json",
+        "complexArch": "apps/web/src/{app,components,lib}, services/api/src/{routers,models,agents}, services/worker/, packages/{shared,types,config}, turbo.json, pyproject.toml",
+        "recommendedSkills": [
+            "project-development",
+            "coding-agent",
+            "context-fundamentals"
+        ]
+    },
+    {
+        "id": "t3-stack",
+        "label": "T3 Stack (tRPC)",
+        "icon": "🚀",
+        "desc": "Type-safe Next.js",
+        "category": "monorepo",
+        "simpleArch": "src/{server/routers,pages,styles}, prisma/schema.prisma, trpc/router.ts",
+        "complexArch": "src/{server/{routers,trpc,auth,db},app/{_components,_trpc},styles}, prisma/{schema.prisma,migrations}, env.mjs, tailwind.config.ts",
+        "recommendedSkills": [
+            "project-development",
+            "webapp-testing",
+            "composition-patterns"
+        ]
+    },
+    {
+        "id": "solito",
+        "label": "Solito (Expo + Next)",
+        "icon": "🌌",
+        "desc": "Universal React",
+        "category": "monorepo",
+        "simpleArch": "apps/{next,expo}/, packages/{app,ui}/, turbo.json",
+        "complexArch": "apps/next/src/{pages,app}, apps/expo/app/, packages/{app/{features,provider,navigation},ui/{components,theme}}, turbo.json",
+        "recommendedSkills": [
+            "react-native-skills",
+            "composition-patterns",
+            "webapp-testing"
+        ]
+    },
+    {
+        "id": "react-native",
+        "label": "React Native (Expo)",
+        "icon": "📱",
+        "desc": "Universal React",
+        "category": "mobile",
+        "simpleArch": "app/(tabs)/, components/, constants/, assets/, app.json",
+        "complexArch": "app/{(tabs),(auth),_layout.tsx}, components/{ui,forms,navigation}, hooks/, services/, store/ (Zustand/Redux), assets/, app.json, eas.json",
+        "recommendedSkills": [
+            "react-native-skills",
+            "composition-patterns",
+            "webapp-testing"
+        ]
+    },
+    {
+        "id": "flutter",
+        "label": "Flutter (Dart)",
+        "icon": "🐦",
+        "desc": "Dart / Skia",
+        "category": "mobile",
+        "simpleArch": "lib/{main.dart,screens/,widgets/}, pubspec.yaml",
+        "complexArch": "lib/{core/{theme,router,di},features/{auth,home}/{data,domain,presentation},shared/{widgets,utils}}, test/, pubspec.yaml",
+        "recommendedSkills": [
+            "project-development",
+            "ui-ux-pro-max"
+        ]
+    },
+    {
+        "id": "swiftui",
+        "label": "iOS (SwiftUI)",
+        "icon": "🍎",
+        "desc": "Natif Apple",
+        "category": "mobile",
+        "simpleArch": "Sources/{App.swift,Views/,Models/}, Resources/, Package.swift",
+        "complexArch": "Sources/{App/{AppEntry,Router},Features/{Auth,Home}/{View,ViewModel,Model},Core/{Network,Storage,DI},Shared/{Components,Extensions}}, Tests/, Package.swift",
+        "recommendedSkills": [
+            "project-development",
+            "ui-ux-pro-max"
+        ]
+    },
+    {
+        "id": "kotlin",
+        "label": "Android (Kotlin)",
+        "icon": "🤖",
+        "desc": "Natif Android",
+        "category": "mobile",
+        "simpleArch": "app/src/main/{java/com/app/{ui,data}, res/, AndroidManifest.xml}, build.gradle.kts",
+        "complexArch": "app/src/main/java/com/app/{core/{di,network,db},features/{auth,home}/{ui,data,domain},shared/{ui,util}}, res/{layout,drawable,values}, AndroidManifest.xml, build.gradle.kts",
+        "recommendedSkills": [
+            "project-development",
+            "ui-ux-pro-max"
+        ]
+    },
+    {
+        "id": "vanilla-web",
+        "label": "HTML/CSS/JS",
+        "icon": "🌐",
+        "desc": "Vanilla Web Essentials",
+        "category": "web",
+        "simpleArch": "index.html, style.css, script.js",
+        "complexArch": "index.html, assets/{css,js,img}, src/modules/, components/, .prettierrc",
+        "recommendedSkills": [
+            "frontend-design",
+            "ui-ux-pro-max",
+            "web-design-guidelines"
+        ]
+    },
+    {
+        "id": "astro",
+        "label": "Astro",
+        "icon": "🚀",
+        "desc": "Content-focused Web",
+        "category": "web",
+        "simpleArch": "src/pages/index.astro, src/components/, public/, astro.config.mjs",
+        "complexArch": "src/{content,layouts,components,lib,styles}, public/assets/, astro.config.mjs, tailwind.config.cjs",
+        "recommendedSkills": [
+            "frontend-design",
+            "ui-ux-pro-max",
+            "web-design-guidelines"
+        ]
+    },
+    {
+        "id": "browser-ext",
+        "label": "Extension Navigateur",
+        "icon": "🧩",
+        "desc": "Manifest V3 (React/JS)",
+        "category": "web",
+        "simpleArch": "manifest.json, background.js, popup.html, popup.js",
+        "complexArch": "src/{background,popup,options,content,shared}, manifest.json, webpack.config.js",
+        "recommendedSkills": [
+            "frontend-design",
+            "web-design-guidelines"
+        ]
+    },
+    {
+        "id": "react-vite",
+        "label": "React (Vite)",
+        "icon": "⚛️",
+        "desc": "Fast Modern React",
+        "category": "web",
+        "simpleArch": "src/{App.tsx,components/,pages/,styles/}, index.html, vite.config.ts",
+        "complexArch": "src/{app/{router,store,providers},features/{auth,dashboard}/{components,hooks,api},shared/{ui,utils,types}}, index.html, vite.config.ts, tailwind.config.ts",
+        "recommendedSkills": [
+            "frontend-design",
+            "composition-patterns",
+            "webapp-testing"
+        ]
+    },
+    {
+        "id": "nextjs",
+        "label": "Next.js (App Router)",
+        "icon": "▲",
+        "desc": "React Framework",
+        "category": "fullstack",
+        "simpleArch": "app/{page.tsx,layout.tsx,globals.css}, components/, lib/, next.config.ts",
+        "complexArch": "app/{(auth),(dashboard)/{page.tsx,layout.tsx},api/{auth,data}/route.ts}, components/{ui,forms,layout}, lib/{db,auth,utils}, hooks/, types/, next.config.ts, tailwind.config.ts",
+        "recommendedSkills": [
+            "frontend-design",
+            "composition-patterns",
+            "webapp-testing",
+            "ui-ux-pro-max"
+        ]
+    },
+    {
+        "id": "streamlit",
+        "label": "Streamlit (AI/Data)",
+        "icon": "📊",
+        "desc": "Data-driven Apps",
+        "category": "api",
+        "simpleArch": "app.py, requirements.txt, data/",
+        "complexArch": "pages/, scripts/, data/processed/, utils/, app.py, Dockerfile",
+        "recommendedSkills": [
+            "coding-agent",
+            "context-fundamentals"
+        ]
+    },
+    {
+        "id": "game-expostack",
+        "label": "Game ExpoStack (WebGPU)",
+        "icon": "🎮",
+        "desc": "Real-time WebGPU Monorepo",
+        "category": "game",
+        "simpleArch": "apps/mobile/, packages/backend/, packages/shared/, turbo.json",
+        "complexArch": "apps/{web,mobile}/, packages/{backend,db,shared,ui}/, turbo.json, bun.lockb, apps/mobile/app/webgpu-canvas.tsx",
+        "recommendedSkills": [
+            "project-development",
+            "composition-patterns"
+        ]
+    },
+    {
+        "id": "electron",
+        "label": "Electron",
+        "icon": "🖥️",
+        "desc": "Cross-platform Desktop",
+        "category": "desktop",
+        "simpleArch": "src/{main.ts,preload.ts,renderer/{index.html,app.tsx}}, electron-builder.yml",
+        "complexArch": "src/{main/{ipc,menu,updater,main.ts},preload/preload.ts,renderer/{app,components,pages,hooks,store}}, electron-builder.yml, forge.config.ts",
+        "recommendedSkills": [
+            "project-development",
+            "composition-patterns",
+            "ui-ux-pro-max"
+        ]
+    },
+    {
+        "id": "tauri",
+        "label": "Tauri (Rust)",
+        "icon": "🛡️",
+        "desc": "Lightweight Desktop",
+        "category": "desktop",
+        "simpleArch": "src/ (UI), src-tauri/src/main.rs, src-tauri/Cargo.toml",
+        "complexArch": "src/{components,hooks,styles}, src-tauri/src/{commands,models,main.rs}, src-tauri/capabilities/",
+        "recommendedSkills": [
+            "project-development",
+            "composition-patterns",
+            "ui-ux-pro-max"
+        ]
+    },
+    {
+        "id": "enterprise-pentagon",
+        "label": "Enterprise Pentagon (5-Level)",
+        "icon": "🏗️",
+        "desc": "Ultra-Scalable Distributed System",
+        "category": "enterprise",
+        "simpleArch": "Level1_Central/, Level2_Transmission/, Level3_Substation/, Level4_Microgrid/, Level5_EndUser/",
+        "complexArch": "src/Level1_CentralController/System.ts, src/Level2_TransmissionNetwork/Store.ts, src/Level3_Substation/Logic.ts, src/Level4_Microgrid/Atoms.ts, src/Level5_EndUser/Dashboard.tsx",
+        "recommendedSkills": [
+            "project-development",
+            "system-design",
+            "multi-agent-patterns"
+        ]
+    }
+]

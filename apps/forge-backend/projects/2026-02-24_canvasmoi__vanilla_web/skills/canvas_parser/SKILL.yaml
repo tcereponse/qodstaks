@@ -1,0 +1,63 @@
+name: canvas_parser
+version: "1.0.0"
+description: Parses and validates Canvas JSON specifications, transforming them into a normalized internal component graph for the rendering engine. Acts as the primary interface between external Canvas definitions and the internal Pentagon architecture.
+last_tested: "2026-02-24"
+compatibility:
+  - "Canvas JSON v2.0"
+  - "TypeScript 5.0+"
+  - "Pentagon Architecture 2.0"
+inputs:
+  - name: canvas_json
+    type: object
+    description: Raw Canvas JSON specification following the defined interface contract.
+    required: true
+  - name: validation_strictness
+    type: string
+    description: Level of validation to apply ('strict', 'lenient', 'none').
+    required: false
+    default: "strict"
+outputs:
+  - name: component_graph
+    type: object
+    description: A normalized, validated graph of CanvasComponent nodes ready for the ComponentFactory.
+  - name: validation_report
+    type: object
+    description: Report containing any warnings, errors, or transformations applied.
+behavior:
+  - step: Validate input structure against the CanvasComponent interface contract.
+    path: src/Substation/CanvasParser.ts
+    action: Calls `validateCanvasSchema(canvas_json)`.
+  - step: Normalize component properties and styles to ensure consistency.
+    path: src/Substation/CanvasParser.ts
+    action: Executes `normalizeComponentTree(canvas_json.components)`.
+  - step: Resolve and validate all interaction bindings defined within components.
+    path: src/Substation/CanvasParser.ts
+    action: Calls `resolveInteractionBindings(component_graph)`.
+  - step: Generate a topological order for component rendering based on dependencies.
+    path: src/Substation/CanvasParser.ts
+    action: Executes `generateRenderOrder(component_graph)`.
+  - step: Output the final component graph and validation report.
+    path: src/Substation/CanvasParser.ts
+    action: Returns `{ component_graph, validation_report }`.
+test_scenarios:
+  - name: Happy Path - Valid Canvas JSON
+    input:
+      canvas_json: { "components": [ { "type": "button", "props": { "text": "Click Me" }, "styles": {}, "interactions": [] } ] }
+    expected_output: A valid component_graph with a single button node and an empty validation_report.errors array.
+  - name: Edge Case - Malformed Interaction Target
+    input:
+      canvas_json: { "components": [ { "type": "button", "props": {}, "styles": {}, "interactions": [ { "trigger": "onClick", "binding": "navigate", "target": "" } ] } ] }
+    expected_output: A component_graph with the node, and a validation_report containing a warning about the empty target.
+  - name: Error Case - Invalid JSON Structure
+    input:
+      canvas_json: { "invalidKey": "data" }
+    expected_output: Throws a structured ValidationError with details about missing 'components'.
+error_handling:
+  ValidationError:
+    recovery_action: Log error to monitoring service, return validation report with critical errors, halt further processing in the Substation level.
+  NormalizationError:
+    recovery_action: Apply default values for missing non-critical properties, add warning to validation report, continue processing.
+safety_guidelines:
+  - All input must be sanitized to prevent injection attacks.
+  - The parser must not execute any dynamic code from the Canvas JSON.
+  - Memory limits must be enforced on the size of the component graph.

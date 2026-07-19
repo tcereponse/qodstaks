@@ -1,0 +1,77 @@
+name: admin_metrics_collector
+description: Collects, aggregates, and presents real-time analytics for the admin dashboard. Implements efficient data collection with minimal performance impact and provides actionable insights.
+metadata:
+  version: "1.0.0"
+  last_tested: "2026-02-25"
+  compatibility: ["Prisma 5.0+", "Chart.js 4.0+", "NextUI 2.0+", "React Query 5.0+"]
+inputs:
+  - name: time_range
+    type: TimeRange
+    description: Time range for metrics collection
+    required: false
+    default: "last_24_hours"
+  - name: metrics_filter
+    type: MetricsFilter
+    description: Filter for specific metrics or user segments
+    required: false
+  - name: aggregation_level
+    type: AggregationLevel
+    description: Level of data aggregation (hourly, daily, etc.)
+    required: false
+    default: "hourly"
+outputs:
+  - name: admin_metrics
+    type: AdminMetrics
+    description: Comprehensive metrics for admin dashboard
+  - name: performance_insights
+    type: PerformanceInsights[]
+    description: Actionable insights based on metrics
+  - name: visualization_data
+    type: ChartData
+    description: Formatted data for chart visualizations
+behavior:
+  - type: data_collection
+    description: Collect raw metrics from various sources
+    file: "src/substation/admin-logic/metrics-collector.ts"
+  - type: mcp_tool_call
+    tool: mcp__database__query
+    params:
+      query: "SELECT * FROM CanvasComponent WHERE createdAt >= :startTime"
+      database: "prisma"
+  - type: aggregation
+    description: Aggregate data based on specified level
+    file: "src/substation/admin-logic/aggregator.ts"
+  - type: analysis
+    description: Analyze trends and generate insights
+    file: "src/substation/admin-logic/analyzer.ts"
+  - type: caching
+    description: Cache results for performance
+    file: "src/microgrid/cache/metrics-cache.ts"
+  - type: visualization_prep
+    description: Prepare data for visualization components
+    file: "src/enduser/components/admin/charts/data-formatter.ts"
+  - type: ui_integration
+    description: Integrate with admin dashboard components
+    file: "src/enduser/pages/admin/dashboard.tsx"
+test_scenarios:
+  - happy_path:
+      description: Collect metrics for 10,000+ canvas renders
+      expected: Metrics collected in <500ms, insights generated
+  - edge_case:
+      description: Collect metrics during peak load with high interaction rate
+      expected: Performance impact <1%, metrics remain accurate
+  - error_case:
+      description: Database unavailable during metrics collection
+      expected: Use cached data with freshness indicator
+error_handling:
+  database_error:
+    recovery_action: Use cached data with appropriate staleness warnings
+  collection_error:
+    recovery_action: Continue with partial data collection
+  processing_error:
+    recovery_action: Return error state with retry option
+safety_guidelines:
+  - Anonymize user data before aggregation
+  - Implement access controls for sensitive metrics
+  - Cache aggressively to reduce database load
+  - Implement query timeouts to prevent performance issues

@@ -1,0 +1,266 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Project Structure",
+    "status": "pending",
+    "file_ref": "/package.json & /vite.config.ts",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Configure Core Dependencies",
+    "status": "pending",
+    "file_ref": "/package.json",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Set up Level 1 Central Controller",
+    "status": "pending",
+    "file_ref": "/src/Level1_CentralController/System.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Set up Level 2 Transmission Network",
+    "status": "pending",
+    "file_ref": "/src/Level2_TransmissionNetwork/WebSocketManager.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Set up Level 3 Substation",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/CanvasProcessor.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Set up Level 4 Industrial Supply",
+    "status": "pending",
+    "file_ref": "/src/Level4_IndustrialSupply/DatabaseClient.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T7",
+    "phase": 1,
+    "title": "Set up Level 5 End User",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/App.tsx",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T8",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement Canvas Rendering Engine",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/CanvasProcessor.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Build Interaction Binding System",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/InteractionMapper.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Set up Authentication Gateway",
+    "status": "pending",
+    "file_ref": "/src/Level1_CentralController/AuthGateway.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Implement API Gateway",
+    "status": "pending",
+    "file_ref": "/src/Level1_CentralController/APIGateway.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Configure Real-time Event Bus",
+    "status": "pending",
+    "file_ref": "/src/Level2_TransmissionNetwork/EventBus.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T6",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Build Product Catalog Feature",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/features/products/",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Implement Shopping Cart Logic",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/features/cart/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Develop Checkout Flow",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/features/checkout/",
+    "estimated_hours": 12
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Integrate Stripe Payment Service",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/PaymentService.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Create Admin Dashboard",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/features/dashboard/",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Implement WebSocket Manager",
+    "status": "pending",
+    "file_ref": "/src/Level2_TransmissionNetwork/WebSocketManager.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Build Notification Hub",
+    "status": "pending",
+    "file_ref": "/src/Level2_TransmissionNetwork/NotificationHub.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Develop Sync Engine for Collaboration",
+    "status": "pending",
+    "file_ref": "/src/Level2_TransmissionNetwork/SyncEngine.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Integrate Audio Transcription",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/AudioTranscriber.ts",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Set up Multi-channel Notifications",
+    "status": "pending",
+    "file_ref": "/src/Level2_TransmissionNetwork/api/notifications.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Implement Rate Limiter",
+    "status": "pending",
+    "file_ref": "/src/Level1_CentralController/RateLimiter.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Set up File Storage (R2/S3)",
+    "status": "pending",
+    "file_ref": "/src/Level4_IndustrialSupply/R2Storage.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Build Widget SDK",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/WidgetSDK.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Configure Caching Layer",
+    "status": "pending",
+    "file_ref": "/src/Level4_IndustrialSupply/RedisCache.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Add Offline PWA Support",
+    "status": "pending",
+    "file_ref": "/src/Level4_IndustrialSupply/SQLiteLocal.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Final Integration & Performance Testing",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T7",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

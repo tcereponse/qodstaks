@@ -1,0 +1,21 @@
+{
+  "name": "v5canvas-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0"
+  },
+  "dependencies": {
+    "@v5canvas/core": "workspace:*",
+    "@v5canvas/engine": "workspace:*",
+    "@v5canvas/parser": "workspace:*",
+    "@v5canvas/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "eslint": "^8.0.0"
+  }
+}

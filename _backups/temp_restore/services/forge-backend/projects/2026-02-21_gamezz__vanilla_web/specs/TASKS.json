@@ -1,0 +1,202 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Setup project structure and core HTML",
+    "status": "pending",
+    "file_ref": "/index.html",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Implement global styles and CSS reset",
+    "status": "pending",
+    "file_ref": "/style.css",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Create main application entry point",
+    "status": "pending",
+    "file_ref": "/script.js",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Setup assets directory structure",
+    "status": "pending",
+    "file_ref": "/assets/",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement Event Bus for inter-module communication",
+    "status": "pending",
+    "file_ref": "/assets/js/event-bus.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Create State Manager (Observer pattern)",
+    "status": "pending",
+    "file_ref": "/assets/js/state-manager.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Build API Client for external communications",
+    "status": "pending",
+    "file_ref": "/assets/js/api-client.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Implement Service Router for SPA navigation",
+    "status": "pending",
+    "file_ref": "/assets/js/router.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Develop Game Manager with CRUD logic",
+    "status": "pending",
+    "file_ref": "/assets/js/game-manager.js",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Build Search Engine with real-time filtering",
+    "status": "pending",
+    "file_ref": "/assets/js/search-engine.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Create Collection Manager for user collections",
+    "status": "pending",
+    "file_ref": "/assets/js/collection-manager.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Implement Image Generator service",
+    "status": "pending",
+    "file_ref": "/assets/js/image-generator.js",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Implement Local Storage persistence",
+    "status": "pending",
+    "file_ref": "/assets/js/local-storage.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Create Cache Manager for performance",
+    "status": "pending",
+    "file_ref": "/assets/js/cache-manager.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Build Data Sync module (future backend)",
+    "status": "pending",
+    "file_ref": "/assets/js/data-sync.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Define and seed initial game data models",
+    "status": "pending",
+    "file_ref": "/assets/js/data-models.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Create UI Controller for main interface",
+    "status": "pending",
+    "file_ref": "/assets/js/ui-controller.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Implement User Preferences manager",
+    "status": "pending",
+    "file_ref": "/assets/js/user-preferences.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Build UI State manager",
+    "status": "pending",
+    "file_ref": "/assets/js/ui-state.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Create Session Manager",
+    "status": "pending",
+    "file_ref": "/assets/js/session-manager.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  }
+]

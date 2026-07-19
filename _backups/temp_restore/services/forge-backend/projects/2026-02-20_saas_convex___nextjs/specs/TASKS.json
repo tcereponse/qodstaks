@@ -1,0 +1,210 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Next.js project with TypeScript, Tailwind CSS, and Convex",
+    "status": "pending",
+    "file_ref": "/apps/nextjs-app",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Set up project structure with Pentagon Architecture folders",
+    "status": "pending",
+    "file_ref": "/apps/nextjs-app",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Configure Convex backend with initial schema",
+    "status": "pending",
+    "file_ref": "/convex/schema.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Implement authentication layout and routes",
+    "status": "pending",
+    "file_ref": "/apps/nextjs-app/app/(auth)",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Create protected dashboard layout",
+    "status": "pending",
+    "file_ref": "/apps/nextjs-app/app/(dashboard)/layout.tsx",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement Convex real-time hooks and utilities",
+    "status": "pending",
+    "file_ref": "/lib/realtime",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Create event bus system for cross-module communication",
+    "status": "pending",
+    "file_ref": "/lib/events",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Build WebSocket connection manager for chat",
+    "status": "pending",
+    "file_ref": "/lib/realtime/presence.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Set up multi-channel notification dispatcher",
+    "status": "pending",
+    "file_ref": "/lib/notifications/dispatcher.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Implement AI Agent Orchestrator with handoff logic",
+    "status": "pending",
+    "file_ref": "/convex/agents/orchestrator.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Create Memory System for storing/retrieving training data",
+    "status": "pending",
+    "file_ref": "/convex/agents/memory.ts",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Build Conversation Engine for message routing",
+    "status": "pending",
+    "file_ref": "/convex/conversations/routing.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Integrate AI providers (Claude/OpenAI)",
+    "status": "pending",
+    "file_ref": "/convex/agents/providers",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Build embeddable Chat Widget TypeScript SDK",
+    "status": "pending",
+    "file_ref": "/apps/nextjs-app/components/widget",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Create Admin Dashboard main page with live conversations",
+    "status": "pending",
+    "file_ref": "/apps/nextjs-app/app/(dashboard)/page.tsx",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Implement Sites management interface",
+    "status": "pending",
+    "file_ref": "/apps/nextjs-app/app/(dashboard)/sites",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Build Conversations view with user context",
+    "status": "pending",
+    "file_ref": "/apps/nextjs-app/app/(dashboard)/conversations",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Implement Stripe subscription management",
+    "status": "pending",
+    "file_ref": "/apps/nextjs-app/app/(dashboard)/billing",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Add file upload handling for screenshots/attachments",
+    "status": "pending",
+    "file_ref": "/apps/nextjs-app/app/api/upload",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Create scheduled jobs for memory processing",
+    "status": "pending",
+    "file_ref": "/convex/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Build analytics and reporting dashboard",
+    "status": "pending",
+    "file_ref": "/apps/nextjs-app/app/(dashboard)/analytics",
+    "estimated_hours": 9
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

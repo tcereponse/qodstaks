@@ -1,0 +1,80 @@
+name: performance_auditor
+description: Analyzes and optimizes the static page for sub-100ms load times. Implements critical CSS, asset optimization, and delivery strategies for maximum performance.
+metadata:
+  category: devops
+  complexity: intermediate
+  execution_time: 15-25 minutes
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility:
+  - vanilla-web
+  - lighthouse
+  - webpagetest
+  - chrome-dev-tools
+inputs:
+  - name: page_assets
+    type: object
+    description: List of all CSS, JS, images, and fonts used on the page
+    required: true
+  - name: performance_budget
+    type: object
+    description: Target metrics (load time, file sizes, request count)
+    required: false
+    default: "{\"load_time\": 100, \"css_size\": 10, \"js_size\": 5}"
+outputs:
+  - name: optimized_assets
+    type: directory
+    description: Minified and optimized versions of all assets
+    path: "./public/optimized/"
+  - name: lighthouse_report
+    type: file
+    description: Full Lighthouse audit results
+    path: "./docs/lighthouse-report.json"
+  - name: performance_optimizations
+    type: object
+    description: List of applied optimizations with before/after metrics
+    path: "./docs/optimizations.md"
+behavior:
+  - type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "./public/style.css"
+  - type: mcp_tool_call
+    tool: mcp__web__minify_css
+    params:
+      input: "css_content"
+      output_path: "./public/optimized/style.min.css"
+  - type: mcp_tool_call
+    tool: mcp__web__extract_critical_css
+    params:
+      url: "file://./public/index.html"
+      output_path: "./public/optimized/critical.css"
+  - type: mcp_tool_call
+    tool: mcp__web__run_lighthouse
+    params:
+      url: "file://./public/index.html"
+      output_path: "./docs/lighthouse-report.json"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "./docs/optimizations.md"
+      content: "# Performance Optimization Report"
+test_scenarios:
+  happy_path:
+    - description: "Achieve sub-100ms load time on 3G connection"
+    - expected: "First Contentful Paint < 100ms, Speed Index < 1000"
+  edge_cases:
+    - description: "Page loaded on slow 2G connection"
+    - expected: "Progressive loading with content visible before all assets"
+  error_cases:
+    - description: "CSS file exceeds 10KB budget"
+    - expected: "Automatically minify and remove unused CSS"
+error_handling:
+  asset_optimization_failed: "Provide fallback to original asset with warning"
+  performance_target_missed: "Suggest additional optimizations and trade-offs"
+  third_party_resource_blocked: "Inline critical resources or use preconnect"
+safety_guidelines:
+  - "Never sacrifice accessibility for performance gains"
+  - "Maintain visual stability during loading (CLS < 0.1)"
+  - "Test on multiple network conditions (3G, 4G, WiFi)"
+  - "Keep number of HTTP requests minimal (< 10 total)"

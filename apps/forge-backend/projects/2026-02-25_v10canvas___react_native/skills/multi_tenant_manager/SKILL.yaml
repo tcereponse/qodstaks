@@ -1,0 +1,91 @@
+name: multi_tenant_manager
+description: Manages isolated workspaces for different clients/teams with secure data partitioning and resource allocation
+metadata:
+  category: infrastructure
+  critical_path: true
+  requires_internet: true
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility:
+  - clerk_auth
+  - prisma
+  - postgresql
+  - redis
+inputs:
+  - name: tenant_id
+    type: string
+    description: Unique tenant identifier from Clerk
+    required: true
+  - name: operation
+    type: string
+    description: Operation to perform (create, read, update, delete, list)
+    required: true
+  - name: tenant_data
+    type: object
+    description: Tenant configuration data
+    required: false
+  - name: isolation_level
+    type: string
+    description: Data isolation level (strict, relaxed, shared)
+    required: false
+    default: "strict"
+outputs:
+  - name: tenant_context
+    type: object
+    description: Complete tenant context with permissions and limits
+  - name: database_connection
+    type: object
+    description: Prisma client instance scoped to tenant
+  - name: resource_usage
+    type: object
+    description: Current resource consumption metrics
+behavior:
+  - step: Validate tenant authentication
+    action: Verify Clerk session and tenant membership
+    location: src/Level1_CentralController/AuthGateway.ts
+  - step: Resolve tenant context
+    action: Load tenant configuration from database
+    location: src/Level3_Substation/MultiTenantManager.ts
+  - step: Apply isolation policies
+    action: Configure data access boundaries based on isolation level
+    location: src/Level3_Substation/MultiTenantManager.ts
+  - type: mcp_tool_call
+    tool: mcp__database__tenant_scoped_query
+    params:
+      tenant_id: "{{tenant_id}}"
+      operation: "{{operation}}"
+      isolation_level: "{{isolation_level}}"
+  - step: Generate scoped database client
+    action: Create Prisma client with tenant-specific middleware
+    location: src/Level4_Microgrid/DatabaseClient.ts
+  - step: Track resource usage
+    action: Update Redis counters for tenant resource consumption
+    location: src/Level4_Microgrid/RedisCache.ts
+test_scenarios:
+  happy_path:
+    - Tenant creation with default configuration
+    - Cross-tenant data isolation verification
+    - Resource limit enforcement
+  edge_cases:
+    - Tenant with 1000+ users
+    - Cross-tenant shared resources
+    - Tenant migration between isolation levels
+  error_cases:
+    - Invalid tenant identifier
+    - Resource quota exceeded
+    - Concurrent tenant modifications
+error_handling:
+  tenant_not_found:
+    recovery_action: Create audit log and return 404
+    fallback: Redirect to tenant selection
+  quota_exceeded:
+    recovery_action: Queue operation for later execution
+    fallback: Return graceful degradation response
+  isolation_violation:
+    recovery_action: Rollback transaction and alert security
+    fallback: Force strict isolation mode
+safety_guidelines:
+  - Never expose tenant IDs in URLs or logs
+  - Implement row-level security at database level
+  - Regular audit of tenant data access patterns
+  - Automatic cleanup of orphaned tenant resources

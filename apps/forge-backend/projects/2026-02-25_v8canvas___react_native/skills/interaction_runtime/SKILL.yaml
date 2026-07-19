@@ -1,0 +1,97 @@
+name: interaction_runtime
+description: Executes the compiled interaction dictionary from Canvas specifications. Manages event triggers, state bindings, and target actions with real-time updates. Supports complex user flows and backend integrations.
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["react-native", "expo", "react-hooks", "typescript", "socket.io-client"]
+inputs:
+  - name: interaction_dictionary
+    type: object
+    description: Compiled interaction logic from CanvasParser
+    required: true
+  - name: component_references
+    type: Map<string, React.RefObject>
+    description: Map of component IDs to React refs
+    required: true
+  - name: global_state
+    type: object
+    description: Application-wide state context
+    required: false
+    default: {}
+  - name: backend_services
+    type: object
+    description: Available backend service connectors
+    required: false
+    default: {}
+outputs:
+  - name: event_handlers
+    type: Map<string, Function>
+    description: Bound event handlers for UI components
+  - name: state_updates
+    type: Array<object>
+    description: State change transactions for reconciliation
+  - name: service_calls
+    type: Array<object>
+    description: Backend service requests triggered by interactions
+behavior:
+  - step: Parse interaction dictionary
+    action: Load and validate interaction triggers, conditions, and actions
+    path: src/Level3_Substation/CanvasParser/InteractionCompiler.ts
+  - step: Initialize event system
+    action: Set up event listeners and pub/sub channels
+    path: src/Level1_CentralController/System.ts
+  - step: Bind component references
+    action: Connect React refs to interaction targets
+    path: src/Level2_TransmissionNetwork/EventBus.ts
+  - step: Create state managers
+    action: Set up reactive state containers for each binding
+    path: src/Level3_Substation/CanvasParser/StateManager.ts
+  - step: Generate event handlers
+    action: Compile trigger logic into executable functions
+    path: src/Level3_Substation/CanvasParser/EventHandlerFactory.ts
+  - type: mcp_tool_call
+    tool: mcp__state_machine__validate_transitions
+    params:
+      path: src/Level3_Substation/CanvasParser/interactionFSM.json
+      format: "xstate"
+  - step: Integrate with backend services
+    action: Connect interaction actions to API calls and WebSocket events
+    path: src/Level3_Substation/CanvasParser/ServiceIntegrator.ts
+  - step: Enable real-time updates
+    action: Connect to WebSocket for live interaction updates
+    path: src/Level2_TransmissionNetwork/LiveSyncEngine.ts
+test_scenarios:
+  happy_path:
+    - description: Button click triggers API call and UI update
+      input: { interaction_dictionary: { "button_click": { trigger: "onPress", action: "fetchData", target: "dataDisplay" } } }
+      expected: API call made, UI updates with response data
+  edge_cases:
+    - description: Multiple simultaneous interactions with shared state
+      input: { interaction_dictionary: { "multi_action": { triggers: ["onPress", "onLongPress"], actions: [...] } } }
+      expected: Proper state synchronization and conflict resolution
+    - description: Conditional interactions based on async data
+      input: { interaction_dictionary: { "conditional": { trigger: "onPress", condition: "dataLoaded", action: "navigate" } } }
+      expected: Action only executes when condition met
+  error_cases:
+    - description: Backend service unavailable
+      input: { interaction_dictionary: { "api_call": { trigger: "onPress", action: "fetchData" } }, backend_services: { api: null } }
+      expected: Graceful degradation with user feedback
+    - description: Circular dependency in state bindings
+      input: { interaction_dictionary: { "circular": { trigger: "onChange", binding: "A", target: "B" where B updates A } } }
+      expected: Detection and prevention of infinite loops
+error_handling:
+  service_unavailable:
+    recovery_action: Queue requests for retry and show offline mode
+    fallback: Use cached data or mock responses
+  state_conflict:
+    recovery_action: Apply conflict resolution strategy (last-write-wins or merge)
+    fallback: Revert to previous stable state
+  event_overflow:
+    recovery_action: Throttle event processing and queue excess events
+    fallback: Prioritize critical user interactions
+safety_guidelines:
+  - Validate all event data before processing
+  - Implement circuit breakers for backend service calls
+  - Sanitize inputs to prevent injection attacks
+  - Limit recursion depth in state updates
+  - Monitor event loop for performance issues
+  - Encrypt sensitive data in event payloads

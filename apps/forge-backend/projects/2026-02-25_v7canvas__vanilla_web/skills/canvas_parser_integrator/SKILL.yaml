@@ -1,0 +1,71 @@
+name: canvas_parser_integrator
+description: Parses Canvas JSON specifications and generates React component configurations with style mappings and interaction bindings
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["Canvas JSON v2", "React 18+", "NextUI 2.x", "framer-motion 10.x"]
+inputs:
+  - name: canvas_json
+    type: string
+    description: Canvas UI specification in JSON format
+    required: true
+  - name: theme_config
+    type: object
+    description: Design system configuration for style mapping
+    required: false
+    default: {}
+outputs:
+  - name: component_configs
+    type: array
+    description: Array of React component configurations with mapped styles and interactions
+  - name: style_mappings
+    type: object
+    description: CSS-in-JS style objects mapped from Canvas styles
+  - name: interaction_map
+    type: object
+    description: Map of component IDs to interaction handlers
+behavior:
+  - step: Validate Canvas JSON structure
+    action: Validate input against CanvasComponent interface schema
+    file: src/logic/CanvasParser.js
+  - step: Parse component definitions
+    action: Extract all components from Canvas JSON
+    file: src/logic/CanvasParser.js
+  - step: Map Canvas styles to React/NextUI compatible formats
+    action: Transform Canvas style properties to CSS-in-JS objects
+    file: src/logic/StyleMapper.js
+  - step: Generate interaction bindings
+    action: Create event handler mappings for onClick, onMount triggers
+    file: src/logic/InteractionBinder.js
+  - step: Store parsed configuration
+    action: Save to CanvasStore for runtime access
+    file: src/data/CanvasStore.js
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "src/data/parsed-config.json"
+      content: "{{component_configs}}"
+test_scenarios:
+  - scenario: Happy path with valid Canvas JSON
+    input:
+      canvas_json: '{"components": [{"type": "Button", "props": {"children": "Click me"}, "styles": {"backgroundColor": "#0070f3"}}]}'
+    expected_output: Array with 1 component config
+  - scenario: Canvas JSON with interactions
+    input:
+      canvas_json: '{"components": [{"type": "Button", "interactions": [{"trigger": "onClick", "binding": "openUrl", "target": "https://example.com"}]}]}'
+    expected_output: Component config with onClick handler
+  - scenario: Invalid Canvas JSON structure
+    input:
+      canvas_json: '{"invalid": "structure"}'
+    expected_output: Error with validation details
+error_handling:
+  validation_error:
+    recovery_action: Return structured error with validation details and fallback to default component
+  parsing_error:
+    recovery_action: Log error, use partial parsing with graceful degradation
+  style_mapping_error:
+    recovery_action: Fallback to default styles with warning notification
+safety_guidelines:
+  - Validate all input JSON to prevent injection attacks
+  - Sanitize style properties to prevent CSS injection
+  - Limit recursion depth when parsing nested components
+  - Implement timeout for large Canvas specifications

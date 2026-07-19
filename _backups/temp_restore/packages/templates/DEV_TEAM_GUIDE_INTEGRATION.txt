@@ -1,0 +1,375 @@
+# Guide d'Implémentation Technique pour l'Intégration Système - Projet QOD
+
+Ce document fournit des instructions détaillées et des extraits de code pour l'implémentation de l'interface mobile du "Nuclear Wizard", la configuration du stockage sécurisé des tokens JWT sur mobile, et la mise en place d'un système de logs centralisé pour le Gateway.
+
+---
+
+## 1. Implémentation du "Nuclear Wizard" Frontend (Application Mobile)
+
+L'objectif est de créer une interface utilisateur intuitive sur l'application mobile pour permettre aux utilisateurs de parcourir les templates de projet disponibles sur le Gateway et de lancer la création de nouveaux projets.
+
+### 1.1. Écran de Gestion des Projets (`ProjectsScreen.tsx`)
+
+Cet écran affichera la liste des templates de projet récupérés depuis le Gateway et permettra d'initier le processus de création.
+
+**Chemin :** `/home/ubuntu/project_docs/mobile/src/screens/ProjectsScreen.tsx`
+
+```tsx
+import React, { useEffect, useState } from 'react';
+import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, Alert, Modal, TextInput, Button } from 'react-native';
+import { styled } from 'nativewind';
+import axios from 'axios'; // Assurez-vous d'avoir axios installé et configuré
+
+const StyledView = styled(View);
+const StyledText = styled(Text);
+const StyledTouchableOpacity = styled(TouchableOpacity);
+const StyledTextInput = styled(TextInput);
+
+interface ProjectTemplate {
+  name: string;
+  description: string;
+}
+
+export const ProjectsScreen: React.FC = () => {
+  const [templates, setTemplates] = useState<ProjectTemplate[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [selectedTemplate, setSelectedTemplate] = useState<ProjectTemplate | null>(null);
+  const [newProjectName, setNewProjectName] = useState('');
+
+  useEffect(() => {
+    fetchTemplates();
+  }, []);
+
+  const fetchTemplates = async () => {
+    try {
+      const response = await axios.get<ProjectTemplate[]>('http://localhost:3100/api/projects/templates'); // Adaptez l'URL
+      setTemplates(response.data);
+    } catch (error) {
+      Alert.alert('Erreur', 'Impossible de charger les templates de projet.');
+      console.error('Error fetching project templates:', error);
+    }
+    setLoading(false);
+  };
+
+  const handleCreateProject = async () => {
+    if (!selectedTemplate || !newProjectName.trim()) {
+      Alert.alert('Erreur', 'Veuillez sélectionner un template et entrer un nom de projet.');
+      return;
+    }
+    try {
+      await axios.post('http://localhost:3100/api/projects', {
+        templateName: selectedTemplate.name,
+        projectName: newProjectName.trim(),
+      });
+      Alert.alert('Succès', `Projet '${newProjectName}' créé avec succès !`);
+      setModalVisible(false);
+      setNewProjectName('');
+    } catch (error) {
+      Alert.alert('Erreur', 'Impossible de créer le projet.');
+      console.error('Error creating project:', error);
+    }
+  };
+
+  if (loading) {
+    return (
+      <StyledView className="flex-1 justify-center items-center bg-[#0D1117]">
+        <ActivityIndicator size="large" color="#00F5FF" />
+        <StyledText className="text-white mt-2">Chargement des templates...</StyledText>
+      </StyledView>
+    );
+  }
+
+  return (
+    <StyledView className="flex-1 bg-[#0D1117] p-4">
+      <StyledText className="text-white text-2xl font-bold mb-4">Nuclear Wizard</StyledText>
+      <FlatList
+        data={templates}
+        keyExtractor={(item) => item.name}
+        renderItem={({ item }) => (
+          <StyledTouchableOpacity
+            className="bg-gray-800 p-4 rounded-md mb-3 border border-gray-700"
+            onPress={() => {
+              setSelectedTemplate(item);
+              setModalVisible(true);
+            }}
+          >
+            <StyledText className="text-[#00F5FF] text-lg font-semibold">{item.name}</StyledText>
+            <StyledText className="text-gray-400">{item.description}</StyledText>
+          </StyledTouchableOpacity>
+        )}
+      />
+
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <StyledView className="flex-1 justify-center items-center bg-black/70">
+          <StyledView className="bg-gray-900 p-6 rounded-lg w-11/12 border border-[#00F5FF]">
+            <StyledText className="text-white text-xl font-bold mb-4">Créer un nouveau projet</StyledText>
+            <StyledText className="text-gray-300 mb-2">Template sélectionné: {selectedTemplate?.name}</StyledText>
+            <StyledTextInput
+              className="bg-gray-800 text-white p-3 rounded-md mb-4 border border-gray-700"
+              placeholder="Nom du nouveau projet"
+              placeholderTextColor="#6b7280"
+              value={newProjectName}
+              onChangeText={setNewProjectName}
+            />
+            <Button title="Créer le Projet" onPress={handleCreateProject} color="#FF6B35" />
+            <StyledTouchableOpacity onPress={() => setModalVisible(false)} className="mt-3 p-2 items-center">
+              <StyledText className="text-gray-400">Annuler</StyledText>
+            </StyledTouchableOpacity>
+          </StyledView>
+        </StyledView>
+      </Modal>
+    </StyledView>
+  );
+};
+```
+
+### 1.2. Intégration avec Zustand (Gestion d'État)
+
+Utilisez un store Zustand pour gérer l'état des projets (liste, sélection, etc.) et les interactions avec l'API. Cela permet de centraliser la logique et de la rendre accessible à travers l'application.
+
+**Chemin :** `/home/ubuntu/project_docs/mobile/src/store/useProjectStore.ts`
+
+```typescript
+import { create } from 'zustand';
+import axios from 'axios';
+
+interface ProjectState {
+  templates: ProjectTemplate[];
+  loading: boolean;
+  error: string | null;
+  fetchTemplates: () => Promise<void>;
+  createProject: (templateName: string, projectName: string) => Promise<void>;
+}
+
+export const useProjectStore = create<ProjectState>((set) => ({
+  templates: [],
+  loading: false,
+  error: null,
+  fetchTemplates: async () => {
+    set({ loading: true, error: null });
+    try {
+      const response = await axios.get<ProjectTemplate[]>('http://localhost:3100/api/projects/templates');
+      set({ templates: response.data, loading: false });
+    } catch (err: any) {
+      set({ error: err.message, loading: false });
+    }
+  },
+  createProject: async (templateName, projectName) => {
+    set({ loading: true, error: null });
+    try {
+      await axios.post('http://localhost:3100/api/projects', { templateName, projectName });
+      set({ loading: false });
+      // Rafraîchir la liste des projets si nécessaire
+    } catch (err: any) {
+      set({ error: err.message, loading: false });
+      throw err; // Permettre à l'UI de gérer l'erreur
+    }
+  },
+}));
+```
+
+---
+
+## 2. Configuration du Stockage Sécurisé Mobile (JWT)
+
+La gestion sécurisée des tokens JWT est cruciale pour maintenir l'authentification de l'utilisateur sur l'application mobile. Nous utiliserons `Expo SecureStore` pour les tokens sensibles et `AsyncStorage` pour des données moins critiques si nécessaire.
+
+### 2.1. Installation des Dépendances
+
+```bash
+cd /home/ubuntu/project_docs/mobile
+npx expo install expo-secure-store @react-native-async-storage/async-storage
+```
+
+### 2.2. Service d'Authentification Mobile (`auth.ts`)
+
+Ce service gérera le stockage, la récupération et le rafraîchissement des tokens.
+
+**Chemin :** `/home/ubuntu/project_docs/mobile/src/services/auth.ts`
+
+```typescript
+import * as SecureStore from 'expo-secure-store';
+import axios from 'axios';
+
+const TOKEN_KEY = 'jwt_token';
+const REFRESH_TOKEN_KEY = 'jwt_refresh_token'; // Si vous implémentez un refresh token
+
+export const AuthService = {
+  async getToken(): Promise<string | null> {
+    return await SecureStore.getItemAsync(TOKEN_KEY);
+  },
+
+  async setToken(token: string): Promise<void> {
+    await SecureStore.setItemAsync(TOKEN_KEY, token);
+  },
+
+  async removeToken(): Promise<void> {
+    await SecureStore.deleteItemAsync(TOKEN_KEY);
+    // await SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY); // Si refresh token
+  },
+
+  async refreshToken(): Promise<string | null> {
+    // Implémenter la logique de rafraîchissement du token ici
+    // Cela impliquerait généralement un appel à une API du Gateway avec le refresh token
+    console.log('Attempting to refresh token...');
+    try {
+      // Exemple: const response = await axios.post('http://localhost:3100/api/auth/refresh', { refreshToken: await SecureStore.getItemAsync(REFRESH_TOKEN_KEY) });
+      // const newToken = response.data.token;
+      // await this.setToken(newToken);
+      // return newToken;
+      return null; // Placeholder
+    } catch (error) {
+      console.error('Failed to refresh token:', error);
+      await this.removeToken(); // Déconnecter l'utilisateur en cas d'échec du rafraîchissement
+      return null;
+    }
+  },
+};
+
+// Configuration d'Axios pour inclure le token dans toutes les requêtes
+axios.interceptors.request.use(async (config) => {
+  const token = await AuthService.getToken();
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// Intercepteur de réponse pour gérer les tokens expirés
+axios.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const originalRequest = error.config;
+    if (error.response.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true;
+      const newToken = await AuthService.refreshToken();
+      if (newToken) {
+        originalRequest.headers.Authorization = `Bearer ${newToken}`;
+        return axios(originalRequest);
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+```
+
+---
+
+## 3. Mise en place du Système de Logs Centralisé (Gateway)
+
+Un système de logging efficace est essentiel pour le débogage, la surveillance et l'audit des interactions du Gateway, en particulier pour les requêtes LLM et les événements ngrok.
+
+### 3.1. Installation de la Dépendance
+
+Nous utiliserons `winston` pour un logging structuré et flexible.
+
+```bash
+cd /home/ubuntu/project_docs/gateway
+npm install winston
+```
+
+### 3.2. Configuration du Logger (`logger.ts`)
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/utils/logger.ts`
+
+```typescript
+import { createLogger, format, transports } from 'winston';
+
+const logger = createLogger({
+  level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
+  format: format.combine(
+    format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
+    format.errors({ stack: true }),
+    format.splat(),
+    format.json() // Format JSON pour une analyse facile par des outils externes
+  ),
+  transports: [
+    new transports.Console({
+      format: format.combine(
+        format.colorize(),
+        format.simple()
+      )
+    }),
+    new transports.File({ filename: 'error.log', level: 'error' }),
+    new transports.File({ filename: 'combined.log' })
+  ],
+});
+
+export default logger;
+```
+
+### 3.3. Intégration du Logging dans le Gateway
+
+Utilisez le logger pour enregistrer les événements clés dans `gateway/src/index.ts` et `openclaw-service.ts`.
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/index.ts`
+
+```typescript
+// ...
+import logger from './utils/logger';
+import { setupTunnel } from './utils/tunnel';
+
+// ...
+
+io.on('connection', (socket) => {
+  logger.info('A user connected via WebSocket', { userId: (socket as any).user?.userId });
+
+  socket.on('chat:message', (message) => {
+    logger.debug('Received chat message', { message, userId: (socket as any).user?.userId });
+    openClawService.handleMessage(message, socket);
+  });
+
+  socket.on('disconnect', () => {
+    logger.info('User disconnected', { userId: (socket as any).user?.userId });
+  });
+});
+
+server.listen(PORT, async () => {
+  logger.info(`✅ QOD Gateway is running on http://localhost:${PORT}`);
+  logger.info(`✅ WebSocket server is listening on port ${PORT}`);
+
+  if (process.env.NODE_ENV === 'development') {
+    const ngrokUrl = await setupTunnel(Number(PORT));
+    if (ngrokUrl) {
+      logger.info(`🚀 Public ngrok tunnel active: ${ngrokUrl}`);
+    }
+  }
+});
+```
+
+**Chemin :** `/home/ubuntu/project_docs/gateway/src/services/openclaw-service.ts`
+
+```typescript
+// ...
+import logger from '../utils/logger'; // Assurez-vous que le chemin est correct
+
+export class OpenClawService {
+  async handleMessage(message: ChatMessage, socket: Socket) {
+    const providersToTry: Provider[] = [message.provider, 'openai', 'deepseek'];
+    let lastError: any = null;
+
+    for (const currentProvider of providersToTry) {
+      try {
+        logger.debug(`Attempting to use LLM provider: ${currentProvider}`, { prompt: message.prompt });
+        // ... (logique existante)
+        logger.info(`Successfully used LLM provider: ${currentProvider}`);
+        return;
+      } catch (error: any) {
+        logger.error(`Error with ${currentProvider} provider: ${error.message}`, { prompt: message.prompt, stack: error.stack });
+        lastError = error;
+      }
+    }
+
+    socket.emit('chat:error', { message: `All LLM providers failed: ${lastError?.message || 'Unknown error'}` });
+    logger.error('All LLM providers failed', { finalError: lastError?.message });
+  }
+}
+```
+
+Ce guide fournit les informations nécessaires pour implémenter les fonctionnalités restantes, essentielles pour une application QOD complète et robuste. N'oubliez pas de tester chaque composant de manière isolée puis en intégration. Bon développement !

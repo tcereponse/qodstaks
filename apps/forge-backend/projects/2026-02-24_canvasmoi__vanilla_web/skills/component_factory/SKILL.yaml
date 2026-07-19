@@ -1,0 +1,60 @@
+name: component_factory
+version: "1.0.0"
+description: Dynamically generates React components from the normalized component graph. Maps Canvas types to concrete NextUI components, applies styles, and wires up interaction handlers. Implements the Factory pattern.
+last_tested: "2026-02-24"
+compatibility:
+  - "React 18+"
+  - "NextUI 2.0+"
+  - "Framer Motion 10+"
+  - "Pentagon Level 5 (EndUser)"
+inputs:
+  - name: component_node
+    type: object
+    description: A single node from the component_graph produced by the Canvas Parser.
+    required: true
+  - name: global_theme
+    type: object
+    description: The active design system theme (e.g., dark glassmorphism tokens).
+    required: true
+outputs:
+  - name: react_component
+    type: React.ReactElement
+    description: A fully instantiated, interactive React component.
+behavior:
+  - step: Map the Canvas component type to a corresponding NextUI component.
+    path: src/Substation/ComponentFactory.ts
+    action: Calls `getComponentMapping(component_node.type)`.
+  - step: Merge component-specific props with Canvas-defined props and global theme.
+    path: src/Substation/ComponentFactory.ts
+    action: Executes `resolveProps(component_node.props, global_theme)`.
+  - step: Apply Framer Motion animation props based on component type and styles.
+    path: src/Substation/ComponentFactory.ts
+    action: Calls `injectAnimationProps(resolved_props, component_node.styles)`.
+  - step: Create interaction handler functions by delegating to the Interaction Engine.
+    path: src/Substation/ComponentFactory.ts
+    action: For each interaction in node, calls `InteractionEngine.createHandler(interaction)`.
+  - step: Instantiate and return the React component with all props and handlers.
+    path: src/Substation/ComponentFactory.ts
+    action: Returns `React.createElement(MappedComponent, final_props)`.
+test_scenarios:
+  - name: Happy Path - Create a Button
+    input:
+      component_node: { "type": "button", "props": { "text": "Submit" }, "styles": { "color": "primary" }, "interactions": [ { "trigger": "onClick", "binding": "submitForm", "target": "form_1" } ] }
+    expected_output: A NextUI Button component with the text "Submit", primary color styling, and an onClick handler linked to the form submission logic.
+  - name: Edge Case - Unknown Component Type
+    input:
+      component_node: { "type": "customWidget", "props": {}, "styles": {}, "interactions": [] }
+    expected_output: A fallback div element with a warning message and logged error.
+  - name: Error Case - Invalid Prop for Component
+    input:
+      component_node: { "type": "slider", "props": { "max": "not_a_number" }, "styles": {}, "interactions": [] }
+    expected_output: A Slider component with the 'max' prop sanitized to a default value, and a warning issued.
+error_handling:
+  ComponentMappingError:
+    recovery_action: Return a graceful fallback UI component (e.g., a placeholder div) and log a critical error for system monitoring.
+  PropValidationError:
+    recovery_action: Sanitize or apply default values for the invalid prop, issue a warning, and continue component creation.
+safety_guidelines:
+  - Never pass unsanitized user input from Canvas props directly to component event handlers (e.g., `onClick`).
+  - Enforce prop-type validation at runtime for critical components.
+  - Limit the depth of recursively generated components to prevent stack overflow.

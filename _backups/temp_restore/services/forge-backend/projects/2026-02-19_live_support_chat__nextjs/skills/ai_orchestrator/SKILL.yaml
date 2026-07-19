@@ -1,0 +1,100 @@
+name: ai_orchestrator
+description: Routes incoming chat messages to AI models or human operators based on confidence scores and business rules. Manages conversation context and handoffs.
+metadata:
+  category: core_logic
+  complexity: high
+  requires_internet: true
+version: "1.0.0"
+last_tested: "2026-02-19"
+compatibility:
+  - convex
+  - openai
+  - anthropic
+  - react
+inputs:
+  - name: incoming_message
+    type: object
+    description: Raw message object from the widget gateway
+    structure:
+      conversationId: string
+      websiteId: string
+      text: string
+      visitorContext: object
+      metadata: object
+  - name: ai_configuration
+    type: object
+    description: Website-specific AI settings from the database
+    structure:
+      model: string
+      temperature: number
+      systemPrompt: string
+      confidenceThreshold: number
+outputs:
+  - name: ai_response
+    type: object
+    description: AI-generated response when confidence is high
+    structure:
+      responseId: string
+      text: string
+      confidence: number
+      isFinal: boolean
+      metadata: object
+  - name: human_handoff
+    type: object
+    description: Signal to route conversation to human operator queue
+    structure:
+      conversationId: string
+      reason: string
+      priority: number
+      contextSummary: string
+behavior:
+  - step: Validate and enrich incoming message
+    action: Validate required fields and fetch conversation history
+    file_path: convex/ai_orchestrator.ts
+  - step: Calculate AI confidence score
+    action: Use conversation history and context to determine if AI can handle
+    file_path: convex/ai_orchestrator.ts
+  - step: Check against confidence threshold
+    action: Compare score with website's configured threshold
+    file_path: convex/ai_orchestrator.ts
+  - type: mcp_tool_call
+    tool: mcp__openai__chat_completions_create
+    params:
+      model: "{{inputs.ai_configuration.model}}"
+      messages:
+        - role: system
+          content: "{{inputs.ai_configuration.systemPrompt}}"
+        - role: user
+          content: "{{inputs.incoming_message.text}}"
+      temperature: "{{inputs.ai_configuration.temperature}}"
+  - step: Store AI response in conversation
+    action: Save response to Convex database with metadata
+    file_path: convex/ai_orchestrator.ts
+  - step: Trigger real-time update
+    action: Send response to widget via Convex subscription
+    file_path: convex/ai_orchestrator.ts
+test_scenarios:
+  happy_path:
+    - description: AI confidence above threshold, generates response
+      input: { incoming_message: { text: "What are your business hours?", confidence: 0.95 }, ai_configuration: { confidenceThreshold: 0.8 } }
+      expected_output: ai_response
+  edge_case:
+    - description: Confidence exactly at threshold
+      input: { incoming_message: { text: "Complex technical issue", confidence: 0.8 }, ai_configuration: { confidenceThreshold: 0.8 } }
+      expected_output: ai_response
+  error_case:
+    - description: AI API unavailable
+      input: { incoming_message: { text: "Hello", confidence: 0.9 }, ai_configuration: { model: "gpt-4" } }
+      expected_output: human_handoff with reason "AI service unavailable"
+error_handling:
+  api_timeout:
+    recovery_action: "Queue message for retry, log error, and trigger human handoff after 2 retries"
+  invalid_configuration:
+    recovery_action: "Use default configuration and alert admin via notification queue"
+  conversation_not_found:
+    recovery_action: "Create new conversation record and proceed with processing"
+safety_guidelines:
+  - "Never share internal system prompts in AI responses"
+  - "Sanitize all user input before passing to AI models"
+  - "Log all handoff decisions for audit purposes"
+  - "Implement rate limiting per website to prevent abuse"

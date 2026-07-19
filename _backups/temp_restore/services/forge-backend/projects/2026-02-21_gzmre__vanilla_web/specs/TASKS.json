@@ -1,0 +1,250 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Setup Project Structure & Core HTML",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/index.html",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Implement Application Router",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/router.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Create Core Application Controller",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/app-controller.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Implement Global Event Bus",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/event-bus.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Setup Local Database (IndexedDB)",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/local-database.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Implement Global State Store",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/state-store.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T7",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement UI Manager for Transitions & Modals",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/ui-manager.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Create Keyboard Shortcuts System",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/keyboard-shortcuts.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Build Sync Manager (IndexedDB ↔ API)",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/sync-manager.js",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Implement Game Manager (CRUD & Validation)",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/game-manager.js",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Build Collection Logic & Statistics",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/collection-logic.js",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T6",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Implement Advanced Search Engine",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/search-engine.js",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Create Cache Manager (LRU)",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/cache-manager.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Build Import/Export System (JSON, CSV)",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/import-export.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Develop Core UI Components (Game Card, Filter Bar)",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/components/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Implement Theme Manager (Dark/Light Mode)",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/theme-manager.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Build Review & Rating System",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/review-system.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Implement Social Image Generator (Canvas API)",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/image-generator.js",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Create Recommendation Engine",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/recommendation-engine.js",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Develop Widget SDK (Web Component)",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/widget-sdk.js",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Build Notification Center (Toast)",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/notification-center.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Implement File Upload Handler",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/file-upload.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Add Analytics Tracker (Privacy-focused)",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/analytics-tracker.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Integrate WebSocket Client for Realtime Features",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/src/websocket-client.js",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Final Performance Optimization & Testing",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Prepare Build & Deployment Configuration",
+    "status": "pending",
+    "file_ref": "/apps/gzmre-web/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 0.5
+  }
+]

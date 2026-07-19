@@ -1,0 +1,454 @@
+# Plan d'Implémentation - QOD
+## Clone Mobile Autonome d'OpenCliw
+
+---
+
+## 🎯 Vue d'Ensemble
+
+**QOD** est le miroir mobile de la **Tiger IA Atomic Fusion**. Il s'appuie sur le même socle de services que le TUI unifié :
+- ✅ **Gateway Unifié** (Port 18789, Auth Token sécurisé)
+- ✅ **TigerClient WS** (Communication en temps réel)
+- ✅ **Multi-LLM Routing** (Cerveau centralisé)
+- ✅ **Atomic Skills** (YouTube, WhatsApp, Windows)
+- ✅ **Context Injection** (Blueprint/LLMDOC)
+
+---
+
+## 📋 Phase 1 : Structure du Projet
+
+### 1.1 Initialisation
+
+```bash
+# Créer la structure de base
+cd e:\opencliw\Cliwtigeria\PROJET\QOD
+
+# Initialiser le monorepo
+npm init -y
+npm install -D typescript @types/node
+
+# Créer les dossiers
+mkdir mobile gateway services skills shared docs scripts
+```
+
+### 1.2 Configuration Monorepo
+
+**package.json** (root) :
+```json
+{
+  "name": "qod",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "mobile",
+    "gateway",
+    "services/*",
+    "skills/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:gateway\" \"npm run dev:mobile\"",
+    "dev:gateway": "cd gateway && npm run dev",
+    "dev:mobile": "cd mobile && npm start"
+  }
+}
+```
+
+---
+
+## 📱 Phase 2 : Application Mobile
+
+### 2.1 Initialisation React Native
+
+```bash
+cd mobile
+npx create-expo-app@latest . --template blank-typescript
+```
+
+### 2.2 Installation Dépendances
+
+```bash
+# Navigation
+npm install @react-navigation/native @react-navigation/stack
+npm install react-native-screens react-native-safe-area-context
+
+# UI
+npm install react-native-paper react-native-vector-icons
+
+# State
+npm install zustand
+
+# Network
+npm install axios socket.io-client
+
+# Storage
+npm install @react-native-async-storage/async-storage
+
+# Utils
+npm install date-fns react-native-uuid
+```
+
+### 2.3 Structure Mobile
+
+```
+mobile/
+├── src/
+│   ├── screens/
+│   │   ├── DashboardScreen.tsx
+│   │   ├── ChatScreen.tsx
+│   │   ├── ProjectsScreen.tsx
+│   │   ├── SkillsScreen.tsx
+│   │   └── ConfigScreen.tsx
+│   ├── components/
+│   │   ├── Terminal/
+│   │   ├── Chat/
+│   │   ├── Project/
+│   │   └── Common/
+│   ├── services/
+│   │   ├── api.ts
+│   │   ├── websocket.ts
+│   │   └── storage.ts
+│   ├── store/
+│   │   ├── useAuthStore.ts
+│   │   ├── useChatStore.ts
+│   │   ├── useProjectStore.ts
+│   │   └── useSkillStore.ts
+│   └── navigation/
+│       └── AppNavigator.tsx
+```
+
+---
+
+## 🔧 Phase 3 : Gateway (Backend)
+
+### 3.1 Copier Architecture OpenCliw
+
+**Reprendre de `e:\opencliw\` :**
+- `openclaw-gateway/` → `gateway/src/`
+- Structure identique
+- Adapter pour mobile
+
+### 3.2 Structure Gateway
+
+```
+gateway/
+├── src/
+│   ├── index.ts                # Point d'entrée
+│   ├── api/
+│   │   ├── auth.ts
+│   │   ├── chat.ts
+│   │   ├── projects.ts
+│   │   └── skills.ts
+│   ├── websocket/
+│   │   ├── server.ts
+│   │   └── handlers.ts
+│   ├── services/
+│   │   ├── openclaw-service.ts
+│   │   ├── project-manager.ts
+│   │   └── skills-manager.ts
+│   └── middleware/
+│       ├── auth.ts
+│       └── rate-limit.ts
+├── prisma/
+│   └── schema.prisma
+└── package.json
+```
+
+### 3.3 Dépendances Gateway
+
+```bash
+cd gateway
+npm init -y
+npm install express socket.io jsonwebtoken
+npm install prisma @prisma/client
+npm install dotenv cors helmet
+npm install -D typescript @types/node @types/express
+```
+
+---
+
+## 🔌 Phase 4 : Services
+
+### 4.1 OpenClaw Service
+
+**Copier de `e:\opencliw\services\openclaw-service\` :**
+```
+services/openclaw-service/
+├── src/
+│   ├── index.ts
+│   ├── openclaw-service.ts
+│   ├── router.ts
+│   └── types.ts
+└── package.json
+```
+
+**Fonctionnalités** :
+- Routage multi-LLM
+- Gestion contexte
+- Streaming réponses
+
+### 4.2 Project Manager Service
+
+**Copier de `e:\opencliw\services\project-manager-service\` :**
+```
+services/project-manager/
+├── src/
+│   ├── index.ts
+│   ├── project-manager.ts
+│   ├── scanner.ts
+│   └── types.ts
+└── package.json
+```
+
+**Fonctionnalités** :
+- Scanner projets
+- Charger contexte
+- Gérer métadonnées
+
+### 4.3 Consistency Service
+
+**Copier de `e:\opencliw\services\consistency-service\` :**
+```
+services/consistency-service/
+├── src/
+│   ├── index.ts
+│   ├── validator.ts
+│   └── types.ts
+└── package.json
+```
+
+---
+
+## 🎯 Phase 5 : Skills MCP
+
+### 5.1 YouTube Skill
+
+**Copier de `e:\scoutai\skills\youtube\` :**
+```
+skills/youtube/
+├── SKILL.md
+├── scripts/
+│   ├── search.js
+│   └── transcript.js
+└── package.json
+```
+
+### 5.2 WhatsApp Skill
+
+**Copier de `e:\scoutai\skills\whatsapp\` :**
+```
+skills/whatsapp/
+├── SKILL.md
+├── scripts/
+│   └── send-message.js
+└── package.json
+```
+
+### 5.3 Windows Commands Skill
+
+**Copier de `e:\opencliw\skills\windows_commands_helper\` :**
+```
+skills/windows-commands/
+├── SKILL.md
+├── scripts/
+│   └── execute.js
+└── package.json
+```
+
+---
+
+## 🔗 Phase 6 : Intégration
+
+### 6.1 Gateway ↔ Services
+
+```typescript
+// gateway/src/index.ts
+import { OpenClawService } from '../../services/openclaw-service';
+import { ProjectManager } from '../../services/project-manager';
+import { SkillsManager } from '../../services/skills-manager';
+
+const openClaw = new OpenClawService();
+const projectManager = new ProjectManager();
+const skillsManager = new SkillsManager();
+```
+
+### 6.2 Mobile ↔ Gateway
+
+```typescript
+// mobile/src/services/websocket.ts
+import io from 'socket.io-client';
+
+const socket = io('ws://localhost:3100', {
+  auth: { token: JWT_TOKEN }
+});
+
+socket.on('chat:response', (data) => {
+  useChatStore.getState().addMessage(data);
+});
+```
+
+---
+
+## 🌐 Phase 7 : Connexion Distante
+
+### 7.1 Configuration ngrok
+
+```bash
+# Installer ngrok
+# https://ngrok.com/download
+
+# Démarrer tunnel
+ngrok http 3100
+```
+
+### 7.2 Script Démarrage
+
+**scripts/start-dev.cmd** :
+```cmd
+@echo off
+echo Démarrage QOD...
+
+REM Gateway
+start "QOD Gateway" cmd /k "cd gateway && npm run dev"
+
+REM Mobile
+start "QOD Mobile" cmd /k "cd mobile && npm start"
+
+REM ngrok (optionnel)
+start "ngrok" cmd /k "ngrok http 3100"
+
+echo QOD démarré !
+pause
+```
+
+---
+
+## 🎨 Phase 8 : Interface Mobile
+
+### 8.1 Thème Terminal
+
+```typescript
+// mobile/src/theme/colors.ts
+export const colors = {
+  background: '#0D1117',
+  primary: '#FF6B35',
+  success: '#3FB950',
+  text: '#C9D1D9',
+};
+```
+
+### 8.2 Composants
+
+- **TerminalBox** : Boîte style terminal
+- **ChatBubble** : Message chat
+- **ProjectCard** : Carte projet
+- **SkillCard** : Carte skill
+
+---
+
+## 📦 Phase 9 : Build & Deploy
+
+### 9.1 Build Mobile
+
+```bash
+cd mobile
+eas build --platform android --profile preview
+```
+
+### 9.2 Package Gateway
+
+```bash
+cd gateway
+npm run build
+```
+
+---
+
+## ✅ Checklist Complète
+
+### Infrastructure
+- [ ] Créer structure monorepo
+- [ ] Configurer workspaces
+- [ ] Initialiser TypeScript
+
+### Mobile
+- [ ] Init Expo
+- [ ] Installer dépendances
+- [ ] Créer écrans
+- [ ] Créer composants
+- [ ] Implémenter stores
+- [ ] Connecter WebSocket
+
+### Gateway
+- [ ] Copier structure OpenCliw
+- [ ] Adapter pour mobile
+- [ ] Implémenter API REST
+- [ ] Implémenter WebSocket
+- [ ] Configurer auth JWT
+
+### Services
+- [ ] Copier OpenClaw Service
+- [ ] Copier Project Manager
+- [ ] Copier Consistency Service
+- [ ] Intégrer au Gateway
+
+### Skills
+- [ ] Copier YouTube Skill
+- [ ] Copier WhatsApp Skill
+- [ ] Copier Windows Commands
+- [ ] Créer Skills Manager
+
+### Tests
+- [ ] Tester connexion locale
+- [ ] Tester connexion distante
+- [ ] Tester chat multi-LLM
+- [ ] Tester gestion projets
+- [ ] Tester skills
+
+---
+
+## 🚀 Ordre de Développement
+
+1. **Structure** (1 jour)
+   - Monorepo
+   - Dossiers
+   - Config
+
+2. **Gateway** (3 jours)
+   - Copier OpenCliw
+   - Adapter
+   - Tester
+
+3. **Services** (2 jours)
+   - Copier services
+   - Intégrer
+   - Tester
+
+4. **Mobile - Base** (2 jours)
+   - Init
+   - Navigation
+   - Thème
+
+5. **Mobile - Chat** (2 jours)
+   - Interface
+   - WebSocket
+   - Streaming
+
+6. **Mobile - Projets** (2 jours)
+   - Liste
+   - Détails
+   - Actions
+
+7. **Skills** (2 jours)
+   - Copier skills
+   - Intégrer
+   - Tester
+
+8. **Polish** (2 jours)
+   - Tests
+   - Bugs
+   - Docs
+
+**Total : 16 jours**
+
+---
+
+**QOD - Clone Mobile Complet d'OpenCliw** 🚀

@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "v5canvas-filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "/path/to/v5canvas/project"],
+      "env": {
+        "MCP_ALLOWED_PATHS": "/path/to/v5canvas/project/src:/path/to/v5canvas/project/public:/path/to/v5canvas/project/config",
+        "MCP_READ_ONLY": "false"
+      }
+    },
+    "v5canvas-processor": {
+      "command": "node",
+      "args": ["/path/to/v5canvas/project/src/substation/canvas-processor.js", "--mcp"],
+      "env": {
+        "NODE_ENV": "development",
+        "MAX_CANVAS_SIZE": "1000",
+        "MEMORY_LIMIT_MB": "10",
+        "LATENCY_TARGET_MS": "50"
+      }
+    },
+    "v5canvas-generator": {
+      "command": "node",
+      "args": ["/path/to/v5canvas/project/src/gateway/component-factory.js", "--mcp"],
+      "env": {
+        "NODE_ENV": "development",
+        "BROWSER_TARGETS": "chrome>=90,firefox>=88,safari>=14",
+        "CSS_PREFIXING": "auto"
+      }
+    }
+  }
+}

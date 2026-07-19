@@ -1,0 +1,100 @@
+name: interaction_engine
+version: "1.0.0"
+description: Implements and manages all component interactions defined in canvas specifications
+last_tested: "2026-02-25"
+compatibility: ["v5canvas-web", "EventTarget API", "Promise API"]
+metadata:
+  category: interactivity
+  complexity: medium
+  atomic: false
+inputs:
+  - name: interaction_spec
+    type: object
+    description: Interaction specification from CanvasComponent
+    required: true
+  - name: source_component
+    type: HTMLElement
+    description: DOM element that triggered the interaction
+    required: true
+  - name: event_data
+    type: object
+    description: Original event data (mouse event, form data, etc.)
+    required: false
+outputs:
+  - name: interaction_result
+    type: any
+    description: Result of the interaction execution
+  - name: state_changes
+    type: array
+    description: Array of state mutations performed
+  - name: dispatched_events
+    type: array
+    description: Events dispatched to the event bus
+behavior:
+  - step: Validate interaction specification
+    description: Check if interaction is supported and properly configured
+    file: src/substation/validation-engine.js
+    function: validateInteraction
+  - step: Create interaction event
+    description: Create standardized CanvasEvent object
+    file: src/transmission/event-bus.js
+    function: createEvent
+  - step: Dispatch to event bus
+    description: Emit event for centralized processing
+    file: src/transmission/event-bus.js
+    function: emitEvent
+  - step: Route to appropriate handler
+    description: Route based on binding type
+    file: src/gateway/interaction-router.js
+    function: routeInteraction
+  - step: Execute binding logic
+    description: Execute the specific interaction logic
+    file: src/transmission/interaction-dispatcher.js
+    function: executeBinding
+  - step: Update UI state
+    description: Update frontend state based on interaction result
+    file: src/enduser/ui-state.js
+    function: updateState
+  - step: Synchronize changes
+    description: Sync state changes across components
+    file: src/transmission/state-synchronizer.js
+    function: synchronizeState
+  - type: mcp_tool_call
+    tool: mcp__events__dispatch
+    params:
+      event_type: "CanvasInteraction"
+      event_data: "$canvas_event"
+      target_path: "$binding_target"
+test_scenarios:
+  happy_path:
+    - onClick opening a modal
+    - onSubmit with form validation
+    - onHover showing tooltip
+    - onMount fetching and displaying data
+  edge_cases:
+    - Rapid successive interactions (debouncing)
+    - Interaction while previous is still processing
+    - Network-dependent interactions with timeout
+    - Interactions with complex payload transformations
+  error_cases:
+    - Missing target component
+    - Network error in API call binding
+    - Circular interaction chain
+    - Permission denied for navigation
+error_handling:
+  binding_execution_error:
+    recovery_action: Show user-friendly error message
+    fallback: Rollback state changes if possible
+  target_not_found:
+    recovery_action: Log warning and skip interaction
+    fallback: Attempt to find alternative target
+  network_error:
+    recovery_action: Implement retry with exponential backoff
+    fallback: Show offline mode message
+safety_guidelines:
+  - Validate all URLs before navigation
+  - Implement CSRF protection for form submissions
+  - Sanitize all user input in interaction payloads
+  - Rate limit rapid interaction sequences
+  - Use abort controllers for async operations
+  - Implement interaction timeouts (max 30s)

@@ -1,0 +1,63 @@
+name: Media Processing Pipeline
+description: Handles upload, transformation, and delivery of product media with audio transcription and R2/S3 storage integration
+version: "1.0.0"
+last_tested: "2026-03-03"
+compatibility: ["Cloudflare R2", "AWS S3", "FFmpeg", "OpenAI Whisper", "Sharp"]
+inputs:
+  - name: media_file
+    type: file
+    description: Uploaded image, video, or audio file
+    required: true
+  - name: product_metadata
+    type: object
+    description: Product information for media organization
+    required: true
+  - name: processing_options
+    type: object
+    description: Transformation and optimization settings
+    required: false
+outputs:
+  - name: processed_media
+    type: array
+    description: Optimized media files in multiple formats
+  - name: storage_urls
+    type: object
+    description: CDN URLs for all processed media variants
+  - name: transcription_text
+    type: string
+    description: Text transcription from audio/video content
+behavior:
+  - step: Validate and sanitize uploaded media file
+    action: Check file type, size, and security headers
+    file: apps/luxe-store-frontend/src/lib/media/MediaValidator.ts
+  - step: Generate unique storage path with product organization
+    action: Create structured directory path for media assets
+    file: apps/luxe-store-frontend/src/lib/storage/R2Storage.ts
+  - type: mcp_tool_call
+    tool: mcp__openai__transcribe_audio
+    params:
+      file_path: "{{temp_media_path}}"
+      language: "auto"
+      response_format: "text"
+  - step: Process images with Sharp for multiple resolutions
+    action: Generate WebP, AVIF, and JPEG variants with optimization
+    file: apps/luxe-store-frontend/src/lib/media/ImageProcessor.ts
+  - step: Upload processed files to Cloudflare R2 with CDN
+    action: Store optimized variants with proper cache headers
+    file: apps/luxe-store-frontend/src/lib/storage/R2Storage.ts
+  - step: Update database with media metadata and URLs
+    action: Store transcription and media references in Prisma
+    file: apps/luxe-store-frontend/src/lib/database/DatabaseClient.ts
+test_scenarios:
+  - happy_path: High-resolution product image with multiple format variants
+  - edge_case: Large video file requiring chunked upload
+  - error_case: Corrupted media file that fails processing
+error_handling:
+  upload_failure: Retry with exponential backoff
+  processing_error: Log error and return original file
+  storage_full: Trigger cleanup of old media assets
+safety_guidelines:
+  - Scan all uploaded files for malware
+  - Implement strict file type validation
+  - Set appropriate CORS headers for media delivery
+  - Use signed URLs for sensitive media access

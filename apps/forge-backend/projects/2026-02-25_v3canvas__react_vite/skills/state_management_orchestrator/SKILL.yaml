@@ -1,0 +1,11 @@
+name: state_management_orchestrator
+description: Orchestrates global and local state management for Canvas applications using Zustand with Pentagon 2.0 architecture patterns. Implements Substation layer for state operations.
+metadata:
+  category: substation
+  complexity: medium
+  requires: [zustand, immer, react-query]
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["zustand@^4.0.0", "immer@^10.0.0", "@tanstack/react-query@^5.0.0"]
+inputs:
+  - name: state_operations

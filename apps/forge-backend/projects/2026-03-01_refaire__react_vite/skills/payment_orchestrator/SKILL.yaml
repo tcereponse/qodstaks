@@ -1,0 +1,76 @@
+name: payment_orchestrator
+description: Orchestrates the end-to-end payment flow using Stripe, including checkout session creation, webhook handling for asynchronous events, and subscription management. Integrates with order and inventory systems.
+metadata:
+  category: business_logic
+  complexity: medium
+  critical_path: true
+version: "1.0.0"
+last_tested: "2026-03-01"
+compatibility:
+  - Stripe Node SDK v14+
+  - PostgreSQL
+inputs:
+  - name: checkout_items
+    type: array
+    description: Array of items in the cart with productId, quantity, and price.
+    required: true
+  - name: customer_info
+    type: object
+    description: Customer email, shipping address, and tenant_id.
+    required: true
+  - name: stripe_webhook_event
+    type: object
+    description: Raw event object received from Stripe's webhook endpoint.
+    required: false
+outputs:
+  - name: checkout_session
+    type: object
+    description: The Stripe Checkout Session object with URL for client redirection.
+  - name: order_record
+    type: object
+    description: The preliminary order record created in the database with status 'pending'.
+  - name: webhook_processing_result
+    type: object
+    description: Result of processing a Stripe webhook (e.g., 'order.updated', 'payment_intent.succeeded').
+behavior:
+  - step: Validate cart and reserve inventory.
+    action: Call `src/Level3_Substation/features/products/ProductService.ts` to validate stock and temporarily reserve items.
+  - step: Create preliminary order record.
+    action: Insert a pending order into the database via `src/Level4_IndustrialSupply/DatabaseClient.ts`.
+  - step: Create Stripe Checkout Session.
+    action: Use `src/Level3_Substation/PaymentService.ts` to call Stripe API, passing `checkout_items`, `customer_info`, and `order_record.id` as `client_reference_id`.
+  - step: Handle Stripe webhook events.
+    action: The endpoint in `src/Level3_Substation/PaymentService.ts` verifies the webhook signature, then processes events like `checkout.session.completed`.
+  - step: type: mcp_tool_call
+    tool: mcp__stripe__create_checkout_session
+    params:
+      line_items: "{{checkout_items}}"
+      client_reference_id: "{{order_record.id}}"
+      success_url: "https://{{tenant_id}}.luxe.store/order/success"
+      cancel_url: "https://{{tenant_id}}.luxe.store/cart"
+    purpose: Delegate the secure creation of the payment session directly to the Stripe MCP server.
+  - step: Update order and inventory on successful payment.
+    action: On `payment_intent.succeeded`, update the order status to 'paid' and permanently deduct inventory. Trigger a `src/Level2_TransmissionNetwork/EventBus.ts` event for notifications.
+  - step: Handle failures and expiration.
+    action: On `checkout.session.expired`, release reserved inventory and update order status to 'canceled'.
+test_scenarios:
+  happy_path:
+    - User checks out with valid items. Output is a `checkout_session` URL. Simulated webhook success leads to `order_record` status 'paid'.
+  edge_cases:
+    - Partial inventory availability. Orchestrator should only allow checkout for available quantities.
+    - Applying discount codes and tax calculations before creating the Stripe session.
+  error_cases:
+    - Stripe API call fails (network error, invalid API key). Retry logic and fallback to a "payment pending" state.
+    - Webhook received for an unknown order. Log and investigate potential fraud.
+error_handling:
+  inventory_unavailable:
+    recovery_action: Return an error to the client, do not create a checkout session.
+  stripe_api_error:
+    recovery_action: Retry up to 3 times with exponential backoff. If fails, set order to 'payment_failed' and notify admin.
+  webhook_verification_failure:
+    recovery_action: Respond with HTTP 400 and log the incident.
+safety_guidelines:
+  - Never expose Stripe API keys in client-side code.
+  - Always validate webhook signatures to prevent forged events.
+  - Use idempotency keys for all Stripe API calls to prevent duplicate charges.
+  - Log all payment events for audit trails.

@@ -1,0 +1,30 @@
+{
+  "name": "luxe-store-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "clean": "turbo clean",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "dev:web": "pnpm --filter luxe-store-web dev",
+    "dev:admin": "pnpm --filter luxe-store-admin dev",
+    "dev:gateway": "pnpm --filter gateway dev",
+    "dev:canvas-service": "pnpm --filter canvas-service dev",
+    "dev:notification-service": "pnpm --filter notification-service dev",
+    "dev:payment-service": "pnpm --filter payment-service dev",
+    "dev:media-service": "pnpm --filter media-service dev"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "prettier": "^3.2.5",
+    "turbo": "^1.13.3",
+    "typescript": "^5.3.3"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

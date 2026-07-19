@@ -1,0 +1,40 @@
+name: pentagon_gateway_orchestrator
+description: Central controller for the Pentagon Architecture, acting as the single entry point to bootstrap and coordinate all distributed system levels. It initializes the application state, loads critical resources, and establishes the event transmission network.
+metadata:
+  architecture_level: Level 1 - Central Controller
+  complexity: high
+  critical_path: true
+inputs:
+  - name: document_ready_event
+    type: DOMContentLoaded event
+    description: Trigger to begin application orchestration.
+  - name: initial_config
+    type: Object
+    description: Hardcoded initial configuration for theme, performance, and animations.
+outputs:
+  - name: initialized_system
+    type: Boolean
+    description: Confirmation that all Pentagon levels (Transmission, Substation, Microgrid, EndUser) are online and the application state is ready.
+  - name: gateway_events
+    type: CustomEvent(s)
+    description: Dispatches lifecycle events (e.g., 'pentagon:bootstrapped', 'pentagon:level_ready').
+behavior:
+  - step: 1
+    action: Listen for the DOMContentLoaded event.
+  - step: 2
+    action: Instantiate the core ApplicationState object within the Microgrid (Level 4), injecting the initial_config.
+  - step: 3
+    action: Initialize the Transmission Network (Level 2) components (EventBus, ScrollManager, ResizeObserver).
+  - step: 4
+    action: Initialize the Substation (Level 3) managers (ThemeManager, AnimationEngine, PerformanceMonitor) and connect them to the EventBus.
+  - step: 5
+    action: Instruct the Substation's PerformanceMonitor to begin baseline metric collection.
+  - step: 6
+    action: Render the initial UI by calling the EndUser (Level 5) components (HeroSection, Navigation) with the current ApplicationState.
+  - step: 7
+    action: Dispatch a 'pentagon:bootstrapped' CustomEvent to signal successful initialization to all subscribed components.
+safety_guidelines:
+  - The orchestrator must have zero dependencies on external libraries.
+  - All initialization steps must be synchronous and blocking to guarantee state consistency before user interaction.
+  - If any Level 2-5 component fails to initialize, the orchestrator must log a critical error and halt, preventing a partially functional state.
+  - Must enforce a strict order: State (Microgrid) -> Events (Transmission) -> Logic (Substation) -> UI (EndUser).

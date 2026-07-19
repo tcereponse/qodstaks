@@ -1,0 +1,258 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Project Monorepo",
+    "status": "pending",
+    "file_ref": "/ (root)",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Setup Pentagon 2.0 Directory Structure",
+    "status": "pending",
+    "file_ref": "/src",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Configure Core Build & Dev Tools",
+    "status": "pending",
+    "file_ref": "/ (root) package.json, tsconfig.json, vite.config.ts",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Setup Shared Package",
+    "status": "pending",
+    "file_ref": "/packages/shared",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Initialize Level 1: Central Controller",
+    "status": "pending",
+    "file_ref": "/src/Level1_CentralController/System.ts",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement API Gateway & Auth",
+    "status": "pending",
+    "file_ref": "/src/Level1_CentralController/APIGateway.ts & AuthGateway.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Setup PostgreSQL with Drizzle ORM",
+    "status": "pending",
+    "file_ref": "/src/Level4_Microgrid/DatabaseClient.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Implement Redis Cache Client",
+    "status": "pending",
+    "file_ref": "/src/Level4_Microgrid/RedisCache.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Setup Event Bus (Pub/Sub)",
+    "status": "pending",
+    "file_ref": "/src/Level2_TransmissionNetwork/EventBus.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Configure WebSocket Manager",
+    "status": "pending",
+    "file_ref": "/src/Level2_TransmissionNetwork/WebSocketManager.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T6",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Implement Canvas Processor",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/CanvasProcessor.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Build Interaction Mapper",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/InteractionMapper.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Create Auth Feature Service",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/features/auth/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Integrate Stripe Payment Service",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/PaymentService.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Setup Notification Service",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/features/notifications/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Implement Media Service (R2)",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/features/media/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T7",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Initialize React Vite App",
+    "status": "pending",
+    "file_ref": "/apps/web",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Setup React Router & Zustand",
+    "status": "pending",
+    "file_ref": "/apps/web/src/Level5_EndUser/app/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Build Canvas Renderer Component",
+    "status": "pending",
+    "file_ref": "/apps/web/src/Level5_EndUser/components/canvas/CanvasRenderer.tsx",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Implement Interaction Engine",
+    "status": "pending",
+    "file_ref": "/apps/web/src/Level5_EndUser/engine/bindings/InteractionEngine.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Create Shared UI Components",
+    "status": "pending",
+    "file_ref": "/apps/web/src/Level5_EndUser/components/shared/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Initialize Expo Mobile App",
+    "status": "pending",
+    "file_ref": "/apps/mobile",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T7",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Implement Widget SDK Service",
+    "status": "pending",
+    "file_ref": "/src/Level3_Substation/WidgetSDKService.ts",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Setup Multi-tenancy Data Isolation",
+    "status": "pending",
+    "file_ref": "/src/Level1_CentralController/AuthGateway.ts & Database Schema",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Configure CI/CD Pipeline",
+    "status": "pending",
+    "file_ref": "/.github/workflows/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Deploy API Gateway & Services",
+    "status": "pending",
+    "file_ref": "/deploy/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Final End-to-End Testing",
+    "status": "pending",
+    "file_ref": "/tests/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

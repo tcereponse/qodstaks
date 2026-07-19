@@ -1,0 +1,60 @@
+name: stripe_payment_service
+description: Orchestrates the checkout and payment process using Stripe. Handles PaymentIntent creation, webhook verification for asynchronous events (payment succeeded/failed), and updates the order status in the local database.
+metadata:
+  author: Systems Integration Team
+  category: business_logic
+  complexity: medium
+version: "1.0.0"
+last_tested: "2026-03-03"
+compatibility:
+  - "Stripe Node.js SDK v12.0+"
+  - "Prisma Client v5.0+"
+  - "Express.js v4.0+"
+inputs:
+  - name: checkout_session_data
+    type: object
+    description: Contains cart items, customer email, shipping address, and total amount.
+    required: true
+  - name: stripe_webhook_event
+    type: object
+    description: Raw Stripe webhook event (for the webhook handler endpoint).
+    required: false
+outputs:
+  - name: payment_intent_client_secret
+    type: string
+    description: Client secret for confirming payment on the frontend (for main flow).
+  - name: order_status_update
+    type: object
+    description: Result of processing a Stripe webhook, confirming order status change.
+behavior:
+  - step: Create Stripe Customer (or retrieve existing).
+    action: Use customer email to find/create a Customer ID in Stripe. File: `src/Level3_Substation/PaymentService.ts`.
+  - step: Create PaymentIntent.
+    action: Call `stripe.paymentIntents.create()` with amount, currency, customer, and metadata (e.g., cartId).
+  - step: Return client secret to frontend.
+    action: Frontend uses secret with Stripe.js to confirm the payment.
+  - type: mcp_tool_call
+    tool: mcp__file_system__read
+    params:
+      path: "prisma/schema.prisma"
+    description: Verify the structure of the `Order` and `Payment` models to ensure correct field mapping.
+  - step: Handle Stripe Webhook.
+    action: In a separate endpoint (`/api/webhooks/stripe`), verify event signature, then process events like `payment_intent.succeeded`.
+  - step: Update Order Status.
+    action: On successful payment webhook, use Prisma client to update the corresponding order status to 'paid' and create a payment record.
+  - step: Trigger post-payment actions.
+    action: Emit an internal event (via EventBus) to trigger inventory reduction, receipt email, etc.
+test_scenarios:
+  - happy_path: Successful payment intent creation and frontend confirmation leads to a 'paid' order.
+  - happy_path: Stripe `payment_intent.succeeded` webhook correctly updates the database.
+  - edge_case: Payment fails on the frontend; PaymentIntent status is tracked and user can retry.
+  - error_case: Webhook signature verification fails; request is rejected with 400.
+  - error_case: Database update fails after successful webhook; implement idempotency to prevent duplicate processing.
+error_handling:
+  StripeAPIError: "Retry based on error type (e.g., idempotency key for network failures). Return user-friendly error to frontend."
+  WebhookVerificationError: "Log security alert and respond with 400 Bad Request."
+  DatabaseUpdateError: "Retry update logic with exponential backoff. Alert monitoring if persistent."
+safety_guidelines:
+  - "Never log or expose the Stripe secret key or PaymentIntent client secret in plaintext logs or client-side."
+  - "Always verify Stripe webhook signatures using your webhook secret to prevent forged events."
+  - "Use idempotency keys for Payment

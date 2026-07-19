@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "v2canvas-filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "/path/to/v2canvas-project"],
+      "env": {}
+    },
+    "v2canvas-database": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/v2canvas"],
+      "env": {
+        "PGPASSWORD": "your_database_password_here"
+      }
+    },
+    "v2canvas-canvas-parser": {
+      "command": "node",
+      "args": ["/path/to/v2canvas-project/scripts/mcp-canvas-parser.js"],
+      "env": {
+        "NODE_ENV": "development"
+      }
+    },
+    "v2canvas-notifications": {
+      "command": "node",
+      "args": ["/path/to/v2canvas-project/scripts/mcp-notification-service.js"],
+      "env": {
+        "NODE_ENV": "development",
+        "PUSHER_APP_ID": "your_pusher_app_id",
+        "PUSHER_KEY": "your_pusher_key",
+        "PUSHER_SECRET": "your_pusher_secret"
+      }
+    },
+    "v2canvas-web-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"],
+      "env": {
+        "SERPAPI_API_KEY": "your_serpapi_key_here"
+      }
+    }
+  }
+}

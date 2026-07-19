@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "."],
+      "env": {}
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/v2canvas"],
+      "env": {
+        "PGPASSWORD": "${env:PGPASSWORD}"
+      }
+    },
+    "web-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"],
+      "env": {
+        "SERPAPI_API_KEY": "${env:SERPAPI_API_KEY}"
+      }
+    },
+    "canvas-parser": {
+      "command": "node",
+      "args": ["./scripts/mcp-canvas-parser.js"],
+      "env": {
+        "NODE_ENV": "development"
+      }
+    },
+    "notification-service": {
+      "command": "node",
+      "args": ["./scripts/mcp-notification-service.js"],
+      "env": {
+        "NODE_ENV": "development",
+        "PUSHER_APP_ID": "${env:PUSHER_APP_ID}",
+        "PUSHER_KEY": "${env:PUSHER_KEY}",
+        "PUSHER_SECRET": "${env:PUSHER_SECRET}"
+      }
+    }
+  }
+}

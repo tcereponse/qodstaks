@@ -1,0 +1,35 @@
+name: audio_message_pipeline
+description: Processes audio messages from recording to playback. Handles upload, transcription, storage, and display in chat interface.
+metadata:
+  category: media_processing
+  complexity: medium
+  requires_storage: true
+version: "1.0.0"
+last_tested: "2026-02-19"
+compatibility:
+  - react
+  - convex
+  - r2_s3
+  - openai_whisper
+inputs:
+  - name: audio_blob
+    type: object
+    description: Raw audio recording from browser MediaRecorder API
+    structure:
+      blob: Blob
+      duration: number
+      mimeType: string
+      conversationId: string
+      metadata: object
+  - name: processing_options
+    type: object
+    description: Options for transcription and storage
+    structure:
+      transcribe: boolean
+      language: string
+      storeOriginal: boolean
+      compressionLevel: number
+outputs:
+  - name: processed_audio
+    type: object
+    description: Audio ready for chat display with transcript

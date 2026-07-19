@@ -1,0 +1,60 @@
+name: interaction_mapper
+description: Executes Bubble-style interactions defined in the Canvas. Maps triggers (onClick, onMount) to their corresponding actions (navigate, updateStore, showNotification, openModal) by interfacing with the app's state and routing systems.
+metadata:
+  author: Systems Integration Team
+  category: core_engine
+  complexity: high
+version: "1.0.0"
+last_tested: "2026-03-03"
+compatibility:
+  - "Canvas Processor v1.0+"
+  - "Zustand v4.0+"
+  - "React Router v6.0+"
+inputs:
+  - name: interaction_map
+    type: object
+    description: Map of component IDs to their defined triggers and actions, from CanvasProcessor.
+    required: true
+  - name: global_store
+    type: object
+    description: Reference to the Zustand global store (`src/Level5_EndUser/app/store/`).
+    required: true
+  - name: navigate_function
+    type: function
+    description: React Router's `useNavigate` hook return function.
+    required: true
+outputs:
+  - name: bound_event_handlers
+    type: object
+    description: Map of component IDs to React event handler functions ready for attachment.
+behavior:
+  - step: Initialize mapper with dependencies.
+    action: Inject `global_store`, `navigate_function`, and notification dispatcher. File: `src/Level3_Substation/InteractionMapper.ts`.
+  - step: Process each trigger in the interaction_map.
+    action: For each `componentId.trigger`, create a closure that executes the defined sequence of actions.
+  - step: Bind `navigate` actions.
+    action: Call the provided `navigate_function` with the target route path.
+  - step: Bind `updateStore` actions.
+    action: Call the appropriate setter function from the injected `global_store`.
+  - type: mcp_tool_call
+    tool: mcp__file_system__read
+    params:
+      path: "src/Level2_TransmissionNetwork/NotificationHub.ts"
+    description: Resolve the function to call for `showNotification` actions.
+  - step: Bind `openModal` actions.
+    action: Update a `modalState` slice in the global store with the modal component ID and props.
+  - step: Return bound handlers.
+    action: Return an object where keys are like `"button-123:onClick"` and values are the executable functions.
+test_scenarios:
+  - happy_path: onClick trigger with navigate action changes the browser URL.
+  - happy_path: updateStore action successfully updates the global Zustand state.
+  - edge_case: Multiple actions defined for one trigger execute in sequence.
+  - error_case: Action references a non-existent store key; error is logged, execution halts for that action.
+  - error_case: Navigation target route does not exist; falls back to homepage and logs warning.
+error_handling:
+  ActionExecutionError: "Log the error details, skip the failed action, and attempt to continue with the next action in the sequence if safe."
+  MissingDependencyError: "Throw an initialization error during mapper setup."
+safety_guidelines:
+  - "Never execute arbitrary code from the Canvas JSON. Only pre-defined action types are allowed."
+  - "Validate all navigation paths against the application's route configuration to prevent open redirects."
+  - "Debounce rapid-fire onClick triggers to prevent accidental duplicate submissions."

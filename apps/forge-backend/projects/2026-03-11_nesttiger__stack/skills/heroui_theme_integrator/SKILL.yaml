@@ -1,0 +1,125 @@
+name: HeroUI Theme Integrator
+description: Configures and applies the dark theme with glassmorphism effects across all HeroUI components
+version: "1.0.0"
+last_tested: "2026-03-11"
+compatibility:
+  - HeroUI 2.x
+  - Tailwind CSS 3.3+
+  - CSS Custom Properties
+  - React 18+
+inputs:
+  - name: atomicCatalog
+    type: object
+    description: UI_ATOMIC_CATALOG token definitions
+    required: true
+  - name: heroUIConfig
+    type: object
+    description: Base HeroUI configuration object
+    required: true
+outputs:
+  - name: themeProvider
+    type: React.ComponentType
+    description: Wrapped HeroUIProvider with custom theme
+  - name: themeTokens
+    type: Record<string, string>
+    description: CSS custom properties for theme tokens
+  - name: componentOverrides
+    type: Record<string, React.ComponentType>
+    description: Pre-styled HeroUI components with theme applied
+behavior:
+  - step: Convert UI_ATOMIC_CATALOG tokens to CSS custom properties
+    action: Generate :root CSS variables in global stylesheet
+    file: src/index.css
+  - step: Configure HeroUIProvider with dark theme variant
+    action: Set up NextUIProvider with custom theme configuration
+    file: src/Level5_EndUser/providers/HeroUIProvider.tsx
+  - step: Create glassmorphism utility classes
+    action: Extend Tailwind with custom classes for card effects
+    file: tailwind.config.js
+  - step: Build pre-styled component library
+    action: Create wrapper components with applied theme classes
+    file: src/Level5_EndUser/components/ui/GlassCard.tsx
+  - step: Ensure responsive design compatibility
+    action: Apply responsive variants to all themed components
+    file: src/Level5_EndUser/components/ui/ResponsiveContainer.tsx
+  - type: mcp_tool_call
+    tool: mcp__file_system__write_file
+    params:
+      path: "src/Level5_EndUser/styles/theme.css"
+      content: |
+        /* Tiger Road Colore Dark Theme with Glassmorphism */
+        :root {
+          /* Core colors from UI_ATOMIC_CATALOG */
+          --background: #0a0a0a;
+          --foreground: #ededed;
+          --primary: #ff6b35;
+          --primary-foreground: #0a0a0a;
+          --card-bg: rgba(255, 255, 255, 0.05);
+          --card-border: rgba(255, 255, 255, 0.1);
+          
+          /* Glassmorphism effects */
+          --glass-blur: blur(12px);
+          --glass-saturation: 180%;
+          --glass-brightness: 100%;
+          
+          /* Animation timings for sub-100ms interactions */
+          --transition-fast: 70ms ease-out;
+          --transition-medium: 150ms ease-out;
+          --transition-slow: 300ms ease-out;
+        }
+        
+        /* Glassmorphism utility classes */
+        .glass-card {
+          background: var(--card-bg);
+          backdrop-filter: var(--glass-blur) saturate(var(--glass-saturation));
+          -webkit-backdrop-filter: var(--glass-blur) saturate(var(--glass-saturation));
+          border: 1px solid var(--card-border);
+          border-radius: 1rem;
+        }
+        
+        .glass-card-hover {
+          transition: all var(--transition-fast);
+        }
+        
+        .glass-card-hover:hover {
+          background: rgba(255, 255, 255, 0.08);
+          border-color: rgba(255, 255, 255, 0.15);
+          transform: translateY(-2px);
+        }
+        
+        /* Dark theme overrides for HeroUI */
+        .dark .heroui-card {
+          background: var(--card-bg);
+        }
+        
+        .dark .heroui-button-primary {
+          background: linear-gradient(135deg, var(--primary) 0%, #ff8e53 100%);
+          color: var(--primary-foreground);
+        }
+test_scenarios:
+  - name: Happy Path - Theme Application
+    steps:
+      - HeroUIProvider renders without errors
+      - CSS custom properties available in DevTools
+      - GlassCard component shows correct blur and transparency
+      - Primary buttons display Tiger Orange gradient
+  - name: Edge Case - System Dark Mode Preference
+    steps:
+      - Theme respects prefers-color-scheme: dark
+      - No flash of unstyled content on initial load
+      - Smooth transition if system theme changes
+  - name: Error Case - Missing Theme Tokens
+    steps:
+      - Fall back to HeroUI default theme
+      - Console warning about missing tokens
+      - UI remains functional with basic styling
+error_handling:
+  ThemeTokenError: "Use default HeroUI theme tokens and log missing tokens"
+  CSSVariableError: "Fall back to inline styles for critical components"
+  BrowserCompatibilityError: "Use @supports to provide fallbacks for backdrop-filter"
+safety_guidelines:
+  - Always provide non-blur fallbacks for browsers without backdrop-filter support
+  - Ensure sufficient color contrast (WCAG AA minimum) for all theme variants
+  - Test theme in both light and dark system preferences
+  - Use CSS variables for all theme values to enable runtime theming
+  - Implement reduced motion preferences for animations

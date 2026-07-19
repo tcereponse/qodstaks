@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "v7canvas-project": {
+      "command": "node",
+      "args": ["./.mcp/servers/project-manager.js"],
+      "env": {
+        "PROJECT_ROOT": ".",
+        "CANVAS_SPEC_PATH": "./canvas-spec.json",
+        "NODE_ENV": "development"
+      }
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "."],
+      "env": {}
+    },
+    "sqlite": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-sqlite", "--database", "project.db"],
+      "env": {}
+    }
+  }
+}

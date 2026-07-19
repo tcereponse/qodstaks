@@ -1,0 +1,100 @@
+{
+  "version": "3.8",
+  "services": {
+    "postgres": {
+      "image": "postgres:16-alpine",
+      "container_name": "v9canvas_postgres",
+      "environment": {
+        "POSTGRES_DB": "v9canvas",
+        "POSTGRES_USER": "v9canvas_user",
+        "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD:-dev_password}"
+      },
+      "volumes": [
+        "postgres_data:/var/lib/postgresql/data",
+        "./init-db:/docker-entrypoint-initdb.d"
+      ],
+      "ports": [
+        "5432:5432"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U v9canvas_user"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 5
+      },
+      "networks": [
+        "v9canvas_network"
+      ]
+    },
+    "redis": {
+      "image": "redis:7-alpine",
+      "container_name": "v9canvas_redis",
+      "command": "redis-server --appendonly yes",
+      "volumes": [
+        "redis_data:/data"
+      ],
+      "ports": [
+        "6379:6379"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 5
+      },
+      "networks": [
+        "v9canvas_network"
+      ]
+    },
+    "app": {
+      "build": {
+        "context": ".",
+        "dockerfile": "Dockerfile"
+      },
+      "container_name": "v9canvas_app",
+      "environment": {
+        "NODE_ENV": "production",
+        "DATABASE_URL": "postgresql://v9canvas_user:${POSTGRES_PASSWORD:-dev_password}@postgres:5432/v9canvas",
+        "REDIS_URL": "redis://redis:6379",
+        "API_PORT": "3000",
+        "WS_PORT": "3001"
+      },
+      "ports": [
+        "3000:3000",
+        "3001:3001"
+      ],
+      "depends_on": {
+        "postgres": {
+          "condition": "service_healthy"
+        },
+        "redis": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "v9canvas_network"
+      ]
+    }
+  },
+  "volumes": {
+    "postgres_data": {
+      "name": "v9canvas_postgres_data"
+    },
+    "redis_data": {
+      "name": "v9canvas_redis_data"
+    }
+  },
+  "networks": {
+    "v9canvas_network": {
+      "name": "v9canvas_network",
+      "driver": "bridge"
+    }
+  }
+}

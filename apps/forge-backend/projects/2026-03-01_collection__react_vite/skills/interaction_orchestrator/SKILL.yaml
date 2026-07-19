@@ -1,0 +1,50 @@
+name: interaction_orchestrator
+description: Executes the interaction logic defined in Canvas bindings (navigate, updateStore, showNotification, openModal). Manages side effects, state updates, and cross-component communication.
+version: "1.0.0"
+last_tested: "2026-03-01"
+compatibility: ["zustand", "react-router", "@standard-nuclear/events"]
+inputs:
+  - name: action_type
+    type: string
+    description: The type of action to execute (e.g., 'NAVIGATE', 'UPDATE_STORE')
+    required: true
+  - name: action_payload
+    type: object
+    description: Parameters specific to the action type (e.g., {url: '/product/123'})
+    required: true
+  - name: component_context
+    type: object
+    description: Context of the component triggering the action (id, current props/state)
+    required: false
+outputs:
+  - name: result
+    type: any
+    description: The result of the action execution, if applicable
+  - name: side_effects_triggered
+    type: array
+    description: List of side effects initiated (e.g., ['notification_shown', 'analytics_event_sent'])
+behavior:
+  - step: Validate and normalize action input
+    action: Check action_type against allowed list and ensure payload matches expected schema.
+    file: src/Level3_Substation/InteractionMapper.ts
+  - step: Execute core action logic
+    action: Switch based on action_type. For NAVIGATE, use router; for UPDATE_STORE, use Zustand store; for SHOW_NOTIFICATION, dispatch to NotificationHub.
+    file: src/Level3_Substation/InteractionMapper.ts
+  - type: mcp_tool_call
+    tool: mcp__analytics_server__track_event
+    params:
+      event_name: "canvas_interaction_executed"
+      properties:
+        action_type: "{{action_type}}"
+        component_id: "{{component_context.id}}"
+  - step: Handle side effects and event propagation
+    action: After core action, emit relevant events to the Level 2 EventBus (e.g., 'cart:updated') and trigger any dependent UI updates.
+    file: src/Level2_TransmissionNetwork/EventBus.ts
+test_scenarios:
+  - happy_path: UPDATE_STORE action successfully modifies global state, and subscribed components re-render.
+  - edge_case: NAVIGATE action to a protected route triggers auth check via Central Controller.
+  - error_case: Invalid action_type results in a logged error and a no-op.
+error_handling:
+  ActionExecutionError: Roll back any partial state changes if possible, log detailed error, and show a generic error notification to the user.
+  NetworkError: For actions requiring API calls, implement retry logic with exponential backoff.
+safety_guidelines: Sanitize all payload data used in navigation URLs or notification content. Enforce rate limiting on actions that can be spammed (e.g., adding to cart).

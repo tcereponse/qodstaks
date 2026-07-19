@@ -1,0 +1,87 @@
+name: realtime_notification_manager
+description: Manages realtime updates and push notifications for Canvas applications. Implements Pentagon 2.0 Transmission layer for websocket and notification services.
+metadata:
+  category: transmission
+  complexity: medium
+  requires: [socket.io, service-workers, push-api]
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["socket.io-client@^4.0.0", "workbox@^7.0.0", "web-push@^3.0.0"]
+inputs:
+  - name: user_session
+    type: UserSession
+    description: Current user session with ID and subscription status
+    required: true
+  - name: notification_payload
+    type: NotificationPayload
+    description: Notification content and targeting configuration
+    required: true
+  - name: realtime_channel
+    type: string
+    description: Socket.io channel for realtime updates
+    default: "canvas-updates"
+outputs:
+  - name: notification_status
+    type: DeliveryStatus
+    description: Status of notification delivery (sent, pending, failed)
+  - name: realtime_connection
+    type: SocketConnection
+    description: Active websocket connection for realtime updates
+  - name: subscription_record
+    type: PushSubscription
+    description: Browser push subscription details
+behavior:
+  - step: Initialize Socket.io connection
+    description: Establish websocket connection with authentication
+    implementation: src/transmission/websocket-manager/socket-initializer.ts
+  - step: Request push notification permission
+    description: Request browser permission for push notifications
+    implementation: src/transmission/notification-service/permission-handler.ts
+  - step: Register service worker for push
+    description: Register service worker to handle push events
+    implementation: src/transmission/notification-service/service-worker-registrar.ts
+  - step: Subscribe to push notifications
+    description: Create push subscription with VAPID keys
+    implementation: src/transmission/notification-service/push-subscriber.ts
+  - step: Send realtime update via websocket
+    description: Broadcast update to connected clients
+    implementation: src/transmission/websocket-manager/message-broadcaster.ts
+  - step: Send push notification
+    description: Deliver push notification via Web Push API
+    implementation: src/transmission/notification-service/notification-sender.ts
+  - step: Store notification in database
+    description: Log notification for analytics and history
+    type: mcp_tool_call
+    tool: mcp__prisma__create
+    params:
+      path: src/microgrid/user-preferences/notification-logs.prisma
+      data:
+        table: user_notifications
+        values:
+          user_id: "{{user_id}}"
+          type: "{{notification_type}}"
+          title: "{{title}}"
+          body: "{{body}}"
+          delivered_at: "{{timestamp}}"
+test_scenarios:
+  - scenario: Happy path - realtime update with push notification
+    input: {user_session: {id: "user123", push_enabled: true}, notification_payload: {title: "Update", body: "Your canvas was updated"}}
+    expected_output: Websocket message sent, push notification delivered, database logged
+  - scenario: Edge case - user has push disabled
+    input: {user_session: {id: "user456", push_enabled: false}, notification_payload: {title: "Alert", body: "System maintenance"}}
+    expected_output: Websocket message only, no push attempt
+  - scenario: Error case - websocket connection lost
+    input: {user_session: {id: "user789"}, notification_payload: {title: "Important", body: "Time-sensitive update"}}
+    expected_output: Fallback to polling with exponential backoff for reconnection
+error_handling:
+  websocket_connection_error:
+    recovery_action: Implement reconnection logic with exponential backoff
+  push_permission_denied:
+    recovery_action: Fallback to in-app notifications, respect user preference
+  service_worker_error:
+    recovery_action: Use alternative notification methods, log error
+safety_guidelines:
+  - Request push permission only after user interaction
+  - Implement notification rate limiting per user
+  - Validate all realtime message payloads
+  - Secure websocket connections with JWT authentication

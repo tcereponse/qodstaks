@@ -1,0 +1,64 @@
+name: multi_tenant_auth_middleware
+description: Intercepts API requests, validates JWT tokens from a custom auth system, extracts user and tenant context, and enforces tenant isolation for all subsequent data operations. Integrates with Prisma for filtered data access.
+metadata:
+  category: backend
+  complexity: high
+  stateful: false
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility:
+  - json-web-tokens
+  - prisma-orm-middleware
+  - node-js-express
+inputs:
+  - name: http_authorization_header
+    type: string
+    description: Value of the 'Authorization' header (expected format: 'Bearer <token>').
+  - name: request_path
+    type: string
+    description: The API path being requested, used for public route bypass.
+outputs:
+  - name: request_context
+    type: object
+    description: An object attached to the request containing `user` and `tenant_id` for downstream use.
+  - name: prisma_tenant_filter
+    type: function
+    description: A Prisma middleware function that automatically injects `where: { tenant_id }` into relevant queries.
+behavior:
+  - step: Check public routes
+    action: If request_path matches a predefined list of public routes (e.g., '/api/auth/login'), skip authentication and call next().
+    file: src/modules/auth/middleware.js
+  - step: Extract and verify token
+    action: Extract the JWT from the header, verify its signature using the app's secret, and decode the payload.
+    file: src/modules/auth/middleware.js
+  - step: Validate tenant access
+    action: Ensure the `tenant_id` in the token is active and the user has not been soft-deleted from that tenant.
+    file: src/modules/auth/middleware.js
+  - step: Attach context to request
+    action: Set `req.context = { user: decoded.user, tenant_id: decoded.tenant_id }`.
+    file: src/modules/auth/middleware.js
+  - step: Apply Prisma middleware
+    action: For all Prisma client instances used in this request chain, inject a middleware that adds `tenant_id` filter to model queries where applicable.
+    file: src/modules/auth/middleware.js
+  - step: Pass control to next handler
+    action: Call next() to proceed with the authenticated request.
+    file: src/modules/auth/middleware.js
+  - type: mcp_tool_call
+    tool: mcp__http__make_request
+    params:
+      url: ${env.AUTH_SERVICE_URL}/validate
+      method: POST
+      headers:
+        Content-Type: application/json
+      body: {"token": "${extractedToken}"}
+test_scenarios:
+  - happy_path: Valid token for active user/tenant. Context attached, Prisma queries are automatically tenant-scoped.
+  - edge_case: Token valid but for a deactivated tenant. Request is rejected with 403.
+  - error_case: No 'Authorization' header provided. Request is rejected with 401.
+error_handling:
+  token_verification_failed: Respond with HTTP 401 'Invalid or expired token'.
+  tenant_not_found: Respond with HTTP 403 'Tenant access revoked'.
+safety_guidelines:
+  - Use strong, environment-specific secrets for JWT signing.
+  - Always validate the token signature before trusting its payload.
+  - The Prisma tenant filter must be applied consistently to all relevant models (User, Payment, etc.).

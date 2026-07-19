@@ -1,0 +1,48 @@
+name: pentagon_gateway_router
+description: Acts as the primary entry point (Level 1), routing incoming HTTP requests to the appropriate Pentagon level or internal service. Handles auth, rate limiting, and request transformation.
+version: "1.0.0"
+last_tested: "2026-03-01"
+compatibility: ["hono", "redis", "cloudflare-workers"]
+inputs:
+  - name: http_request
+    type: object
+    description: Incoming HTTP request object (method, path, headers, body)
+    required: true
+outputs:
+  - name: http_response
+    type: object
+    description: Outgoing HTTP response (status, headers, body)
+  - name: routing_metadata
+    type: object
+    description: Logs about the routing decision, latency, and target service
+behavior:
+  - step: Apply security middleware
+    action: Process CORS headers, validate CSRF tokens for mutating requests, and sanitize input headers/body.
+    file: src/Level1_CentralController/SecurityMiddleware.ts
+  - step: Authenticate and authorize request
+    action: Extract JWT, validate via AuthGateway, and check user roles/permissions against the requested path.
+    file: src/Level1_CentralController/AuthGateway.ts
+  - step: Apply rate limiting
+    action: Use RateLimiter with Redis to check request limits per user/IP/endpoint. Return 429 if exceeded.
+    file: src/Level1_CentralController/RateLimiter.ts
+  - step: Route to Pentagon level or service
+    action: Use APIGateway routing rules. /api/v1/events/* -> Level 2. /api/v1/products/* -> Level 3. /admin/* -> Admin Dashboard app. Static assets -> CDN.
+    file: src/Level1_CentralController/APIGateway.ts
+  - type: mcp_tool_call
+    tool: mcp__monitoring_server__log_request
+    params:
+      path: "{{http_request.path}}"
+      method: "{{http_request.method}}"
+      status_code: "{{http_response.status}}"
+      duration_ms: "{{processing_duration}}"
+  - step: Proxy request and handle response
+    action: Forward the request to the internal service, handle timeouts, and transform the response (e.g., adding standard headers, error formatting).
+    file: src/Level1_CentralController/APIGateway.ts
+test_scenarios:
+  - happy_path: Authenticated request to /api/v1/products is routed to Level 3 Substation and returns product data.
+  - edge_case: Request with expired JWT is rejected with 401 and a clear error message.
+  - error_case: Rate limit exceeded returns a 429 with Retry-After header.
+error_handling:
+  RoutingError: Log the error, return a 502 Bad Gateway response. Trigger an alert to the engineering team.
+  ServiceTimeout: Return a 504 Gateway Timeout. Implement circuit breaker pattern for frequently failing services.
+safety_guidelines: Never expose internal service errors or stack traces to the client. Log all authentication failures for security auditing. Enforce strict request size limits.

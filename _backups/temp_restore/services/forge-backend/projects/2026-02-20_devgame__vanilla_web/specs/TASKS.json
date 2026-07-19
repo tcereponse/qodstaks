@@ -1,0 +1,242 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Project Structure",
+    "status": "pending",
+    "file_ref": "/",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Create Main HTML Entry Point",
+    "status": "pending",
+    "file_ref": "/index.html",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Setup Central Stylesheet",
+    "status": "pending",
+    "file_ref": "/assets/css/main.css",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Create Main Application Controller",
+    "status": "pending",
+    "file_ref": "/assets/js/app.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Setup Production Web Server Config",
+    "status": "pending",
+    "file_ref": "/nginx.conf",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement WebSocket Server",
+    "status": "pending",
+    "file_ref": "/src/modules/websocket/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Setup Notification Services",
+    "status": "pending",
+    "file_ref": "/src/modules/notifications/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Create Event Bus Module",
+    "status": "pending",
+    "file_ref": "/src/modules/events/",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Build Frontend WebSocket Client",
+    "status": "pending",
+    "file_ref": "/assets/js/realtime.js",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Integrate Stripe Payments",
+    "status": "pending",
+    "file_ref": "/src/modules/payments/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Implement R2/S3 Storage",
+    "status": "pending",
+    "file_ref": "/src/modules/storage/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Build Authentication System",
+    "status": "pending",
+    "file_ref": "/src/modules/auth/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Setup Audio Transcription",
+    "status": "pending",
+    "file_ref": "/src/modules/audio/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Create Cron Job Manager",
+    "status": "pending",
+    "file_ref": "/src/modules/cron/",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Develop Admin Panel Logic",
+    "status": "pending",
+    "file_ref": "/src/modules/admin/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T7",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Design Database Schemas",
+    "status": "pending",
+    "file_ref": "/src/database/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Create Data Models",
+    "status": "pending",
+    "file_ref": "/src/models/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Implement Redis Caching",
+    "status": "pending",
+    "file_ref": "/src/cache/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Build File Storage Abstraction",
+    "status": "pending",
+    "file_ref": "/src/storage/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Setup Frontend State Management",
+    "status": "pending",
+    "file_ref": "/assets/js/state.js",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Build Reusable UI Components",
+    "status": "pending",
+    "file_ref": "/components/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Create Page Sections (Hero, About, Info, Contact, Footer)",
+    "status": "pending",
+    "file_ref": "/sections/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Implement CSS Animations",
+    "status": "pending",
+    "file_ref": "/animations/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Develop Mobile-Specific Styles",
+    "status": "pending",
+    "file_ref": "/responsive/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Build Embeddable Widget SDK",
+    "status": "pending",
+    "file_ref": "/widget-sdk/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

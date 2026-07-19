@@ -1,0 +1,59 @@
+name: keyboard_driven_ui_orchestrator
+description: Orchestrates zero-UI navigation with comprehensive keyboard shortcuts, modal management, and focus trapping for accessibility
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility: ["vanilla-js", "web-components", "wcag-2.1", "spa"]
+inputs:
+  - name: key_event
+    type: KeyboardEvent
+    description: Keyboard event from document or specific element
+  - name: current_view
+    type: string
+    description: Current application view/route
+  - name: user_preferences
+    type: object
+    description: User's keyboard shortcut preferences
+outputs:
+  - name: action_executed
+    type: string
+    description: Name of executed action
+  - name: navigation_target
+    type: string
+    optional: true
+    description: Target view/component for navigation
+  - name: focus_element
+    type: HTMLElement
+    optional: true
+    description: Element to receive focus
+behavior:
+  - step: Parse keyboard event
+    action: Extract key combination with modifiers
+  - step: type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "/src/central/keyboard-shortcuts.js"
+  - step: Match against shortcut registry
+    action: Find action for current context and key combo
+  - step: Check if modal is active
+    action: Determine if focus should be trapped in modal
+    file: "/src/central/ui-manager.js"
+  - step: Execute action
+    action: Perform navigation, open modal, or trigger function
+  - step: Manage focus
+    action: Move focus to appropriate element for accessibility
+  - step: Provide auditory feedback
+    action: Play subtle sound for action confirmation
+test_scenarios:
+  - happy_path: Press 'g' then 'a' to open add game modal
+  - happy_path: Press '?' to open keyboard shortcut help
+  - edge_case: Handle conflicting shortcuts in different contexts
+  - error_case: Recover from focus loss in modal dialogs
+error_handling:
+  shortcut_conflict: Log warning and use last registered shortcut
+  focus_error: Fallback to document.body focus with visual indicator
+  context_mismatch: Ignore shortcut and provide user feedback
+safety_guidelines:
+  - Never override browser default shortcuts (Ctrl+R, Ctrl+T, etc.)
+  - Provide visual and auditory feedback for all actions
+  - Maintain focus trapping for accessibility compliance
+  - Allow users to customize or disable shortcuts

@@ -1,0 +1,49 @@
+name: hero_section_component
+description: A pure, self-contained UI component representing the main hero section of the landing page. It declares its own internal state, subscribes to relevant application events, and renders itself based on the current ApplicationState.
+metadata:
+  architecture_level: Level 5 - EndUser (UI Components)
+  complexity: medium
+  critical_path: true
+inputs:
+  - name: application_state
+    type: ApplicationState
+    source: Microgrid StateManager
+    description: Subscribes to specific state slices (theme, activeSection).
+  - name: animation_trigger_events
+    type: CustomEvent
+    source: AnimationEngine (Substation Level) or IntersectionManager
+    description: Events instructing the component to start/stop its internal animations.
+  - name: dom_container
+    type: HTMLElement
+    description: The parent DOM element where the component will render itself.
+outputs:
+  - name: rendered_html
+    action: Inserts HTML
+    target: dom_container
+  - name: component_ready_event
+    type: CustomEvent ('hero:ready')
+  - name: user_interaction_event
+    type: CustomEvent (e.g., 'hero:cta_clicked')
+    description: Dispatched for user actions within the component.
+behavior:
+  - step: 1
+    action: Upon instantiation, receive the dom_container and a reference to the central EventBus.
+  - step: 2
+    action: Subscribe to the 'theme:changed' event to know when to update its visual styling.
+  - step: 3
+    action: Subscribe to the 'animation:trigger' events relevant to its element ID.
+  - step: 4
+    action: Define a render(state) function that generates the component's HTML string based on the input ApplicationState (e.g., adding a 'dark-theme' CSS class).
+  - step: 5
+    action: Attach event listeners to interactive elements (e.g., buttons) within its rendered HTML. These listeners dispatch events to the central EventBus, not handle logic directly.
+  - step: 6
+    action: When an animation trigger event is received, apply the corresponding CSS class or start the defined JavaScript animation.
+  - step: 7
+    action: Dispatch a 'hero:ready' event once rendering and initial setup are complete.
+  - step: 8
+    action: Provide a cleanup method to remove event listeners and animations when the component is destroyed.
+safety_guidelines:
+  - The component must not directly manipulate the DOM outside of its allocated dom_container.
+  - All business logic (e.g., what happens on button click) must be delegated by emitting an event to the Substation layer.
+  - The render function must be idempotent and efficient to avoid unnecessary DOM reflows.
+  - Must be fully functional regardless of the order in which theme or state events are received.

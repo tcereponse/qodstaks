@@ -1,0 +1,93 @@
+name: multi_tenant_auth
+description: JWT-based authentication and authorization system with multi-tenant isolation. Manages user sessions, tenant routing, and permission scoping across admin-dashboard and mobile-app.
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["hono", "jose", "postgresql", "redis", "typescript"]
+inputs:
+  - name: auth_request
+    type: object
+    description: Authentication request with credentials or token
+    required: true
+  - name: tenant_context
+    type: object
+    description: Tenant identification and routing information
+    required: false
+  - name: permission_scope
+    type: array
+    description: Required permissions for the requested action
+    required: false
+    default: []
+outputs:
+  - name: auth_response
+    type: object
+    description: Authentication result with token and user context
+  - name: tenant_isolation
+    type: object
+    description: Tenant-specific data routing configuration
+  - name: audit_log
+    type: object
+    description: Security audit entry for compliance
+behavior:
+  - step: Validate request origin and headers
+    action: Check CORS, rate limits, and request integrity
+    path: src/Level1_CentralController/AuthGuard.ts
+  - step: Authenticate credentials or validate token
+    action: Verify JWT signature or check username/password against database
+    path: src/Level1_CentralController/AuthGuard.ts
+  - step: Resolve tenant context
+    action: Extract tenant ID from token or subdomain and validate access
+    path: src/Level1_CentralController/AuthGuard.ts
+  - step: Check permissions and scope
+    action: Verify user has required permissions for requested action
+    path: src/Level4_Microgrid/Database/schema.ts (permissions table)
+  - step: Generate isolation context
+    action: Create database connection pool and Redis namespace for tenant
+    path: src/Level4_Microgrid/CacheLayer/RedisClient.ts
+  - type: mcp_tool_call
+    tool: mcp__vault__get_tenant_secrets
+    params:
+      path: src/Level1_CentralController/tenant_configs/
+      tenant_id: "{{tenant_id}}"
+  - step: Create audit entry
+    action: Log authentication attempt and result for SOC2 compliance
+    path: src/Level4_Microgrid/Database/schema.ts (audit_log table)
+  - step: Issue tokens and set cookies
+    action: Generate new JWT with proper claims and set HTTP-only cookies
+    path: src/Level1_CentralController/AuthGuard.ts
+test_scenarios:
+  happy_path:
+    - description: Valid login for tenant admin
+      input: { auth_request: { email: "admin@tenant.com", password: "***" }, tenant_context: { tenant_id: "tenant_123" } }
+      expected: JWT token with admin permissions and tenant isolation
+  edge_cases:
+    - description: Cross-tenant access attempt
+      input: { auth_request: { token: "valid_jwt" }, tenant_context: { tenant_id: "different_tenant" } }
+      expected: Access denied with insufficient permissions
+    - description: Token refresh with expired session
+      input: { auth_request: { refresh_token: "expired_refresh" } }
+      expected: New token issued or re-authentication required
+  error_cases:
+    - description: Brute force attack detection
+      input: { auth_request: { email: "user@tenant.com", password: "wrong" } repeated 10x }
+      expected: Account lockout and security alert
+    - description: Malformed JWT token
+      input: { auth_request: { token: "malformed.jwt.token" } }
+      expected: Validation error and token rejection
+error_handling:
+  invalid_credentials:
+    recovery_action: Increment failed attempt counter and delay response
+    fallback: Return generic authentication error
+  tenant_not_found:
+    recovery_action: Log security incident and notify administrators
+    fallback: Redirect to tenant selection or error page
+  permission_denied:
+    recovery_action: Log access attempt and notify security team if suspicious
+    fallback: Return 403 with minimal information
+safety_guidelines:
+  - Never expose detailed error messages to end users
+  - Implement proper password hashing with argon2id
+  - Use HTTP-only, secure cookies for web applications
+  - Rotate signing keys regularly
+  - Validate all token claims before processing
+  - Implement proper session timeout and cleanup
+  - Encrypt sensitive tenant data at rest

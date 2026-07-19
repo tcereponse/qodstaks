@@ -1,0 +1,225 @@
+{
+  "project": "fuite",
+  "generatedAt": "2026-03-02T23:53:14.458Z",
+  "forgeVersion": "2.0.0",
+  "completionPercent": 0,
+  "totalTasks": 36,
+  "completedTasks": 0,
+  "phases": {
+    "phase_1": {
+      "total": 7,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P1-T1",
+          "title": "Initialize Monorepo Structure",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T2",
+          "title": "Configure Core Tooling (TypeScript, ESLint, Prettier)",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T3",
+          "title": "Setup Shared UI Kit Package",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T4",
+          "title": "Setup Shared Utilities Package",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T5",
+          "title": "Setup Canvas Engine Package",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T6",
+          "title": "Setup Widget SDK Package",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T7",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_2": {
+      "total": 7,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P2-T1",
+          "title": "Setup API Gateway Service",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T2",
+          "title": "Setup Notification Service",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T3",
+          "title": "Setup Payment Service",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T4",
+          "title": "Setup Media Service",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T5",
+          "title": "Setup Canvas Service",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T6",
+          "title": "Implement Central Event Bus",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T7",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_3": {
+      "total": 7,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P3-T1",
+          "title": "Initialize Customer Web App (Vite + React)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T2",
+          "title": "Initialize Admin Dashboard App (Vite + React)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T3",
+          "title": "Implement Level 1 Central Controller (Gateway)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T4",
+          "title": "Implement Level 2 Transmission Network",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T5",
+          "title": "Implement Level 3 Substation (Business Logic)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T6",
+          "title": "Integrate UI Kit and Canvas Engine",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T7",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_4": {
+      "total": 7,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P4-T1",
+          "title": "Implement Core Canvas Parser",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T2",
+          "title": "Build NextUI Component Renderer",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T3",
+          "title": "Implement Interaction System (Triggers/Bindings)",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T4",
+          "title": "Create State Management Bindings (Zustand)",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T5",
+          "title": "Develop Canvas Preview Component",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T6",
+          "title": "Integrate Engine with Admin Dashboard",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T7",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_5": {
+      "total": 8,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P5-T1",
+          "title": "Implement Product Catalog & Search",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T2",
+          "title": "Build Shopping Cart & Checkout",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T3",
+          "title": "Integrate Stripe Payment Flow",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T4",
+          "title": "Implement User Authentication & Multi-tenancy",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T5",
+          "title": "Build Admin Analytics Dashboard",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T6",
+          "title": "Add Real-time Notifications",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T7",
+          "title": "Performance & SEO Optimization",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T8",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    }
+  }
+}

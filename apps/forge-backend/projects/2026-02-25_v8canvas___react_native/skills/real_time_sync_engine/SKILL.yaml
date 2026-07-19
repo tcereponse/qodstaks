@@ -1,0 +1,78 @@
+name: real_time_sync_engine
+description: WebSocket-based real-time synchronization engine for live design updates across multiple clients. Manages connection pooling, conflict resolution, and presence tracking.
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["socket.io", "redis", "postgresql", "typescript", "react-native"]
+inputs:
+  - name: design_updates
+    type: object
+    description: Design changes from Canvas editor
+    required: true
+  - name: client_sessions
+    type: array
+    description: Connected client sessions to notify
+    required: true
+  - name: conflict_strategy
+    type: string
+    description: Conflict resolution strategy (last-write-wins, operational-transform)
+    required: false
+    default: "last-write-wins"
+outputs:
+  - name: broadcast_messages
+    type: array
+    description: WebSocket messages sent to clients
+  - name: conflict_resolutions
+    type: array
+    description: Resolved conflicts with applied changes
+  - name: presence_updates
+    type: object
+    description: Updated user presence information
+behavior:
+  - step: Establish WebSocket connections
+    action: Set up Socket.IO server with Redis adapter for scaling
+    path: src/Level2_TransmissionNetwork/WebSocketManager.ts
+  - step: Authenticate and authorize connections
+    action: Validate JWT tokens and check tenant permissions
+    path: src/Level1_CentralController/AuthGuard.ts
+  - step: Receive design updates
+    action: Process incoming design changes from editor
+    path: src/Level2_TransmissionNetwork/LiveSyncEngine.ts
+  - step: Detect and resolve conflicts
+    action: Apply conflict resolution strategy for concurrent edits
+    path: src/Level2_TransmissionNetwork/LiveSyncEngine.ts
+  - step: Broadcast to relevant clients
+    action: Send updates only to clients viewing the same design
+    path: src/Level2_TransmissionNetwork/WebSocketManager.ts
+  - type: mcp_tool_call
+    tool: mcp__redis__pubsub_broadcast
+    params:
+      channel: "design_updates:{{tenant_id}}:{{project_id}}"
+      message: "{{serialized_update}}"
+  - step: Update presence information
+    action: Track which users are online and what they're viewing
+    path: src/Level2_TransmissionNetwork/PresenceTracker.ts
+  - step: Persist to database
+    action: Save final design state to PostgreSQL with versioning
+    path: src/Level4_Microgrid/Database/schema.ts (design_versions table)
+test_scenarios:
+  happy_path:
+    - description: Single user makes design change
+      input: { design_updates: { component: "button", changes: { color: "blue" } }, client_sessions: ["user_1"] }
+      expected: Update broadcasted to user_1 and persisted
+  edge_cases:
+    - description: Two users edit same component simultaneously
+      input: { design_updates: [ {user: "A", change: {color: "red"}}, {user: "B", change: {color: "green"}} ], conflict_strategy: "last-write-wins" }
+      expected: Last write wins, both users see final state
+    - description: User reconnects after network loss
+      input: { client_sessions: ["reconnecting_user"], design_updates: { since: "last_known_version" } }
+      expected: Missed updates sent during reconnection
+  error_cases:
+    - description: Malformed update payload
+      input: { design_updates: { invalid: "payload" } }
+      expected: Validation error, update rejected
+    - description: Broadcast to disconnected client
+      input: { design_updates: {...}, client_sessions: ["disconnected_client"] }
+      expected: Message queued for delivery on reconnect
+error_handling:
+  connection_loss:
+    recovery_action

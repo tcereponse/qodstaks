@@ -1,0 +1,202 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Monorepo & Core Packages",
+    "status": "pending",
+    "file_ref": "/package.json, /apps, /packages",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Setup Convex Project & Define Core Schema",
+    "status": "pending",
+    "file_ref": "/convex/schema.ts",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Configure Shared TypeScript & Build Tools",
+    "status": "pending",
+    "file_ref": "/packages/types, /tsconfig.json, /turbo.json",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Implement Central Gateway Service (Level 1)",
+    "status": "pending",
+    "file_ref": "/services/gateway",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Build Transmission Event Service (Level 2)",
+    "status": "pending",
+    "file_ref": "/services/transmission",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Implement Substation Logic Service (Level 3)",
+    "status": "pending",
+    "file_ref": "/services/substation",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Build Microgrid Data Service (Level 4)",
+    "status": "pending",
+    "file_ref": "/services/microgrid",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Create Shared UI Component Library",
+    "status": "pending",
+    "file_ref": "/packages/ui",
+    "estimated_hours": 12
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Develop Widget Core SDK & Bubble",
+    "status": "pending",
+    "file_ref": "/apps/widget",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Implement Widget Context Collector (Level 5)",
+    "status": "pending",
+    "file_ref": "/apps/widget/components/ContextCollector",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Build Admin Dashboard Shell & Layout",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Implement Admin Real-time Conversation Monitor",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/components/ConversationMonitor",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Integrate AI Pipeline & Response Logic",
+    "status": "pending",
+    "file_ref": "/services/substation/aiPipeline.ts",
+    "estimated_hours": 12
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Implement Human Fallback & Notification System",
+    "status": "pending",
+    "file_ref": "/services/substation/conversationOrchestrator.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Build Audio Recording & Processing Flow",
+    "status": "pending",
+    "file_ref": "/apps/widget/components/AudioRecorder, /services/substation/audioProcessor.ts",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Create Memory Management System",
+    "status": "pending",
+    "file_ref": "/services/substation/memoryManager.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Implement Website Configuration UI in Admin",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/pages/website-config",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Add Authentication & API Key Management",
+    "status": "pending",
+    "file_ref": "/services/gateway/authManager.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Configure Scheduled Jobs (Memory, Webhooks)",
+    "status": "pending",
+    "file_ref": "/convex/scheduledJobs",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Perform Security Hardening & Final Testing",
+    "status": "pending",
+    "file_ref": "/services/gateway/securityFilter.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

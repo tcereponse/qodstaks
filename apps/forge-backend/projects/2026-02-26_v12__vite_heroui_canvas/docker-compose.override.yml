@@ -1,0 +1,114 @@
+{
+  "version": "3.8",
+  "services": {
+    "app": {
+      "build": {
+        "context": ".",
+        "target": "development"
+      },
+      "ports": [
+        "${APP_PORT:-3000}:3000",
+        "9229:9229"
+      ],
+      "environment": [
+        "NODE_ENV=development",
+        "DATABASE_URL=${DATABASE_URL}",
+        "REDIS_URL=${REDIS_URL}",
+        "JWT_SECRET=${JWT_SECRET:-dev-secret-change-in-production}",
+        "STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}",
+        "CLOUDFLARE_R2_ACCESS_KEY=${CLOUDFLARE_R2_ACCESS_KEY}",
+        "CLOUDFLARE_R2_SECRET_KEY=${CLOUDFLARE_R2_SECRET_KEY}",
+        "CLOUDFLARE_R2_BUCKET=${CLOUDFLARE_R2_BUCKET}",
+        "CLOUDFLARE_R2_ENDPOINT=${CLOUDFLARE_R2_ENDPOINT}",
+        "TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}",
+        "DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL}",
+        "EXPO_ACCESS_TOKEN=${EXPO_ACCESS_TOKEN}"
+      ],
+      "volumes": [
+        "./src:/app/src",
+        "./public:/app/public",
+        "./package.json:/app/package.json",
+        "./tsconfig.json:/app/tsconfig.json",
+        "./vite.config.ts:/app/vite.config.ts",
+        "./index.html:/app/index.html"
+      ],
+      "command": "npm run dev",
+      "depends_on": {
+        "postgres": {
+          "condition": "service_healthy"
+        },
+        "redis": {
+          "condition": "service_healthy"
+        }
+      },
+      "networks": [
+        "anti-aveugle-network"
+      ],
+      "restart": "unless-stopped"
+    },
+    "postgres": {
+      "ports": [
+        "${DB_PORT:-5432}:5432"
+      ],
+      "environment": [
+        "POSTGRES_USER=${DB_USER:-dev_user}",
+        "POSTGRES_PASSWORD=${DB_PASSWORD:-dev_password}",
+        "POSTGRES_DB=${DB_NAME:-anti_aveugle_dev}"
+      ],
+      "volumes": [
+        "postgres_data:/var/lib/postgresql/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U ${DB_USER:-dev_user}"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 5
+      },
+      "networks": [
+        "anti-aveugle-network"
+      ]
+    },
+    "redis": {
+      "ports": [
+        "${REDIS_PORT:-6379}:6379"
+      ],
+      "command": [
+        "redis-server",
+        "--appendonly",
+        "yes"
+      ],
+      "volumes": [
+        "redis_data:/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ],
+        "interval": "10s",
+        "timeout": "5s",
+        "retries": 5
+      },
+      "networks": [
+        "anti-aveugle-network"
+      ]
+    }
+  },
+  "volumes": {
+    "postgres_data": {
+      "driver": "local"
+    },
+    "redis_data": {
+      "driver": "local"
+    }
+  },
+  "networks": {
+    "anti-aveugle-network": {
+      "driver": "bridge"
+    }
+  }
+}

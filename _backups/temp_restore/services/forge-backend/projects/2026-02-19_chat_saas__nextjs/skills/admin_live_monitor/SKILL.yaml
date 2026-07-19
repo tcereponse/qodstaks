@@ -1,0 +1,55 @@
+name: admin_live_monitor
+description: Provides real-time monitoring and intervention capabilities for human agents within the admin dashboard.
+version: "1.0.0"
+last_tested: "2026-02-19"
+compatibility:
+  - convex
+  - react
+  - tanstack-query
+inputs:
+  - name: subscription_query
+    type: query
+    description: A live Convex query for active conversations and messages.
+  - name: user_action
+    type: event
+    description: Agent actions like joining a conversation, sending a message, or escalating.
+outputs:
+  - name: ui_state_update
+    type: object
+    description: Updates to the React state for the dashboard UI.
+  - name: agent_intervention
+    type: object
+    description: A message or action taken by an agent, sent back to the Transmission layer.
+behavior:
+  - step: Subscribe to real-time data.
+    action: Establish live queries to Convex for conversations, messages, and notifications.
+    details: Use `useQuery` from `convex/react` in `apps/admin-dashboard/src/components/LiveConversationView.tsx`.
+  - step: Filter and organize view.
+    action: Allow agent to filter conversations by website, status (AI, Human, Waiting), or keyword.
+    details: State managed via TanStack Query and local React state.
+  - step: Render conversation thread.
+    action: Display messages, context data, and user metadata in a chronological view.
+    details: Component `apps/admin-dashboard/src/components/ConversationThread.tsx`.
+  - step: Enable agent response.
+    action: Provide a rich text input for the agent to type a response, which is sent via the standard message pipeline.
+    details: On submit, calls `convex/messages.ts` `sendMessage` with `senderType: 'agent'`.
+  - step: Handle AI takeover or closure.
+    action: Provide buttons to 'Return to AI' (if issue resolved) or 'Close Conversation'.
+    details: Calls `convex/conversations.ts` `updateConversationStatus` mutation.
+  - step: Push notifications for new escalations.
+    action: Use browser notifications or in-app alerts when a conversation is escalated.
+    details: Listens to `convex/notifications.ts` `getNotificationsForUser` live query.
+test_scenarios:
+  - happy_path: Agent sees escalated conversation, responds, and returns it to AI.
+  - edge_case: Multiple agents try to join the same conversation, implement a simple lock (e.g., 'claimedBy' field).
+  - edge_case: High volume of conversations, UI implements virtual scrolling for performance.
+  - error_case: Real-time connection drops, UI shows 'reconnecting' and queues agent actions.
+error_handling:
+  realtime_connection_loss:
+    recovery_action: Show offline banner, queue outgoing messages in localStorage, attempt to reconnect with exponential backoff.
+  send_message_failure:
+    recovery_action: Display error to agent, keep message in draft state for retry.
+safety_guidelines:
+  - Implement role-based access control (RBAC). Only users with 'agent' or 'admin' roles can access the live monitor.
+  - All agent actions must be audited and logged for accountability.
+  - Mask sensitive user data (e.g., partial email, hashed ID) in the UI by default, with a 'reveal' action for agents.

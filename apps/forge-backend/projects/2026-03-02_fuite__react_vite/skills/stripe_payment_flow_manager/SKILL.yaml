@@ -1,0 +1,68 @@
+name: stripe_payment_flow_manager
+description: Orchestrates the complete e-commerce payment lifecycle within the Substation (Level 3), handling Stripe Checkout session creation, webhook verification, and order status synchronization.
+metadata:
+  category: ecommerce
+  complexity: high
+  domain: payments
+version: "1.0.0"
+last_tested: "2026-03-02"
+compatibility:
+  - node
+  - stripe
+  - prisma
+inputs:
+  - name: checkout_request
+    type: object
+    description: Contains cart items, customer ID, shipping address, and success/cancel URLs.
+  - name: stripe_webhook_event
+    type: object
+    description: Raw Stripe webhook event (checkout.session.completed, payment_intent.succeeded, etc.).
+outputs:
+  - name: stripe_checkout_session
+    type: object
+    description: The created Stripe Session object with URL for client redirection.
+  - name: updated_order
+    type: object
+    description: The Prisma Order model updated with payment status and Stripe IDs.
+  - name: inventory_adjustment_result
+    type: object
+    description: Confirmation of stock level updates for purchased items.
+behavior:
+  - step: Validate cart contents, calculate totals, and ensure inventory is available.
+    file: src/Level3_Substation/features/payments/PaymentService.ts
+  - step: Create or retrieve a Stripe Customer ID for the user.
+    file: src/Level3_Substation/features/payments/stripe/StripeCustomerService.ts
+  - step: Create a Stripe Checkout Session with line items, shipping options, and metadata linking to the internal order ID.
+    file: src/Level3_Substation/features/payments/stripe/CheckoutSessionService.ts
+  - step: Persist the pending order in the database with status 'awaiting_payment'.
+    file: src/Level3_Substation/features/orders/OrderService.ts
+  - step: (Webhook) Verify Stripe signature to ensure event authenticity.
+    file: src/Level3_Substation/features/payments/stripe/WebhookHandler.ts
+  - step: (Webhook) Update order status, record transaction ID, and trigger inventory reduction and confirmation email.
+    file: src/Level3_Substation/features/payments/PaymentService.ts
+  - type: mcp_tool_call
+    tool: mcp__payments__create_session
+    params:
+      provider: "stripe"
+      line_items: "{formatted_line_items}"
+      success_url: "{env.CLIENT_URL}/order/success"
+test_scenarios:
+  happy_path:
+    - User completes checkout, webhook confirms payment, order is fulfilled, inventory updated.
+  edge_cases:
+    - User cancels checkout session; order status is updated to 'cancelled'.
+    - Webhook is received out of order; system is idempotent and handles duplicate events.
+  error_cases:
+    - Insufficient inventory at payment confirmation; trigger refund and notify customer/support.
+    - Stripe webhook signature verification fails; event is logged and ignored.
+error_handling:
+  payment_declined:
+    recovery_action: Update order to 'payment_failed', notify user to try a different method.
+  inventory_conflict:
+    recovery_action: Initiate refund via Stripe, set order to 'refunded_inventory', alert admin.
+  webhook_processing_error:
+    recovery_action: Log error with full event details, retry processing via a dead-letter queue.
+safety_guidelines:
+  - Never expose Stripe secret keys in client-side code or logs.
+  - Always use Prisma transactions when updating order status and inventory simultaneously.
+  - Validate all webhook events using Stripe's signing secrets to prevent forged events.

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize project structure and install dependencies",
+    "status": "pending",
+    "file_ref": "/package.json",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Configure Vite and TypeScript",
+    "status": "pending",
+    "file_ref": "/vite.config.ts, /tsconfig.json",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Set up Tailwind CSS with dark theme configuration",
+    "status": "pending",
+    "file_ref": "/tailwind.config.js, /src/index.css",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Create application entry point",
+    "status": "pending",
+    "file_ref": "/src/main.tsx",
+    "estimated_hours": 0.5
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Create root App component",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/App.tsx",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement InteractionProvider context",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/InteractionProvider.tsx",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Create WelcomeCanvas component shell",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/components/WelcomeCanvas.tsx",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Build HeroUI layout with GlassCard",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/App.tsx",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Integrate PrimaryButton components",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/App.tsx",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Apply global styles and glassmorphism",
+    "status": "pending",
+    "file_ref": "/src/index.css",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Implement Canvas rendering engine",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/components/WelcomeCanvas.tsx",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Create Tiger Road Colore visual elements",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/components/canvasElements.ts",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Add animation loop and frame management",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/components/WelcomeCanvas.tsx",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Implement hover interaction bindings",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/components/WelcomeCanvas.tsx",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Add click interaction bindings",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/components/WelcomeCanvas.tsx",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Optimize Canvas performance and memory cleanup",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/components/WelcomeCanvas.tsx",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Ensure sub-100ms interaction latency",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/InteractionProvider.tsx",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Test responsive layout across viewports",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/App.tsx",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Verify cross-browser compatibility",
+    "status": "pending",
+    "file_ref": "/src/main.tsx",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Add loading states and error boundaries",
+    "status": "pending",
+    "file_ref": "/src/Level5_EndUser/App.tsx",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Create INTERFACE_CONTRACTS documentation",
+    "status": "pending",
+    "file_ref": "/.tiger/LLMDOC/INTERFACE_CONTRACTS.md",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Create UI_ATOMIC_CATALOG documentation",
+    "status": "pending",
+    "file_ref": "/.tiger/LLMDOC/UI_ATOMIC_CATALOG.md",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Write component usage examples",
+    "status": "pending",
+    "file_ref": "/.tiger/LLMDOC/USAGE_EXAMPLES.md",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Final testing and quality assurance",
+    "status": "pending",
+    "file_ref": "/package.json",
+    "estimated_hours": 1.5
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

@@ -1,0 +1,70 @@
+name: memory_manager
+description: Creates, retrieves, and manages 'memories' - training data derived from human agent responses for continuous AI improvement.
+version: "1.0.0"
+last_tested: "2026-02-19"
+compatibility:
+  - convex
+  - typescript
+inputs:
+  - name: human_agent_response
+    type: object
+    description: A message sent by a human agent via the admin dashboard.
+    structure:
+      conversationId: string
+      text: string
+      messageId: string
+      agentId: string
+  - name: conversation_context
+    type: object
+    description: The full conversation context leading up to the human response.
+    structure:
+      messages: array
+      websiteId: string
+      userMetadata: object
+outputs:
+  - name: stored_memory
+    type: object
+    description: A vector-embedded memory stored in the database.
+    structure:
+      id: string
+      websiteId: string
+      input: string
+      output: string
+      embedding: array
+      createdAt: number
+  - name: memory_retrieval_result
+    type: array
+    description: Relevant memories for a given query.
+behavior:
+  - step: Trigger on human response.
+    action: Listen for new messages where `senderType` is 'agent'.
+    details: Convex mutation `convex/messages.ts` `sendMessage` triggers this process.
+  - step: Create memory candidate.
+    action: Package the last user message(s) as 'input' and the human response as 'output'.
+    details: Logic in `convex/memories.ts` `createMemoryFromMessage`.
+  - step: Generate embedding for retrieval.
+    action: Create a vector embedding for the memory 'input' text.
+    details: Use `mcp__openai__embeddings.create` with model `text-embedding-3-small`.
+  - step: Store memory in vector-aware storage.
+    action: Insert memory with embedding into Convex table.
+    details: Convex mutation `convex/memories.ts` `insertMemory`.
+  - step: Retrieve relevant memories for AI context.
+    action: When AI processes a new user message, find top-k similar past memories.
+    details: Use convex query with vector similarity search (if supported) or approximate via `convex/memories.ts` `getSimilarMemories`.
+  - step: Schedule memory consolidation.
+    action: Periodic job to deduplicate and clean up low-quality memories.
+    details: Scheduled function in `convex/scheduled.ts` `consolidateMemories`.
+test_scenarios:
+  - happy_path: Human response creates a memory, which is later retrieved for a similar user query.
+  - edge_case: Human response is a one-word answer ('Yes'), memory is created but tagged as low-information.
+  - edge_case: Duplicate memory candidate detected, old memory is updated instead of creating a new one.
+  - error_case: Embedding API fails, memory is stored without embedding for later batch processing.
+error_handling:
+  embedding_generation_failure:
+    recovery_action: Store memory with a `null` embedding and add to a queue for retry in the next scheduled job.
+  memory_storage_failure:
+    recovery_action: Log error and send alert to system admin. The conversation continues without memory enhancement.
+safety_guidelines:
+  - Memories must be scoped to their source `websiteId`. Never leak data between different SaaS customers.
+  - Implement an admin interface (`apps/admin-dashboard`) to view and delete specific memories for compliance.
+  - All memory data is encrypted at rest.

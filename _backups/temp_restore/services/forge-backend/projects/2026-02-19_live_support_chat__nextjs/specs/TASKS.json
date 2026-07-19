@@ -1,0 +1,242 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Next.js project with TypeScript and Tailwind",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Set up Convex project and database schema",
+    "status": "pending",
+    "file_ref": "/convex",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Configure authentication with NextAuth.js",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/auth",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Create base UI components library",
+    "status": "pending",
+    "file_ref": "/packages/ui",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Set up development environment and tooling",
+    "status": "pending",
+    "file_ref": "/package.json, /docker-compose.yml",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement real-time messaging engine with Convex",
+    "status": "pending",
+    "file_ref": "/convex/chat",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Build embeddable chat widget (React component)",
+    "status": "pending",
+    "file_ref": "/packages/widget",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Create API gateway for widget communication",
+    "status": "pending",
+    "file_ref": "/apps/api-gateway",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Set up file storage for audio/screenshots (R2/S3)",
+    "status": "pending",
+    "file_ref": "/convex/storage",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Implement multi-tenant data isolation",
+    "status": "pending",
+    "file_ref": "/convex/schema.ts",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T6",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Integrate AI provider (Claude/OpenAI)",
+    "status": "pending",
+    "file_ref": "/convex/ai",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Build AI orchestrator with conversation routing",
+    "status": "pending",
+    "file_ref": "/convex/orchestrator",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Implement memory system for training data",
+    "status": "pending",
+    "file_ref": "/convex/memory",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Set up vector store for semantic search",
+    "status": "pending",
+    "file_ref": "/convex/vector",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Create human fallback handoff logic",
+    "status": "pending",
+    "file_ref": "/convex/handoff",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T6",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Build admin dashboard layout and navigation",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Create live conversation monitoring interface",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/conversations",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Implement website/client management",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/websites",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Build AI settings configuration panel",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/settings",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Add real-time notification system",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/components/notifications",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Implement audio message recording/transcription",
+    "status": "pending",
+    "file_ref": "/packages/widget/audio",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Add context capture (URL, screenshots, events)",
+    "status": "pending",
+    "file_ref": "/packages/widget/context",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Set up scheduled jobs (cleanup, processing)",
+    "status": "pending",
+    "file_ref": "/convex/cron",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Integrate billing with Stripe",
+    "status": "pending",
+    "file_ref": "/convex/billing",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Implement performance monitoring and analytics",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/analytics",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

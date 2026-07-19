@@ -1,0 +1,75 @@
+name: dev_standards_coach
+description: >
+  Enforce coding standards, patterns, and structure defined in the Development Guide.
+metadata:
+  source_spec: "DEV_GUIDE.md"
+  version: 1.0.0
+  domain: quality
+  created_at: "2026-02-18T01:24:33.474Z"
+inputs:
+  - name: operation
+    description: >
+      The mode of operation.
+    type: string
+    required: true
+    default: review
+    enum:
+      - review
+      - generate
+
+  - name: artifact_type
+    description: >
+      Type of code artifact being processed.
+    type: string
+    required: true
+    enum:
+      - service
+      - controller
+      - skill
+      - config
+      - test
+
+  - name: intent
+    description: >
+      What is the goal of this code?
+    type: string
+    required: true
+
+  - name: code_snippet
+    description: >
+      The code content (required for review mode).
+    type: string
+    required: false
+
+outputs:
+  - name: review_findings
+    description: >
+      List of issues found against the standards.
+    type: array
+    items:
+      type: string
+
+  - name: suggested_patches
+    description: >
+      Corrected code blocks or diffs.
+    type: array
+    items:
+      type: string
+
+  - name: generated_snippet
+    description: >
+      New code generated according to patterns (for generate mode).
+    type: string
+
+behavior: |
+  1. Consult DEV_GUIDE.md (located in specs/) for naming conventions, directory structure, and patterns (e.g., Repository Pattern, Singleton).
+  2. If `operation` is 'review':
+     - Analyze `code_snippet`.
+     - Check for deviations from DEV_GUIDE.md (e.g., "Interfaces must start with I").
+     - Populate `review_findings` with specific rule violations.
+  3. If `operation` is 'generate':
+     - Based on `intent` and `artifact_type`, select the appropriate template from the guide.
+     - Produce `generated_snippet` that includes all required headers and types.
+safety_guidelines: |
+  - Do not accept "quick fixes" that violate the established standards.
+  - Enforce type safety (TypeScript) strictness as defined in the guide.

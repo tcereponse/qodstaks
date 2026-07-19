@@ -1,0 +1,48 @@
+name: Memory System Trainer
+version: 1.0.0
+description: Level 3 Substation module responsible for the 'Auto-training AI' feature. Processes completed human-agent interactions to improve future AI responses.
+metadata:
+  author: AI Systems Team
+  architecture_level: 3
+  primary_technology: TypeScript, Convex Scheduler, Vector DB (optional)
+inputs:
+  - name: training_data_batch
+    type: array
+    description: A collection of training_data objects from the AI Pipeline, each containing a user query and the definitive human agent's response.
+    required: true
+  - name: website_identity
+    type: object
+    description: The websiteId and associated AI instructions/context for which the memory is being trained.
+    required: true
+outputs:
+  - name: updated_embeddings
+    type: object
+    description: Confirmation of new or updated vector embeddings stored in the VectorStore.
+  - name: refined_instructions
+    type: object
+    description: Updated or refined AI instructions for the specific website, based on learned patterns.
+  - name: processing_log
+    type: array
+    description: Log of processed items, successes, and failures for the batch.
+behavior:
+  - step: 1
+    action: Receive a batch of training_data from a scheduled Convex cron job or a real-time trigger.
+  - step: 2
+    action: For each item, clean and normalize the text (query and response).
+  - step: 3
+    action: Generate a vector embedding for the query-response pair using a local model or a dedicated embedding API.
+    condition: VectorStore is enabled.
+  - step: 4
+    action: Store the embedding in the VectorStore, indexed by websiteId and topic clusters.
+    condition: VectorStore is enabled.
+  - step: 5
+    action: Analyze the batch for common patterns, new information, or corrections to existing AI knowledge.
+  - step: 6
+    action: Optionally, generate a summary or propose updates to the website's aiInstructions in the database.
+  - step: 7
+    action: Output processing results and log the activity.
+safety_guidelines:
+  - This process must run in an isolated, server-side environment. No client-side execution.
+  - Training data must be anonymized before processing to remove any user identifiers.
+  - Implement data retention policies; automatically purge training data older than the configured period (e.g., 30 days).
+  - Changes to live AI instructions (refined_instructions) should require a review or approval step for critical updates.

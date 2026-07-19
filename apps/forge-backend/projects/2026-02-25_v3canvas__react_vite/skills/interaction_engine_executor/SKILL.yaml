@@ -1,0 +1,87 @@
+name: interaction_engine_executor
+description: Executes Canvas interaction triggers and bindings within the React application context. Implements Pentagon 2.0 Substation layer for business logic execution of user interactions.
+metadata:
+  category: substation
+  complexity: high
+  requires: [zustand, react-router, axios]
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["zustand@^4.0.0", "react-router@^6.0.0", "axios@^1.0.0"]
+inputs:
+  - name: interaction_event
+    type: InteractionEvent
+    description: Canvas interaction event with trigger, binding, and target
+    required: true
+  - name: component_context
+    type: ComponentContext
+    description: React component context including props, state, and route info
+    required: true
+  - name: global_state
+    type: AppState
+    description: Global Zustand store state
+    required: false
+outputs:
+  - name: execution_result
+    type: InteractionResult
+    description: Result of interaction execution with success/failure status
+  - name: state_updates
+    type: StateUpdate[]
+    description: Any state changes resulting from the interaction
+  - name: side_effects
+    type: SideEffect[]
+    description: Navigation, API calls, or other side effects triggered
+behavior:
+  - step: Validate interaction event structure
+    description: Ensure interaction follows Canvas interaction interface
+    implementation: src/substation/interaction-engine/validators/interaction-validator.ts
+  - step: Route to appropriate binding handler
+    description: Dispatch to handler based on binding type (navigate, updateStore, etc.)
+    implementation: src/substation/interaction-engine/handlers/binding-router.ts
+  - step: Execute navigation bindings
+    description: Handle navigate bindings using React Router
+    implementation: src/substation/interaction-engine/handlers/navigation-handler.ts
+  - step: Execute state update bindings
+    description: Handle updateStore bindings using Zustand
+    implementation: src/substation/interaction-engine/handlers/state-handler.ts
+  - step: Execute API call bindings
+    description: Handle callApi bindings with axios and error handling
+    implementation: src/substation/interaction-engine/handlers/api-handler.ts
+  - step: Execute URL opening bindings
+    description: Handle openUrl bindings with security validation
+    implementation: src/substation/interaction-engine/handlers/url-handler.ts
+  - step: Log interaction execution
+    description: Record interaction to database for analytics
+    type: mcp_tool_call
+    tool: mcp__prisma__create
+    params:
+      path: src/microgrid/canvas-store/interaction-log.prisma
+      data:
+        table: interaction_logs
+        values:
+          canvas_id: "{{canvas_id}}"
+          trigger_type: "{{trigger_type}}"
+          binding_type: "{{binding_type}}"
+          target: "{{target}}"
+          success: "{{success}}"
+test_scenarios:
+  - scenario: Happy path - navigate binding execution
+    input: {interaction_event: {trigger: "onClick", binding: "navigate", target: "/dashboard"}}
+    expected_output: Navigation to /dashboard route, success result
+  - scenario: Edge case - API binding with network error
+    input: {interaction_event: {trigger: "onSubmit", binding: "callApi", target: "https://api.example.com/data", payload: {data: "test"}}}
+    expected_output: Error result with retry mechanism, logged failure
+  - scenario: Error case - invalid binding type
+    input: {interaction_event: {trigger: "onClick", binding: "invalidBinding", target: "test"}}
+    expected_output: Validation error, fallback to no-op handler
+error_handling:
+  navigation_error:
+    recovery_action: Fallback to history.push with error notification
+  api_error:
+    recovery_action: Implement exponential backoff retry, show user-friendly error
+  state_update_error:
+    recovery_action: Rollback to previous state, log error for debugging
+safety_guidelines:
+  - Validate all URLs before opening to prevent phishing
+  - Implement rate limiting for API call bindings
+  - Sanitize payload data in state updates
+  - Use React.StrictMode for development interaction testing

@@ -1,0 +1,22 @@
+{
+  "package.json": {
+    "name": "hello-tiger-road",
+    "version": "1.0.0",
+    "description": "Production landing page with Pentagon Architecture",
+    "scripts": {
+      "dev": "npx serve .",
+      "lint": "npx htmlhint index.html && npx stylelint src/styles/*.css",
+      "audit": "npx lighthouse http://localhost:3000 --view"
+    },
+    "devDependencies": {
+      "serve": "^14.0.0",
+      "htmlhint": "^1.0.0",
+      "stylelint": "^15.0.0",
+      "lighthouse": "^11.0.0"
+    }
+  },
+  ".gitignore": "node_modules/\n.DS_Store\n*.log\n.env\n*.tmp\n",
+  "README.md": "# Hello Tiger Road\n\nProduction landing page implementing Pentagon Architecture.\n\n## Architecture\n- **Level 1:** Central Controller (HTML entry points)\n- **Level 2:** Transmission Network (Event management)\n- **Level 3:** Substation (Business logic)\n- **Level 4:** Microgrid (Data layer)\n- **Level 5:** EndUser (UI components)\n\n## Quick Start\n```bash\nnpm run dev\n```",
+  "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Hello Tiger Road | Antigravity Studio</title>\n  <link rel=\"stylesheet\" href=\"src/styles/main.css\">\n  <link rel=\"manifest\" href=\"manifest.json\">\n</head>\n<body>\n  <script type=\"module\" src=\"src/transmission/EventBus.js\"></script>\n  <script type=\"module\" src=\"src/substation/ThemeManager.js\"></script>\n  <script type=\"module\" src=\"src/enduser/HeroSection.js\"></script>\n</body>\n</html>",
+  "manifest.json": "{\n  \"name\": \"Hello Tiger Road\",\n  \"short_name\": \"TigerRoad\",\n  \"start_url\": \"./\",\n  \"display\": \"standalone\",\n  \"background_color\": \"#ffffff\",\n  \"theme_color\": \"#000000\"\n}"
+}

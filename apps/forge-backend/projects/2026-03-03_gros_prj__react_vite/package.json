@@ -1,0 +1,28 @@
+{
+  "name": "luxe-store-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Premium e-commerce platform with Canvas-to-Code engine",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "dev:frontend": "pnpm --filter luxe-store-frontend dev",
+    "dev:gateway": "pnpm --filter api-gateway dev",
+    "dev:ws": "pnpm --filter websocket-manager dev",
+    "dev:payment": "pnpm --filter payment-service dev",
+    "dev:audio": "pnpm --filter audio-transcriber dev",
+    "dev:notify": "pnpm --filter notification-hub dev"
+  },
+  "devDependencies": {
+    "turbo": "^1.13.0",
+    "typescript": "^5.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

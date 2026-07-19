@@ -1,0 +1,24 @@
+{
+  "name": "qod",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "mobile",
+    "gateway",
+    "services/*",
+    "skills/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:gateway\" \"npm run dev:mobile\"",
+    "dev:gateway": "cd gateway && npm run dev",
+    "dev:mobile": "cd mobile && npm start",
+    "setup": "npm install && cd gateway && npm install && npm run db:init && npm run generate-token && cd ../mobile && npm install",
+    "start": "npm run dev:gateway",
+    "start:remote": "npm run dev:gateway -- --remote"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "concurrently": "^8.0.0"
+  }
+}

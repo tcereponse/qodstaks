@@ -1,0 +1,210 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize Monorepo Structure",
+    "status": "pending",
+    "file_ref": "/package.json, /apps/, /packages/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Setup Core Shared Types",
+    "status": "pending",
+    "file_ref": "/packages/shared-types/",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Setup UI Component Library",
+    "status": "pending",
+    "file_ref": "/packages/ui/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Setup Canvas Engine Core",
+    "status": "pending",
+    "file_ref": "/packages/canvas-engine/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Setup Widget SDK Foundation",
+    "status": "pending",
+    "file_ref": "/packages/widget-sdk/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement Central Controller (Level 1)",
+    "status": "pending",
+    "file_ref": "/services/central-controller/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Implement Transmission Network (Level 2)",
+    "status": "pending",
+    "file_ref": "/services/transmission-network/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Implement Substation Business Logic (Level 3)",
+    "status": "pending",
+    "file_ref": "/services/substation/",
+    "estimated_hours": 12
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Implement Industrial Supply Data Layer (Level 4)",
+    "status": "pending",
+    "file_ref": "/services/industrial-supply/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Setup Web App (React/Vite)",
+    "status": "pending",
+    "file_ref": "/apps/web/",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Integrate Canvas Engine into Web App",
+    "status": "pending",
+    "file_ref": "/apps/web/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Implement Core E-Commerce Pages (Home, Catalog, Product)",
+    "status": "pending",
+    "file_ref": "/apps/web/src/pages/",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Implement User & Cart Functionality",
+    "status": "pending",
+    "file_ref": "/apps/web/src/features/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Setup Admin Dashboard App",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Implement Admin Authentication & RBAC",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/src/features/auth/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Build Product & Inventory Management UI",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/src/features/products/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Build Order & User Management UI",
+    "status": "pending",
+    "file_ref": "/apps/admin-dashboard/src/features/orders/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Integrate Payment Processing (Stripe)",
+    "status": "pending",
+    "file_ref": "/services/substation/src/features/payments/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Implement Real-time Features (Chat, Updates)",
+    "status": "pending",
+    "file_ref": "/services/transmission-network/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Configure Media Processing & Storage",
+    "status": "pending",
+    "file_ref": "/services/substation/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Setup Monitoring & Deployment Config",
+    "status": "pending",
+    "file_ref": "/monitoring/, /deploy/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 1
+  }
+]

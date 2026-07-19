@@ -1,0 +1,15 @@
+[project]
+name = "qodstaks-data-streamlit"
+version = "0.1.0"
+description = "Qodstaks Data & AI Streamlit Template"
+dependencies = [
+    "streamlit>=1.35.0",
+    "pandas>=2.0.0",
+    "plotly>=5.20.0",
+    "openai>=1.30.0",
+    "langchain>=0.2.0",
+    "python-dotenv>=1.0.1"
+]
+
+[tool.pnpm]
+# Intégration optionnelle si géré dans un monorepo global

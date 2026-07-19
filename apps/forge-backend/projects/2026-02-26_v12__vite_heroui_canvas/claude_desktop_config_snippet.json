@@ -1,0 +1,50 @@
+{
+  "mcpServers": {
+    "anti_aveugle_filesystem": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "/path/to/anti-aveugle-project"
+      ],
+      "env": {}
+    },
+    "anti_aveugle_db": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-postgres"
+      ],
+      "env": {
+        "POSTGRES_CONNECTION_STRING": "postgresql://user:pass@localhost:5432/anti_aveugle_db"
+      }
+    },
+    "anti_aveugle_canvas": {
+      "command": "node",
+      "args": [
+        "/path/to/anti-aveugle-project/mcp-servers/canvas-engine-server.js"
+      ],
+      "env": {
+        "CANVAS_API_KEY": "your_canvas_api_key_here",
+        "NODE_ENV": "development"
+      }
+    },
+    "anti_aveugle_notifications": {
+      "command": "node",
+      "args": [
+        "/path/to/anti-aveugle-project/mcp-servers/notification-server.js"
+      ],
+      "env": {
+        "TELEGRAM_BOT_TOKEN": "your_telegram_token_here",
+        "DISCORD_WEBHOOK_URL": "your_discord_webhook_here"
+      }
+    },
+    "anti_aveugle_search": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-web-search"
+      ],
+      "env": {
+        "BING_SEARCH_API_KEY": "your_bing_search_key_here"
+      }
+    }
+  }
+}

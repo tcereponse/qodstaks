@@ -1,0 +1,19 @@
+{
+    "name": "@qodstaks/template-enterprise-pentagon",
+    "private": true,
+    "version": "1.0.0",
+    "scripts": {
+        "dev": "turbo dev",
+        "build": "turbo build",
+        "lint": "turbo lint",
+        "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+        "clean": "powershell -Command \"Get-ChildItem -Path . -Filter node_modules -Recurse | Remove-Item -Recurse -Force; pnpm store prune\""
+    },
+    "devDependencies": {
+        "typescript": "^5.6.0",
+        "eslint": "^9.0.0",
+        "prettier": "^3.2.0",
+        "turbo": "^2.0.0"
+    },
+    "packageManager": "pnpm@9.0.0"
+}

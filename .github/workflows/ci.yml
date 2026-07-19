@@ -1,0 +1,25 @@
+﻿name: Qodstaks CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build shared
+        working-directory: packages/shared
+        run: npm ci && npm run build
+      - name: Build forge-backend
+        working-directory: services/forge-backend
+        run: npm ci && npm run build
+      - name: Build forge-ui
+        working-directory: apps/forge-ui
+        run: npm ci && npm run build

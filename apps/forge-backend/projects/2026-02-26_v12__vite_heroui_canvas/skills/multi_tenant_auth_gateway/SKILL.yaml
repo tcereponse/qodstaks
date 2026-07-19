@@ -1,0 +1,74 @@
+name: multi_tenant_auth_gateway
+description: Pentagon Level 1 authentication gateway with JWT validation, multi-tenant isolation, role-based permissions, and organization/team management
+version: "1.0.0"
+last_tested: "2026-02-26"
+compatibility: ["JWT", "React 18+", "TypeScript 5.0+", "Zod", "Rate Limiting"]
+inputs:
+  - name: auth_token
+    type: string
+    description: JWT token from request headers
+    required: true
+  - name: request_context
+    type: object
+    description: Request metadata (IP, user agent, endpoint)
+    required: true
+  - name: tenant_identifier
+    type: string
+    description: Tenant/organization identifier from URL or headers
+    required: false
+outputs:
+  - name: auth_context
+    type: object
+    description: Authenticated user context with tenant, roles, permissions
+  - name: validation_result
+    type: object
+    description: JWT validation result with status and claims
+  - name: rate_limit_status
+    type: object
+    description: Current rate limit status for user/tenant
+behavior:
+  - step: Extract and validate JWT token
+    action: Parse JWT, validate signature and expiration
+    file: src/Level1_CentralController/AuthGateway.ts
+  - step: Resolve tenant context
+    action: Determine tenant from token claims or request parameters
+    file: src/Level1_CentralController/AuthGateway.ts
+  - step: Check rate limits
+    action: Validate request against IP and tenant rate limits
+    file: src/Level1_CentralController/RateLimiter.ts
+  - step: Load user permissions
+    action: Fetch user roles and permissions for tenant context
+    file: src/Level1_CentralController/AuthGateway.ts
+  - step: Validate request against permissions
+    action: Check if user has required permissions for requested endpoint
+    file: src/Level1_CentralController/RequestValidator.ts
+  - step: Generate auth context
+    action: Create authenticated context object for downstream levels
+    file: src/Level1_CentralController/AuthGateway.ts
+  - type: mcp_tool_call
+    tool: mcp__database__query
+    params:
+      query: "SELECT * FROM user_roles WHERE user_id = :userId AND tenant_id = :tenantId"
+      parameters:
+        userId: "{{user_id}}"
+        tenantId: "{{tenant_id}}"
+test_scenarios:
+  - happy_path: Valid JWT with correct tenant access
+  - happy_path: Organization admin accessing team resources
+  - edge_case: User with multiple tenant memberships
+  - edge_case: Token refresh during request processing
+  - error_case: Expired JWT token
+  - error_case: Invalid tenant access attempt
+  - error_case: Rate limit exceeded
+error_handling:
+  invalid_token: "Return 401 Unauthorized with clear error message"
+  expired_token: "Return 401 with refresh token hint if available"
+  tenant_not_found: "Return 404 Tenant not found"
+  insufficient_permissions: "Return 403 Forbidden with missing permissions list"
+  rate_limit_exceeded: "Return 429 Too Many Requests with retry-after header"
+safety_guidelines:
+  - "Never expose JWT secret in logs or errors"
+  - "Implement strict CORS policies per tenant"
+  - "Use HTTP-only cookies for sensitive tokens"
+  - "Regularly rotate JWT signing keys"
+  - "Log all authentication failures for security monitoring"

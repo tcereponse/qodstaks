@@ -1,0 +1,70 @@
+name: canvas_renderer
+description: Converts Canvas JSON design specifications into fully interactive React components with pixel-perfect fidelity using NextUI and Framer Motion.
+metadata:
+  category: ui_transformation
+  complexity: high
+  domain: frontend_rendering
+version: "1.0.0"
+last_tested: "2026-03-02"
+compatibility:
+  - react
+  - vite
+  - @heroui/react
+  - framer-motion
+inputs:
+  - name: canvas_json
+    type: object
+    description: JSON object from the design canvas containing component definitions, styles, and layout.
+  - name: interaction_bindings
+    type: object
+    description: Map of component IDs to interaction triggers (onClick, onHover, etc.) and actions.
+  - name: global_store_state
+    type: object
+    description: Initial Zustand store state for dynamic data binding.
+outputs:
+  - name: react_component_tree
+    type: jsx_element
+    description: The root JSX element of the rendered component hierarchy.
+  - name: dynamic_stores_map
+    type: object
+    description: Map of Zustand store slices created for bound components.
+  - name: interaction_handlers
+    type: object
+    description: Compiled map of event handlers attached to the rendered components.
+behavior:
+  - step: Parse and validate the input Canvas JSON schema.
+    file: src/Level3_Substation/features/canvas/CanvasParserService.ts
+  - step: Map Canvas primitives (box, text, image) to corresponding NextUI components.
+    file: src/Level3_Substation/features/canvas/ComponentMapper.ts
+  - step: Apply Tailwind CSS classes and inline styles from the Canvas spec.
+    file: src/shared/utils/styleTransformer.ts
+  - step: Recursively build the component tree, injecting Framer Motion props for animations.
+    file: src/Level3_Substation/features/canvas/ComponentTreeBuilder.ts
+  - step: Compile interaction bindings into Zustand store actions and React event handlers.
+    file: src/Level3_Substation/features/interactions/InteractionEngine.ts
+  - step: Integrate the component tree with the global application layout and routing context.
+    file: src/Level1_CentralController/SystemGateway.ts
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write
+    params:
+      path: src/components/generated/CanvasPage.tsx
+      content: "{Generated React Component Code}"
+test_scenarios:
+  happy_path:
+    - Input: Valid Canvas JSON for a product card. Output: A styled, interactive NextUI Card component.
+  edge_cases:
+    - Input: Canvas JSON with nested groups and absolute positioning. Output: Correctly translated Flex/Grid container with absolute children.
+    - Input: Interaction binding to a non-existent store variable. Output: Fallback to a console warning and a disabled UI state.
+  error_cases:
+    - Input: Malformed JSON. Output: Throws a structured validation error with schema hints.
+error_handling:
+  validation_error:
+    recovery_action: Log error to Sentry, return a graceful error UI component (ErrorBoundary).
+  component_mapping_error:
+    recovery_action: Fall back to a generic `<div>` with inline styles and log the missing mapping.
+  runtime_interaction_error:
+    recovery_action: Catch in error boundary, show user-friendly toast, revert store to last safe state.
+safety_guidelines:
+  - Sanitize all dynamic content from Canvas JSON before injecting into JSX to prevent XSS.
+  - Validate animation props to prevent performance-draining infinite loops.
+  - Enforce a maximum render depth to prevent recursion bombs from malformed JSON.

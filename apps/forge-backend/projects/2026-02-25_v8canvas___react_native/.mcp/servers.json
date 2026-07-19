@@ -1,0 +1,57 @@
+{
+  "mcpServers": {
+    "v8canvas-filesystem": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "/path/to/v8canvas-project"
+      ],
+      "env": {
+        "ALLOWED_PATHS": "[\"/src\", \"/config\", \"/assets\", \"/.mcp\"]",
+        "READ_ONLY": "false"
+      }
+    },
+    "v8canvas-sqlite": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-sqlite",
+        "/path/to/v8canvas-project/data/v8canvas.db"
+      ],
+      "env": {
+        "ALLOWED_TABLES": "[\"design_projects\", \"users\", \"tenants\", \"interactions\", \"webhooks\"]"
+      }
+    },
+    "v8canvas-http": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-http"
+      ],
+      "env": {
+        "ALLOWED_DOMAINS": "[\"api.stripe.com\", \"api.telegram.org\", \"discord.com\", \"*.cloudflare.com\"]",
+        "ALLOWED_METHODS": "[\"GET\", \"POST\", \"PUT\", \"DELETE\"]"
+      }
+    },
+    "v8canvas-design-parser": {
+      "command": "node",
+      "args": [
+        "./.mcp/servers/design-parser.js"
+      ],
+      "env": {
+        "NODE_ENV": "development",
+        "CANVAS_API_KEY": "${CANVAS_API_KEY}",
+        "REDIS_URL": "${REDIS_URL}"
+      }
+    },
+    "v8canvas-realtime": {
+      "command": "node",
+      "args": [
+        "./.mcp/servers/realtime-server.js"
+      ],
+      "env": {
+        "WS_PORT": "8081",
+        "JWT_SECRET": "${JWT_SECRET}",
+        "REDIS_URL": "${REDIS_URL}"
+      }
+    }
+  }
+}

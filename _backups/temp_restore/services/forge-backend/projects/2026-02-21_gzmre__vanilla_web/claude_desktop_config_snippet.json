@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "gzmre-filesystem": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "/absolute/path/to/your/gzmre-project"
+      ]
+    },
+    "gzmre-database": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-sqlite",
+        "/absolute/path/to/your/gzmre-project/data/gzmre.db"
+      ]
+    },
+    "gzmre-apis": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-http"
+      ]
+    }
+  }
+}

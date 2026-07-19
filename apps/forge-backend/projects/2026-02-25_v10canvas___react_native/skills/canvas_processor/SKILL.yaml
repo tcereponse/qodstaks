@@ -1,0 +1,87 @@
+name: canvas_processor
+description: Converts JSON canvas specifications into React Native components with pixel-perfect fidelity and intelligent interaction mapping
+metadata:
+  category: core_processing
+  critical_path: true
+  requires_internet: false
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility:
+  - react_native
+  - expo
+  - nextjs
+  - typescript
+inputs:
+  - name: canvas_spec
+    type: object
+    description: JSON canvas specification following v9canvas_ schema
+    required: true
+  - name: platform_target
+    type: string
+    description: Target platform (web, ios, android)
+    required: true
+    default: "web"
+  - name: interaction_mode
+    type: string
+    description: Interaction binding mode (strict, adaptive, debug)
+    required: false
+    default: "adaptive"
+outputs:
+  - name: component_tree
+    type: object
+    description: Hierarchical React component tree with props and styles
+  - name: interaction_map
+    type: object
+    description: Map of canvas interactions to actual event handlers
+  - name: style_sheet
+    type: object
+    description: Compiled StyleSheet object for React Native
+behavior:
+  - step: Validate canvas specification structure
+    action: Validate input JSON against v9canvas_ schema
+    location: src/Level3_Substation/CanvasProcessor.ts
+  - step: Parse canvas elements into component primitives
+    action: Transform canvas nodes into React component definitions
+    location: src/Level3_Substation/CanvasProcessor.ts
+  - step: Apply platform-specific adaptations
+    action: Adjust styles and components for target platform
+    location: src/Level3_Substation/CanvasProcessor.ts
+  - type: mcp_tool_call
+    tool: mcp__design_system__component_generator
+    params:
+      canvas_data: "{{canvas_spec}}"
+      target_platform: "{{platform_target}}"
+  - step: Generate interaction bindings
+    action: Map canvas interactions to React event handlers
+    location: src/Level3_Substation/InteractionMapper.ts
+  - step: Compile StyleSheet object
+    action: Create optimized StyleSheet for performance
+    location: src/Level3_Substation/CanvasProcessor.ts
+test_scenarios:
+  happy_path:
+    - Valid canvas spec with standard components
+    - Cross-platform consistency check
+    - Interaction binding validation
+  edge_cases:
+    - Nested component structures (5+ levels)
+    - Circular references in canvas spec
+    - Missing style properties
+  error_cases:
+    - Malformed JSON input
+    - Unsupported component types
+    - Platform-specific constraints violation
+error_handling:
+  validation_error:
+    recovery_action: Return structured error with schema violations
+    fallback: Provide default component structure
+  platform_unsupported:
+    recovery_action: Downgrade to nearest compatible component
+    fallback: Use web fallback components
+  memory_overflow:
+    recovery_action: Implement component virtualization
+    fallback: Render placeholder with lazy loading
+safety_guidelines:
+  - Maximum component tree depth: 10 levels
+  - Sanitize all user-provided style values
+  - Validate interaction callbacks against allowed list
+  - Implement timeout for complex canvas processing

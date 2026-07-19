@@ -1,0 +1,80 @@
+name: static_page_orchestrator
+description: Coordinates the complete static page delivery pipeline from semantic HTML structure to deployment-ready artifacts. Ensures Zero TODO compliance and strict architecture adherence.
+metadata:
+  category: project_management
+  complexity: advanced
+  execution_time: 20-40 minutes
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility:
+  - vanilla-web
+  - netlify
+  - vercel
+  - github-pages
+inputs:
+  - name: page_content
+    type: object
+    description: All text, images, and structured content for the homepage
+    required: true
+  - name: deployment_target
+    type: string
+    description: Target hosting platform (netlify, vercel, github-pages)
+    required: false
+    default: "github-pages"
+outputs:
+  - name: index_html
+    type: file
+    description: Complete HTML5 document with semantic markup
+    path: "./public/index.html"
+  - name: deployment_config
+    type: file
+    description: Platform-specific configuration files
+    path: "./deployment-config/"
+  - name: quality_report
+    type: object
+    description: Validation results and performance scores
+    path: "./docs/quality-report.md"
+behavior:
+  - type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "./docs/page-content.json"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "./public/index.html"
+      content: "<!DOCTYPE html>...semantic structure..."
+  - type: mcp_tool_call
+    tool: mcp__web__validate_html
+    params:
+      url: "file://./public/index.html"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "./deployment-config/netlify.toml"
+      content: "# Netlify deployment configuration"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "./docs/quality-report.md"
+      content: "# Page Quality Audit"
+test_scenarios:
+  happy_path:
+    - description: "Generate complete HTML with all meta tags and structured data"
+    - expected: "100% valid HTML5, Lighthouse score >95, all assets local"
+  edge_cases:
+    - description: "Content includes special characters or RTL text"
+    - expected: "Proper UTF-8 encoding and dir attributes where needed"
+  error_cases:
+    - description: "Missing favicon or critical meta tags"
+    - expected: "Generate default favicon and essential meta tags"
+error_handling:
+  html_validation_errors: "Fix all validation errors before final output"
+  broken_asset_links: "Verify all file paths and use relative URLs"
+  seo_metadata_missing: "Generate comprehensive meta tags from content"
+safety_guidelines:
+  - "Include all required meta tags for SEO and social sharing"
+  - "Use semantic HTML5 elements (header, main, section, footer)"
+  - "Ensure all images have alt attributes"
+  - "Set proper viewport and charset meta tags"
+  - "Include manifest.json for PWA capabilities"

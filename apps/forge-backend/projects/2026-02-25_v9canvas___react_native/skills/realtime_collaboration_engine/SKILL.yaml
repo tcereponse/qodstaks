@@ -1,0 +1,94 @@
+name: realtime_collaboration_engine
+description: Provides live editing, preview synchronization, and presence awareness across multiple clients with conflict resolution
+metadata:
+  category: realtime
+  critical_path: true
+  requires_internet: true
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility:
+  - socket_io
+  - redis_pubsub
+  - zustand
+  - expo
+inputs:
+  - name: session_id
+    type: string
+    description: Collaboration session identifier
+    required: true
+  - name: user_id
+    type: string
+    description: Current user identifier from Clerk
+    required: true
+  - name: operation
+    type: object
+    description: Collaborative operation (edit, cursor_move, selection)
+    required: true
+  - name: conflict_strategy
+    type: string
+    description: Conflict resolution strategy (last_write_wins, operational_transform, manual)
+    required: false
+    default: "operational_transform"
+outputs:
+  - name: broadcast_operation
+    type: object
+    description: Operation to broadcast to other clients
+  - name: presence_update
+    type: object
+    description: Updated presence information for all users
+  - name: sync_state
+    type: object
+    description: Current synchronization state
+behavior:
+  - step: Establish WebSocket connection
+    action: Connect to Socket.IO server with authentication
+    location: src/Level2_TransmissionNetwork/WebSocketManager.ts
+  - step: Join collaboration session
+    action: Subscribe to session-specific Redis channel
+    location: src/Level2_TransmissionNetwork/EventBus.ts
+  - step: Apply operational transformation
+    action: Transform incoming operation based on conflict strategy
+    location: src/Level2_TransmissionNetwork/SyncEngine.ts
+  - type: mcp_tool_call
+    tool: mcp__realtime__presence_tracker
+    params:
+      session_id: "{{session_id}}"
+      user_id: "{{user_id}}"
+      operation_type: "{{operation.type}}"
+  - step: Broadcast to other clients
+    action: Publish transformed operation via Redis Pub/Sub
+    location: src/Level2_TransmissionNetwork/EventBus.ts
+  - step: Update local Zustand store
+    action: Apply operation to local state with optimistic UI
+    location: src/Level5_EndUser/StateManager.ts
+  - step: Handle acknowledgments
+    action: Manage operation confirmation and rollback if needed
+    location: src/Level2_TransmissionNetwork/SyncEngine.ts
+test_scenarios:
+  happy_path:
+    - Two users editing same document
+    - Real-time cursor presence updates
+    - Offline reconnection with sync
+  edge_cases:
+    - 50+ concurrent users in session
+    - High-latency network conditions
+    - Simultaneous conflicting edits
+  error_cases:
+    - WebSocket disconnection
+    - Operation transformation failure
+    - Session timeout
+error_handling:
+  websocket_disconnect:
+    recovery_action: Exponential backoff reconnection
+    fallback: Switch to polling with localStorage queue
+  transform_failure:
+    recovery_action: Revert to last_write_wins strategy
+    fallback: Notify users of manual resolution needed
+  session_full:
+    recovery_action: Create new session and migrate
+    fallback: Queue user for next available slot
+safety_guidelines:
+  - Encrypt all real-time communication
+  - Rate limit operations per user per second
+  - Implement session timeout after 24 hours
+  - Regular garbage collection of abandoned sessions

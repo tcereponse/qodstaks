@@ -1,0 +1,22 @@
+{
+    "name": "@qodstaks/api",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "tsx watch src/index.ts",
+        "build": "tsc",
+        "start": "node dist/index.js"
+    },
+    "dependencies": {
+        "hono": "^4.0.0",
+        "@trpc/server": "^11.0.0-rc.0",
+        "zod": "^3.23.0",
+        "@qodstaks/core": "workspace:*",
+        "@qodstaks/shared": "workspace:*"
+    },
+    "devDependencies": {
+        "tsx": "^4.7.0",
+        "typescript": "^5.6.0"
+    }
+}

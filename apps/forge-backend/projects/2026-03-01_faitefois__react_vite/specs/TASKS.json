@@ -1,0 +1,202 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize React Vite Project with TypeScript",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Configure Tailwind CSS, HeroUI, and Base Project Structure",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Set up Backend API Project with Hono.js and Drizzle ORM",
+    "status": "pending",
+    "file_ref": "/services/luxe-store-backend",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Configure Docker and Docker Compose for Development",
+    "status": "pending",
+    "file_ref": "/docker-compose.yml",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Establish Core Pentagon Architecture Directories",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/Level*",
+    "estimated_hours": 1
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement Canvas JSON Parser and Component Mapper",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/lib/canvas-engine",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Build Base Layout Components (Header, Footer, Navigation)",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/components/layout",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Create Product Display Components (Card, Grid, Details)",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/components/products",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Implement HeroUI Theme and Custom Styling System",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/styles",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Set up React Router and Basic Page Structure",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/routes",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Implement Central Controller (Level 1) - Auth & API Gateway",
+    "status": "pending",
+    "file_ref": "/services/luxe-store-backend/src/Level1_CentralController",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Set up PostgreSQL Schema and Drizzle Migrations",
+    "status": "pending",
+    "file_ref": "/services/luxe-store-backend/db/schema",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Build Core API Services for Products and Users",
+    "status": "pending",
+    "file_ref": "/services/luxe-store-backend/src/services",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Implement Transmission Network (Level 2) - Event Bus",
+    "status": "pending",
+    "file_ref": "/services/luxe-store-backend/src/Level2_TransmissionNetwork",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Configure Cloudflare R2 Client for Media Upload",
+    "status": "pending",
+    "file_ref": "/services/luxe-store-backend/src/lib/storage",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Implement User Authentication (Register/Login/JWT)",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/features/auth",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Integrate Stripe Checkout and Payment Flow",
+    "status": "pending",
+    "file_ref": "/services/luxe-store-backend/src/services/payment",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Build Shopping Cart and State Management (Zustand)",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/features/cart",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Set up Multi-channel Notification System",
+    "status": "pending",
+    "file_ref": "/services/luxe-store-backend/src/services/notifications",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Create Admin Dashboard Layout and Routing",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/routes/admin",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Implement PWA Configuration with Vite Plugin",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/vite.config.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Set up CI/CD Pipeline with GitHub Actions",
+    "status": "pending",
+    "file_ref": "/.github/workflows",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Write Unit and Integration Tests (Vitest)",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/src/**/*.test.ts",
+    "estimated_hours": 10
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Configure Production Environment Variables and Build",
+    "status": "pending",
+    "file_ref": "/apps/luxe-store-frontend/.env.production",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 2
+  }
+]

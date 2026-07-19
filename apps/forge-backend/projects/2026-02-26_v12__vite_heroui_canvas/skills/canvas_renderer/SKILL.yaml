@@ -1,0 +1,67 @@
+name: canvas_renderer
+description: Converts Canvas JSON specifications into fully functional React/TypeScript components with pixel-perfect fidelity using CSS-in-JS styling and Pentagon architecture Level 5 integration
+version: "1.0.0"
+last_tested: "2026-02-26"
+compatibility: ["React 18+", "TypeScript 5.0+", "HeroUI", "Tailwind CSS", "Framer Motion"]
+inputs:
+  - name: canvas_json
+    type: object
+    description: Canvas design specification in JSON format with component definitions and styles
+    required: true
+  - name: interaction_bindings
+    type: object
+    description: Pre-configured interaction bindings from InteractionEngine
+    required: false
+  - name: tenant_context
+    type: object
+    description: Current tenant/organization context for multi-tenant styling
+    required: false
+outputs:
+  - name: react_components
+    type: array
+    description: Array of rendered React functional components with TypeScript types
+  - name: style_mappings
+    type: object
+    description: CSS-in-JS style objects mapped from Canvas styles
+  - name: component_tree
+    type: object
+    description: Hierarchical component structure for state management
+behavior:
+  - step: Validate and parse Canvas JSON input
+    action: Validate schema using Zod and parse into internal representation
+    file: src/Level5_EndUser/canvas/CanvasRenderer.tsx
+  - step: Map Canvas styles to CSS-in-JS/Tailwind
+    action: Convert Canvas style objects to HeroUI compatible styling
+    file: src/Level5_EndUser/canvas/StyleMapper.ts
+  - step: Generate React component hierarchy
+    action: Recursively create React functional components from Canvas structure
+    file: src/Level5_EndUser/canvas/CanvasRenderer.tsx
+  - step: Integrate interaction bindings
+    action: Attach interaction handlers from InteractionEngine to components
+    file: src/Level5_EndUser/engine/InteractionEngine.ts
+  - step: Apply multi-tenant theming
+    action: Apply tenant-specific styles and configurations
+    file: src/Level5_EndUser/hooks/useCanvas.ts
+  - step: Optimize with React.memo and useMemo
+    action: Apply performance optimizations to prevent unnecessary re-renders
+    file: src/Level5_EndUser/canvas/CanvasRenderer.tsx
+  - type: mcp_tool_call
+    tool: mcp__file_system__write_file
+    params:
+      path: "src/Level5_EndUser/generated/CanvasComponents.tsx"
+      content: "Generated React components from Canvas JSON"
+test_scenarios:
+  - happy_path: Complete Canvas JSON with all component types renders successfully
+  - edge_case: Canvas with deeply nested components (10+ levels)
+  - edge_case: Canvas with circular component references
+  - error_case: Invalid Canvas JSON schema
+  - error_case: Missing required style properties
+error_handling:
+  schema_validation_error: "Log error, return fallback UI component with error message"
+  style_mapping_error: "Use default styles, log warning, continue rendering"
+  component_generation_error: "Skip problematic component, render siblings, report error"
+safety_guidelines:
+  - "Never execute arbitrary code from Canvas JSON"
+  - "Sanitize all dynamic content before rendering"
+  - "Validate component props with TypeScript interfaces"
+  - "Implement CSP headers for generated components"

@@ -1,0 +1,26 @@
+{
+  "version": "nucleus-v2",
+  "generatedAt": "2026-02-19T18:13:25.265Z",
+  "projectName": "hello_world",
+  "sourcePromptPreview": "crée un page d'accueille  hello tiger road en html css js \n\n--- STAGE 1 SCOPING (VALIDATED) ---\nProject Name: hello world\nBusiness & Technical Objective: Deliver a production-ready implementation for hello world on stack vanilla-web. Primary directive: crée un page d'accueille hello tiger road en html css js\nExternal Documentation:\n- none",
+  "targetEngine": "vanilla-web",
+  "stackLabel": "HTML/CSS/JS",
+  "isComplex": false,
+  "artifactRoots": {
+    "specs": "specs/",
+    "tiger": ".tiger/",
+    "skills": "skills/",
+    "buildOutput": "e:/Qodstaks/staks-build/hello_world"
+  },
+  "requiredArtifacts": [
+    "specs/BLUEPRINT.md",
+    "specs/IMPLEMENTATION_PLAN.md",
+    "blueprint.md",
+    "implementation_plan.md",
+    "nuclear_manifest.json",
+    ".tiger/LLMDOC/01_CONTEXT.md",
+    ".tiger/LLMDOC/02_ARCHITECTURE.md",
+    ".tiger/LLMDOC/03_IMPLEMENTATION.md",
+    ".tiger/LLMDOC/04_SKILLS_ROUTING.md"
+  ]
+}

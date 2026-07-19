@@ -1,0 +1,68 @@
+name: unified_notification_dispatcher
+description: Manages the Transmission Network (Level 2) for notifications, providing a single interface to send alerts via multiple channels (Push, Email, Telegram, Discord) based on user preference and event priority.
+metadata:
+  category: communication
+  complexity: medium
+  domain: backend_services
+version: "1.0.0"
+last_tested: "2026-03-02"
+compatibility:
+  - node
+  - resend
+  - telegram-bot-api
+  - discord.js
+  - expo-server-sdk
+inputs:
+  - name: notification_event
+    type: object
+    description: The event triggering the notification (e.g., order_confirmed, low_stock).
+  - name: recipient_data
+    type: object
+    description: Target user(s) with their channel preferences and identifiers (email, push token, Telegram ID).
+  - name: priority
+    type: string
+    description: "high", "medium", or "low". Determines channel and retry logic.
+outputs:
+  - name: delivery_receipts
+    type: array
+    description: Array of receipts from each attempted delivery channel.
+  - name: failed_channels
+    type: array
+    description: List of channels that failed delivery for follow-up action.
+behavior:
+  - step: Receive event from EventBus or direct service call.
+    file: src/Level2_TransmissionNetwork/NotificationHub.ts
+  - step: Enrich event with localized templates (subject, body, deep links).
+    file: src/shared/templates/notificationTemplates.ts
+  - step: Determine optimal channel sequence based on priority and user preferences (e.g., High = Push -> SMS, Low = Email only).
+    file: src/Level2_TransmissionNetwork/NotificationHub.ts
+  - step: Dispatch to channel-specific adapters concurrently.
+    file: src/Level2_TransmissionNetwork/channels/
+  - step: Aggregate results, log delivery status, and trigger retries for failed high-priority notifications.
+    file: src/Level2_TransmissionNetwork/NotificationHub.ts
+  - type: mcp_tool_call
+    tool: mcp__notifications__send
+    params:
+      channel: "telegram"
+      message: "{formatted_message}"
+      recipient: "{recipient_data.telegram_id}"
+test_scenarios:
+  happy_path:
+    - Order confirmation event sends an email receipt and a push notification to the user's app.
+  edge_cases:
+    - User has disabled push notifications; system falls back to email and Telegram.
+    - Telegram API is temporarily down; notification is queued in Redis for retry.
+  error_cases:
+    - Invalid push token; token is flagged for cleanup in the database.
+    - Email hard bounce; user's email is marked as invalid.
+error_handling:
+  channel_failure:
+    recovery_action: Retry according to priority (3 retries for high, 1 for medium, 0 for low), then move to dead-letter queue.
+  template_rendering_error:
+    recovery_action: Fall back to a generic default template, alert developers.
+  recipient_not_found:
+    recovery_action: Log warning, skip delivery for that channel.
+safety_guidelines:
+  - Never send sensitive data (full card numbers, passwords) via insecure channels like push notifications.
+  - Respect user opt-outs and communication preferences strictly.
+  - Implement rate limiting per user per channel to prevent spam.

@@ -1,0 +1,258 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Setup Pentagon 2.0 Architecture Structure",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Configure TypeScript Strict Mode & Base Types",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/tsconfig.json",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Implement Core Canvas Interfaces",
+    "status": "pending",
+    "file_ref": "/packages/@v3canvas/core/src/types/canvas.ts",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Setup React + Vite Base Configuration",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/vite.config.ts",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Initialize Design System (shadcn/ui + Tailwind)",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P1-T6",
+    "phase": 1,
+    "title": "Create Project Documentation Structure",
+    "status": "pending",
+    "file_ref": "/.tiger/LLMDOC/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Build Canvas Parser Core",
+    "status": "pending",
+    "file_ref": "/packages/@v3canvas/parser/src/parser-core.ts",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Implement JSON to React AST Transformer",
+    "status": "pending",
+    "file_ref": "/packages/@v3canvas/parser/src/ast-transformer.ts",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Create API Client Service",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/gateway/api-client/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Setup React Router Integration",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/gateway/router/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Implement Error Boundary System",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/gateway/error-boundary/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T6",
+    "phase": 2,
+    "title": "Add Canvas Validation Service",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/gateway/validation/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Build Event Bus (Pub/Sub)",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/transmission/event-bus/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Implement WebSocket Manager",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/transmission/websocket-manager/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Create Notification Service",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/transmission/notification-service/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Setup Stripe Webhook Handler",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/transmission/stripe-webhook/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Add Realtime Update System",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/transmission/realtime/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Build Interaction Engine",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/substation/interaction-engine/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Implement State Manager (Zustand)",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/substation/state-manager/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Create Feature Flag System",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/substation/feature-flags/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Add Canvas Store Service",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/substation/canvas-store/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Implement Validation Service",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/substation/validation-service/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T6",
+    "phase": 4,
+    "title": "Setup Business Logic Orchestrator",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/substation/orchestrator/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Build User Preferences Store",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/microgrid/user-preferences/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Implement Session Manager",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/microgrid/session-manager/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Create Cache Layer",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/microgrid/cache-layer/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Build Generated Components System",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/enduser/components/generated/",
+    "estimated_hours": 8
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Implement Canvas Hooks",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/enduser/hooks/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Create React Contexts",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/enduser/contexts/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T7",
+    "phase": 5,
+    "title": "Setup Application Pages",
+    "status": "pending",
+    "file_ref": "/apps/v3canvas-web/src/enduser/pages/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T8",
+    "phase": 5,
+    "title": "Add UI Component Library Integration",
+    "status": "pending",
+    "file_ref": "/packages/@v3canvas/ui/",
+    "estimated_hours": 7
+  },
+  {
+    "id": "P5-T9",
+    "phase": 5,
+    "title": "Update SOPgenerateur",
+    "status": "pending",
+    "file_ref": "/SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "estimated_hours": 3
+  }
+]

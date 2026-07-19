@@ -1,0 +1,93 @@
+name: payment_service_orchestrator
+description: Manages Stripe subscriptions, payment processing, and billing lifecycle with multi-tenant support and compliance
+metadata:
+  category: business
+  critical_path: true
+  requires_internet: true
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility:
+  - stripe
+  - prisma
+  - clerk
+  - webhooks
+inputs:
+  - name: tenant_id
+    type: string
+    description: Tenant identifier for billing
+    required: true
+  - name: action
+    type: string
+    description: Payment action (subscribe, upgrade, cancel, invoice)
+    required: true
+  - name: plan_details
+    type: object
+    description: Subscription plan details
+    required: false
+  - name: payment_method
+    type: string
+    description: Payment method identifier
+    required: false
+outputs:
+  - name: subscription_status
+    type: object
+    description: Updated subscription status with next billing date
+  - name: invoice_details
+    type: object
+    description: Generated invoice with line items
+  - name: webhook_event
+    type: object
+    description: Webhook event for external systems
+behavior:
+  - step: Validate tenant billing eligibility
+    action: Check tenant status and payment history
+    location: src/Level3_Substation/PaymentService.ts
+  - step: Create/update Stripe customer
+    action: Sync tenant with Stripe customer record
+    location: src/Level3_Substation/PaymentService.ts
+  - step: Process payment action
+    action: Execute Stripe API call based on action type
+    location: src/Level3_Substation/PaymentService.ts
+  - type: mcp_tool_call
+    tool: mcp__stripe__subscription_manager
+    params:
+      tenant_id: "{{tenant_id}}"
+      action: "{{action}}"
+      plan_id: "{{plan_details.id}}"
+  - step: Update local subscription state
+    action: Update Prisma database with subscription details
+    location: src/Level4_Microgrid/DatabaseClient.ts
+  - step: Dispatch webhook events
+    action: Send payment events to configured webhooks
+    location: src/Level2_TransmissionNetwork/EventBus.ts
+  - step: Sync feature flags
+    action: Update tenant feature access based on subscription
+    location: src/Level3_Substation/MultiTenantManager.ts
+test_scenarios:
+  happy_path:
+    - New subscription creation
+    - Plan upgrade/downgrade
+    - Successful payment processing
+  edge_cases:
+    - Failed payment retry logic
+    - Prorated billing calculations
+    - Multi-currency support
+  error_cases:
+    - Stripe API timeout
+    - Invalid payment method
+    - Webhook delivery failure
+error_handling:
+  stripe_api_error:
+    recovery_action: Retry with exponential backoff
+    fallback: Queue for manual processing
+  payment_declined:
+    recovery_action: Notify user and suggest alternative method
+    fallback: Grace period with limited functionality
+  webhook_failure:
+    recovery_action: Store in dead letter queue for retry
+    fallback: Manual webhook trigger from admin panel
+safety_guidelines:
+  - Never log full payment card details
+  - PCI DSS compliance for all payment flows
+  - Regular audit of subscription states
+  - Automated dunning process for failed payments

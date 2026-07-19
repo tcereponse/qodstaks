@@ -1,0 +1,60 @@
+name: intelligent_tagging_autocomplete
+description: Provides intelligent tag suggestions based on community usage patterns, game metadata, and user's existing collection with auto-completion
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility: ["vanilla-js", "trie-data-structure", "localstorage", "indexeddb"]
+inputs:
+  - name: input_text
+    type: string
+    description: Partial tag input from user
+  - name: game_context
+    type: object
+    optional: true
+    description: Current game being tagged for context-aware suggestions
+  - name: user_history
+    type: array
+    description: User's previously used tags
+outputs:
+  - name: suggestions
+    type: array
+    description: Sorted list of tag suggestions
+  - name: categories
+    type: object
+    description: Suggestions grouped by category (genre, platform, mood, etc.)
+  - name: confidence_scores
+    type: array
+    description: Relevance score for each suggestion
+behavior:
+  - step: Normalize input text
+    action: Convert to lowercase, remove special characters
+  - step: Search local tag database
+    action: Query IndexedDB for matching tags
+    file: "/src/microgrid/local-database.js"
+  - step: type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "/src/substation/search-engine.js"
+  - step: Apply context filtering
+    action: Filter suggestions based on game platform, genre, etc.
+  - step: Boost user's frequent tags
+    action: Increase ranking of tags user commonly uses
+  - step: Fetch community trends if online
+    action: Augment with popular community tags via API
+  - step: Sort by relevance
+    action: Apply scoring algorithm for final ordering
+  - step: Group by category
+    action: Organize suggestions into logical groups
+test_scenarios:
+  - happy_path: Type 'rpg' suggests 'JRPG', 'Action RPG', 'Western RPG'
+  - happy_path: Context-aware suggestions for Nintendo Switch game
+  - edge_case: Handle misspellings with fuzzy matching
+  - error_case: Offline mode with only local tag database
+error_handling:
+  database_error: Fallback to localStorage cache
+  network_error: Use cached community data with timestamp
+  algorithm_error: Return basic substring matches
+safety_guidelines:
+  - Filter inappropriate or offensive tag suggestions
+  - Respect user privacy - don't expose individual tagging patterns
+  - Cache community data responsibly with expiration
+  - Allow users to disable community suggestions

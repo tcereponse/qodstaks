@@ -1,0 +1,93 @@
+name: collection_manager
+description: Manages user game collections including creation, modification, organization, and sharing capabilities.
+metadata:
+  category: data_management
+  complexity: medium
+  execution_time: medium
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility:
+  - vanilla_web
+  - es6+
+  - local_storage
+inputs:
+  - name: operation
+    type: string
+    description: Collection operation (create, read, update, delete, add_game, remove_game)
+    required: true
+  - name: collection_data
+    type: object
+    description: Collection data for create/update
+    required: false
+  - name: collection_id
+    type: string
+    description: Target collection identifier
+    required: false
+  - name: game_id
+    type: string
+    description: Game to add/remove from collection
+    required: false
+outputs:
+  - name: collection
+    type: object
+    description: Updated collection object
+  - name: status
+    type: object
+    description: Operation status and metadata
+behavior:
+  - step: Validate user context
+    action: Check if user is authenticated (future) or using local storage
+    file: assets/js/collection-manager.js
+  - step: Execute collection operation
+    action: Perform requested CRUD operation on collection
+    file: assets/js/collection-manager.js
+  - step: Manage game relationships
+    action: Add/remove games from collection with validation
+    file: assets/js/collection-manager.js
+  - step: Update collection metadata
+    action: Recalculate stats, update timestamps
+    file: assets/js/collection-manager.js
+  - step: Persist changes
+    action: Save to local storage
+    file: assets/js/local-storage.js
+  - step: Update cache
+    action: Refresh collection cache
+    file: assets/js/cache-manager.js
+  - step: Notify subscribers
+    action: Emit event for UI updates
+    file: assets/js/event-bus.js
+  - step: Return operation result
+    action: Format response with collection data
+    file: assets/js/collection-manager.js
+test_scenarios:
+  happy_path:
+    - Create new collection with games
+    - Add multiple games to existing collection
+    - Remove games from collection
+    - Update collection name and visibility
+  edge_cases:
+    - Create collection with duplicate name
+    - Add game that already exists in collection
+    - Remove non-existent game from collection
+    - Handle collection with 1000+ games
+  error_cases:
+    - Storage quota exceeded
+    - Invalid game ID reference
+    - Circular collection references
+    - Data corruption during save
+error_handling:
+  validation_error:
+    recovery_action: Return specific validation messages
+    retry: false
+  storage_error:
+    recovery_action: Implement data compression, cleanup old data
+    retry: true
+  reference_error:
+    recovery_action: Remove invalid references, notify user
+    retry: false
+safety_guidelines:
+  - Validate all game references exist
+  - Implement collection size limits
+  - Backup collection data regularly
+  - Sanitize collection names and descriptions
+  - Implement collection sharing permissions (future)

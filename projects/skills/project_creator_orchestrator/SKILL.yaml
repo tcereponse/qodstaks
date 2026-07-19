@@ -1,0 +1,165 @@
+name: project_creator_orchestrator
+description: >
+  Orchestrate the creation and evolution of a project according to the architecture blueprint, implementation plan and development standards defined in the specification documents.
+metadata:
+  source_specs:
+    - BLUEPRINT.md
+    - LLMDOC.md
+    - IMPLEMENTATION_PLAN.md
+    - TASK.md
+    - DEV_GUIDE.md
+    - SKILLS_MAP.md
+    - PULSE.md
+    - README.md
+  version: 1.0.0
+  domain: project
+  engines_supported:
+    - phaser2d
+    - three3d
+    - react_dom
+  created_at: "2026-02-18T01:24:33.474Z"
+inputs:
+  - name: project_root_path
+    description: >
+      Absolute path on the local filesystem where the project should be created or updated.
+    type: string
+    required: true
+
+  - name: phase
+    description: >
+      High-level phase of the implementation plan to apply.
+    type: string
+    required: true
+    default: init
+    enum:
+      - init
+      - foundation
+      - features
+      - quality
+
+  - name: target_engine
+    description: >
+      Primary runtime target for this project creation step.
+    type: string
+    required: true
+    default: react_dom
+    enum:
+      - phaser2d
+      - three3d
+      - react_dom
+
+  - name: mode
+    description: >
+      Execution mode: plan (read-only) or apply (write).
+    type: string
+    required: false
+    default: plan
+    enum:
+      - plan
+      - apply
+
+  - name: options
+    description: >
+      Optional tuning parameters.
+    type: object
+    required: false
+    properties:
+      dryRun:
+      type: boolean
+      default: false
+      verbosity:
+      type: string
+      default: normal
+      enum:
+        - low
+        - normal
+        - high
+
+outputs:
+  - name: action_plan
+    description: >
+      Ordered list of high-level actions to perform.
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        domain:
+          type: string
+        target_files:
+          type: array
+          items:
+              type: string
+        depends_on:
+          type: array
+          items:
+              type: string
+
+  - name: createdFiles
+    description: >
+      Files that should be created during this run.
+    type: array
+    items:
+      type: object
+      properties:
+        path:
+          type: string
+        reason:
+          type: string
+        suggested_content:
+          type: string
+
+  - name: modifiedFiles
+    description: >
+      Files that should be updated.
+    type: array
+    items:
+      type: object
+      properties:
+        path:
+          type: string
+        reason:
+          type: string
+        change_summary:
+          type: string
+
+  - name: phase_summary
+    description: >
+      Human-readable summary of the phase execution.
+    type: string
+
+behavior: |
+  1. Read and interpret the specification documents referenced in metadata.source_specs (located in specs/):
+     - Use the Blueprint to understand the target architecture, layers, and core technical objectives.
+     - Use the Implementation Plan to identify all tasks associated with the requested "phase".
+     - Use the Dev Guide to understand coding standards, project structure conventions.
+  
+  2. Build a structured action_plan:
+     - Invoke the "implementation_planner" skill with the current phase and target domain(s).
+     - For each task, enrich it with domain, recommended target_files, and dependencies.
+  
+  3. Validate architecture alignment:
+     - For any new module/service, conceptually call "architecture_blueprint_mentor".
+     - If misalignment is detected, adjust action_plan or mark the task with risks.
+  
+  4. Prepare scaffolding instructions:
+     - If mode = "plan": Only populate action_plan and phase_summary.
+     - If mode = "apply":
+       - For each task in action_plan, determine which files should be created or updated under project_root_path.
+       - Use "dev_standards_coach" to review/generate content.
+       - Append entries in createdFiles and modifiedFiles.
+  
+  5. Respect filesystem boundaries and options:
+     - Never propose operations outside of project_root_path.
+     - If options.dryRun = true, behave like mode="plan" with additional detail.
+safety_guidelines: |
+  - Never read, list or modify files outside of project_root_path.
+  - Never delete or overwrite existing files without explicitly indicating this.
+  - Do not invent frameworks or engines not mentioned in the Blueprint.
+  - If required information is missing from the specs, stop and request clarification.
+  - Prefer small, incremental changes.

@@ -1,0 +1,62 @@
+name: Real-Time Commerce Engine
+description: Handles live inventory updates, collaborative shopping sessions, and instant order processing with WebSocket synchronization
+version: "1.0.0"
+last_tested: "2026-03-03"
+compatibility: ["Socket.IO 4.7", "Redis 7.2", "PostgreSQL 16", "Prisma 5.12"]
+inputs:
+  - name: product_id
+    type: string
+    description: Product identifier for inventory tracking
+    required: true
+  - name: user_session
+    type: object
+    description: User authentication and session data
+    required: true
+  - name: cart_updates
+    type: array
+    description: Real-time cart modifications from collaborative sessions
+    required: false
+outputs:
+  - name: inventory_status
+    type: object
+    description: Current stock levels with reservation information
+  - name: cart_sync
+    type: object
+    description: Synchronized cart state across all session participants
+  - name: order_events
+    type: array
+    description: Real-time order status updates for notification system
+behavior:
+  - step: Initialize WebSocket connection with Redis adapter
+    action: Set up scalable Socket.IO server with session persistence
+    file: apps/luxe-store-frontend/src/lib/realtime/WebSocketManager.ts
+  - step: Subscribe to inventory change events
+    action: Listen for stock updates from database triggers
+    file: apps/luxe-store-frontend/src/lib/realtime/EventBus.ts
+  - type: mcp_tool_call
+    tool: mcp__redis__subscribe_channel
+    params:
+      channel: "inventory_updates"
+      pattern: "product:*"
+  - step: Implement CRDT-based cart synchronization
+    action: Merge concurrent cart modifications from multiple users
+    file: apps/luxe-store-frontend/src/lib/realtime/SyncEngine.ts
+  - step: Process real-time checkout with inventory reservation
+    action: Reserve inventory during checkout to prevent overselling
+    file: apps/luxe-store-frontend/src/services/PaymentService.ts
+  - step: Broadcast order events to notification system
+    action: Send order updates to Telegram/Discord/Email channels
+    file: apps/luxe-store-frontend/src/lib/notifications/NotificationHub.ts
+test_scenarios:
+  - happy_path: Multiple users collaboratively adding items to cart
+  - edge_case: Inventory depletion during checkout process
+  - error_case: Network partition during collaborative session
+error_handling:
+  inventory_conflict: Rollback reservation and notify user
+  websocket_disconnect: Buffer updates and sync on reconnect
+  payment_failure: Release inventory reservations and log error
+safety_guidelines:
+  - Implement optimistic locking for inventory updates
+  - Validate all cart modifications against user permissions
+  - Encrypt sensitive order data in transit and at rest
+  - Audit all inventory changes for compliance reporting

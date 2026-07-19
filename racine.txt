@@ -1,0 +1,104 @@
+# 🐯 QODSTAKS : LA RACINE DU PROJET (PENTAGONE ARCHITECTURE)
+
+Ce fichier définit la structure réelle et propre du monorepo après la grande consolidation du 22/02/2026.
+
+## 🏛️ ARCHITECTURE PENTAGONE
+Le projet est organisé en 5 piliers fondamentaux pour garantir l'autonomie et l'évolutivité.
+
+1.  **NUCLEUS** (`/nucleus`) : Le cerveau stratégique (Directives, Stacks, Methodologies).
+2.  **ENGINE** (`/engine`) : Le moteur d'exécution TUI (Core logic, Launchers, API Keys).
+3.  **SERVICES** (`/services`) : Les poumons du système (Forge-Backend, Gateway, Tiger-Server).
+4.  **APPS** (`/apps`) : Les interfaces utilisateur (Sup-Dashboard, Forge-UI, Mobile).
+5.  **PACKAGES** (`/packages`) : Les composants partagés (Shared Types, Database Schemas).
+
+---
+
+## 🚀 COMMANDES DE LANCEMENT OPÉRATIONNELLES
+
+Pour lancer toute la suite Qodstaks avec les chemins consolidés :
+
+### 1. Lancement Unifié (Recommandé)
+```powershell
+cd e:\Qodstaks
+npm run dev:all
+```
+
+### 2. Accès aux Interfaces
+- **Port 19006** : Sup-Dashboard (Interface Ultra-Premium)
+- **Port 3001** : Forge-UI (IDE Console)
+- **Port 18791** : Forge-Backend (API Core)
+- **Port 18789** : Gateway (Proxy & Intelligence)
+
+---
+
+## 💾 SCRIPT DE RESTAURATION (POWERSHELL)
+
+Copiez ce bloc dans un terminal PowerShell pour restaurer la structure en cas de corruption.
+
+```powershell
+$root = "e:\Qodstaks"
+Set-Location $root
+
+Write-Host "============================================" -ForegroundColor Magenta
+Write-Host "  QODSTAKS - Restauration du Manifest" -ForegroundColor Magenta
+Write-Host "============================================" -ForegroundColor Magenta
+
+# [1/8] Création des dossiers
+$dirs = @(
+    ".github\workflows", "scripts", "docs", "nucleus", "engine", "projects",
+    "packages\shared\src\types", "packages\shared\src\schemas", "packages\shared\src\utils",
+    "packages\database\migrations", "packages\database\seeds", "packages\sop-engine", "packages\templates",
+    "services\forge-backend\src", "services\gateway\src", "services\tiger-server\src", "services\rag-engine",
+    "apps\forge-ui\src", "apps\sup-dashboard\src", "apps\spec-generator\src", "apps\mobile\src"
+)
+foreach ($d in $dirs) {
+    $path = Join-Path $root $d
+    if (!(Test-Path $path)) { New-Item -ItemType Directory -Path $path -Force | Out-Null }
+}
+
+# [2/8] Fichiers Racine
+@'
+{
+  "name": "qodstaks",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev:all",
+    "dev:all": "powershell -ExecutionPolicy Bypass -File ./scripts/lancer_total.ps1",
+    "install:all": "pnpm install -r",
+    "clean": "rimraf **/node_modules **/dist **/.next"
+  },
+  "devDependencies": { "turbo": "latest" },
+  "dependencies": { "socket.io-client": "^4.8.3" }
+}
+'@ | Set-Content "$root\package.json" -Encoding UTF8
+
+# [3/8] Services & Apps (Ports Synchronisés)
+# Forge Backend (18791)
+$envContent = @"
+PORT=18791
+GATEWAY_URL=http://localhost:18789
+SKIP_AUTH=true
+"@
+$envContent | Set-Content "$root\services\forge-backend\.env" -Encoding UTF8
+
+# [Note] Le reste du code source est déjà présent physiquement sur le disque.
+# Ce script assure la cohérence des ports et des variables d'environnement.
+
+Write-Host "✅ Architecture Pentagone validée sur $root" -ForegroundColor Green
+```
+
+---
+
+## 🛠️ RÉSUMÉ DES PORTS & SERVICES
+
+| Service | Port | Rôle |
+| :--- | :--- | :--- |
+| **Forge-Backend** | 18791 | Cœur Logique & API |
+| **Gateway** | 18789 | Intelligence & Routage |
+| **Tiger-Server** | 3002 | Gestion des Agents |
+| **Sup-Dashboard** | 19006 | Monitoring Premium |
+| **Forge-UI** | 3001 | IDE Classique |
+
+---
+**Dernière Validation** : 22/02/2026 - Intelligence Augmentée Tiger V3.

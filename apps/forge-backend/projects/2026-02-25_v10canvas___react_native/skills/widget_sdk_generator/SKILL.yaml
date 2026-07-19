@@ -1,0 +1,91 @@
+name: widget_sdk_generator
+description: Creates embeddable component SDKs for third-party integration with versioning, documentation, and dependency management
+metadata:
+  category: developer_tools
+  critical_path: false
+  requires_internet: true
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility:
+  - typescript
+  - rollup
+  - npm
+  - react
+inputs:
+  - name: widget_config
+    type: object
+    description: Widget configuration including components and features
+    required: true
+  - name: target_frameworks
+    type: array
+    description: Target frameworks (react, vue, angular, vanilla)
+    required: false
+    default: ["react"]
+  - name: version_spec
+    type: string
+    description: Semantic version specification
+    required: false
+    default: "1.0.0"
+outputs:
+  - name: sdk_package
+    type: object
+    description: Complete SDK package with entry points
+  - name: documentation
+    type: object
+    description: Auto-generated API documentation
+  - name: deployment_artifacts
+    type: object
+    description: Build artifacts for different package managers
+behavior:
+  - step: Analyze widget requirements
+    action: Parse widget config and determine dependencies
+    location: src/Level3_Substation/WidgetSDKGenerator.ts
+  - step: Generate TypeScript definitions
+    action: Create .d.ts files for all exported components
+    location: src/Level3_Substation/WidgetSDKGenerator.ts
+  - step: Build for target frameworks
+    action: Compile components for each target framework
+    location: src/Level3_Substation/WidgetSDKGenerator.ts
+  - type: mcp_tool_call
+    tool: mcp__build_system__package_builder
+    params:
+      config: "{{widget_config}}"
+      frameworks: "{{target_frameworks}}"
+      version: "{{version_spec}}"
+  - step: Generate documentation
+    action: Create API docs from TypeScript comments
+    location: src/Level3_Substation/WidgetSDKGenerator.ts
+  - step: Create package.json and metadata
+    action: Generate npm package configuration
+    location: src/Level3_Substation/WidgetSDKGenerator.ts
+  - step: Bundle for production
+    action: Optimize bundle with tree-shaking and minification
+    location: src/Level3_Substation/WidgetSDKGenerator.ts
+test_scenarios:
+  happy_path:
+    - React widget SDK generation
+    - Multi-framework support validation
+    - TypeScript type safety verification
+  edge_cases:
+    - Widget with external dependencies
+    - CSS-in-JS style extraction
+    - Legacy browser support
+  error_cases:
+    - Circular dependency detection
+    - Build timeout
+    - Invalid TypeScript syntax
+error_handling:
+  build_failure:
+    recovery_action: Isolate failing component and continue
+    fallback: Generate minimal working SDK
+  dependency_conflict:
+    recovery_action: Use dependency resolution algorithm
+    fallback: Bundle dependencies to avoid conflicts
+  memory_exhaustion:
+    recovery_action: Implement incremental compilation
+    fallback: Skip documentation generation
+safety_guidelines:
+  - Sanitize all user-provided code in widgets
+  - Implement CSP headers for embedded widgets
+  - Regular security audit of generated SDKs
+  - Version pinning for critical dependencies

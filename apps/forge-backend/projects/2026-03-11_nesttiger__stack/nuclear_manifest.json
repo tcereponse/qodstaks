@@ -1,0 +1,30 @@
+{
+  "version": "nucleus-v2",
+  "forgeVersion": "2.0.0",
+  "generatedAt": "2026-03-11T00:26:52.177Z",
+  "projectName": "nesttiger",
+  "targetEngine": "vite-heroui-canvas",
+  "isComplex": false,
+  "canonicalStructure": {
+    "monorepo": false,
+    "apps": [
+      "tiger-road-colore-welcome"
+    ],
+    "packages": [],
+    "services": [],
+    "rootFiles": [
+      "package.json"
+    ],
+    "dbEngine": "none",
+    "authStrategy": "none"
+  },
+  "meta": {
+    "tokensUsed": 0
+  },
+  "artifactRoots": {
+    "specs": "specs/",
+    "tiger": ".tiger/",
+    "skills": "skills/",
+    "buildOutput": "e:/Qodstaks/staks-build/nesttiger"
+  }
+}

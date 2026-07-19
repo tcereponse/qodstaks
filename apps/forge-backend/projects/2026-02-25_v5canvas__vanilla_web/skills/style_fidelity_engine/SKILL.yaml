@@ -1,0 +1,101 @@
+name: style_fidelity_engine
+version: "1.0.0"
+description: Ensures pixel-perfect reproduction of canvas styles with CSS optimization and vendor prefix handling
+last_tested: "2026-02-25"
+compatibility: ["CSS3", "CSS Variables", "Flexbox", "Grid", "All modern browsers"]
+metadata:
+  category: styling
+  complexity: medium
+  atomic: true
+inputs:
+  - name: canvas_styles
+    type: object
+    description: Style object from CanvasComponent
+    required: true
+  - name: target_element
+    type: HTMLElement
+    description: DOM element to apply styles to
+    required: true
+  - name: optimization_level
+    type: string
+    enum: [none, basic, aggressive]
+    default: basic
+    description: Level of CSS optimization to apply
+outputs:
+  - name: applied_styles
+    type: object
+    description: Map of actually applied style properties
+  - name: css_text
+    type: string
+    description: Generated CSS text (for debugging)
+  - name: vendor_prefixes
+    type: array
+    description: List of vendor prefixes added
+behavior:
+  - step: Normalize style values
+    description: Convert canvas-specific values to valid CSS
+    file: src/gateway/style-engine.js
+    function: normalizeStyles
+  - step: Add vendor prefixes
+    description: Add browser-specific prefixes where needed
+    file: src/gateway/style-engine.js
+    function: addVendorPrefixes
+  - step: Optimize CSS properties
+    description: Combine and optimize CSS for performance
+    file: src/gateway/style-engine.js
+    function: optimizeStyles
+  - step: Generate CSS specificity
+    description: Ensure styles have correct specificity
+    file: src/gateway/style-engine.js
+    function: calculateSpecificity
+  - step: Apply to DOM element
+    description: Apply styles via style attribute or classes
+    file: src/gateway/style-engine.js
+    function: applyToElement
+  - step: Cache computed styles
+    description: Cache for reuse with similar components
+    file: src/microgrid/style-cache.js
+    function: cacheStyles
+  - step: Verify visual fidelity
+    description: Compare rendered result with expected styles
+    file: src/gateway/style-engine.js
+    function: verifyFidelity
+  - type: mcp_tool_call
+    tool: mcp__css__optimize
+    params:
+      css_object: "$normalized_styles"
+      target_browsers: ["chrome>=90", "firefox>=88", "safari>=14"]
+      optimization_level: "$optimization_level"
+test_scenarios:
+  happy_path:
+    - Complex gradient backgrounds
+    - CSS Grid and Flexbox layouts
+    - Custom fonts and typography
+    - Advanced filters and blend modes
+  edge_cases:
+    - CSS custom properties (variables)
+    - Calc() expressions in style values
+    - !important declarations
+    - Media query dependent styles
+  error_cases:
+    - Invalid CSS property values
+    - Conflicting !important rules
+    - Circular CSS variable references
+    - Browser-unsupported properties
+error_handling:
+  invalid_css_value:
+    recovery_action: Use default value and log warning
+    fallback: Omit property if no valid default
+  browser_compatibility_error:
+    recovery_action: Use fallback property or polyfill
+    fallback: Graceful degradation with warning
+  style_conflict:
+    recovery_action: Resolve using CSS specificity rules
+    fallback: Last-write-wins with warning
+safety_guidelines:
+  - Sanitize all CSS to prevent injection attacks
+  - Limit custom CSS properties to prevent memory leaks
+  - Validate URLs in background-image and similar properties
+  - Implement CSS size limits (max 64KB per component)
+  - Use Content Security Policy for inline styles
+  - Prevent :hover and :focus styles causing layout shifts

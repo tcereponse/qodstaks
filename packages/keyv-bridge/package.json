@@ -1,0 +1,10 @@
+{
+    "name": "@qod/keyv-bridge",
+    "version": "1.0.0",
+    "description": "Self-contained Keyv bridge for CJS/ESM compatibility",
+    "main": "index.js",
+    "exports": {
+        ".": "./index.js"
+    },
+    "private": true
+}

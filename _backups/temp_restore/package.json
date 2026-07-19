@@ -1,0 +1,20 @@
+{
+    "name": "qodstaks",
+    "version": "1.0.0",
+    "description": "Fusion Industrielle Totale - QoD, EditQuest, JEM6, RAg",
+    "private": true,
+    "scripts": {
+        "dev": "npm run dev:all",
+        "dev:all": "powershell -ExecutionPolicy Bypass -File ./scripts/lancer_total.ps1",
+        "dev:forge": "powershell -ExecutionPolicy Bypass -File ./scripts/lancer_forge_auto.ps1",
+        "ui:reset": "powershell -ExecutionPolicy Bypass -Command \"$ports=3001,18791; foreach($p in $ports){$c=Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue; if($c){foreach($x in $c){Stop-Process -Id $x.OwningProcess -Force -ErrorAction SilentlyContinue}}}; Start-Process powershell -ArgumentList '-NoExit','-Command','cd e:\\Qodstaks\\services\\forge-backend; npm start'; Start-Process powershell -ArgumentList '-NoExit','-Command','cd e:\\Qodstaks\\apps\\forge-ui; npm run dev'\"",
+        "install:all": "pnpm install -r",
+        "clean": "powershell -Command \"Get-ChildItem -Path . -Filter node_modules -Recurse | Remove-Item -Force -Recurse\""
+    },
+    "devDependencies": {
+        "turbo": "latest"
+    },
+    "dependencies": {
+        "socket.io-client": "^4.8.3"
+    }
+}

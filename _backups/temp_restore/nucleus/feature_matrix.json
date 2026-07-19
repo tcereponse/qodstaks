@@ -1,0 +1,1563 @@
+{
+  "stacks": [
+    "expostack",
+    "expostack-ai",
+    "expostack-realtime",
+    "expostack-offline",
+    "turborepo-nest",
+    "turborepo-python",
+    "t3-stack",
+    "solito",
+    "react-native",
+    "flutter",
+    "swiftui",
+    "kotlin",
+    "vanilla-web",
+    "astro",
+    "browser-ext",
+    "react-vite",
+    "nextjs",
+    "streamlit",
+    "game-expostack",
+    "electron",
+    "tauri",
+    "enterprise-pentagon"
+  ],
+  "ratingsLegend": ["ideal", "good", "ok", "hard", "not_natural"],
+  "scoreMap": { "ideal": 3, "good": 2, "ok": 1, "hard": -1, "not_natural": -2 },
+  "features": [
+
+    {
+      "id": "auth_email_password",
+      "label": "Auth email/mot de passe",
+      "category": "auth",
+      "description": "Formulaire login avec email + mot de passe, stockage sécurisé, reset.",
+      "keywords": ["auth","login","register","email password","mot de passe","connexion","inscription","authentication"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "good",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "ideal", "solito": "good",
+        "react-native": "good", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "hard", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "auth_oauth",
+      "label": "Auth OAuth (Google, GitHub, Apple…)",
+      "category": "auth",
+      "description": "Connexion via providers OAuth modernes.",
+      "keywords": ["oauth","google login","github login","apple login","social login","connexion sociale","better auth","next-auth"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "ideal", "solito": "good",
+        "react-native": "good", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "hard", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "auth_passwordless",
+      "label": "Auth passwordless / magic link",
+      "category": "auth",
+      "description": "Connexion sans mot de passe via liens magiques envoyés par email.",
+      "keywords": ["magic link","passwordless","email link","lien magique"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "good", "turborepo-python": "good", "t3-stack": "good", "solito": "good",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "not_natural", "react-vite": "good",
+        "nextjs": "good", "streamlit": "hard", "game-expostack": "hard", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "auth_passkeys",
+      "label": "Auth passkeys (WebAuthn)",
+      "category": "auth",
+      "description": "Connexion par passkeys (WebAuthn) pour sécurité forte.",
+      "keywords": ["passkey","webauthn","fido2","biometric web"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "ok", "solito": "ok",
+        "react-native": "hard", "flutter": "ok", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "hard", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "not_natural", "game-expostack": "not_natural", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "auth_sso_enterprise",
+      "label": "SSO entreprise (SAML / OIDC)",
+      "category": "auth",
+      "description": "Connexion SSO pour clients entreprise via SAML/OIDC.",
+      "keywords": ["sso","saml","oidc","enterprise sso","single sign-on","active directory"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ok", "t3-stack": "ok", "solito": "ok",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "not_natural", "game-expostack": "not_natural", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "auth_2fa",
+      "label": "2FA (TOTP, SMS, app d'authentification)",
+      "category": "auth",
+      "description": "Double facteur d'authentification, codes TOTP ou SMS.",
+      "keywords": ["2fa","two factor","totp","mfa","multi-factor","authenticator","sms code"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "good",
+        "react-native": "good", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "hard", "react-vite": "good",
+        "nextjs": "good", "streamlit": "ok", "game-expostack": "hard", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "auth_rbac",
+      "label": "RBAC (rôles, permissions fines)",
+      "category": "auth",
+      "description": "Gestion des rôles (admin, user…) et permissions par ressource.",
+      "keywords": ["rbac","roles","permissions","role-based","access control","policy","admin role"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "good",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "good",
+        "react-native": "good", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "good", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "org_workspaces",
+      "label": "Gestion d'équipes / organisations / workspaces",
+      "category": "tenant",
+      "description": "Modèle organisations, membres, invitations et rôles.",
+      "keywords": ["organization","workspace","team","équipe","invitation","member","organisation"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "not_natural", "game-expostack": "hard", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "multi_tenant",
+      "label": "Multi-tenant (isolation par organisation)",
+      "category": "tenant",
+      "description": "Isolation des données par organisation ou workspace.",
+      "keywords": ["multi-tenant","multitenant","saas","organization isolation","tenant"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "not_natural", "game-expostack": "not_natural", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "org_billing",
+      "label": "Facturation par organisation",
+      "category": "tenant",
+      "description": "Plans tarifaires par organisation ou workspace, gestion des sièges.",
+      "keywords": ["billing","facturation","seats","plan","subscription plan","organization billing"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "not_natural", "game-expostack": "not_natural", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "org_invite",
+      "label": "Système d'invitations",
+      "category": "tenant",
+      "description": "Inviter des membres par email, liens d'invitation, accept/decline.",
+      "keywords": ["invite","invitation","member invite","team invite","inviter"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "good", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "good",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "not_natural", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "session_management",
+      "label": "Session management (refresh tokens, rotation)",
+      "category": "auth",
+      "description": "Gestion avancée de sessions, rotation de tokens.",
+      "keywords": ["session","refresh token","token rotation","jwt refresh","session management"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "good",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "good",
+        "react-native": "good", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "good", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "stripe_checkout",
+      "label": "Paiement Stripe (checkout unique)",
+      "category": "payments",
+      "description": "Page de paiement Stripe, webhooks, confirmation.",
+      "keywords": ["stripe","payment","checkout","carte bancaire","paiement","pay","billing"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "ideal", "solito": "good",
+        "react-native": "good", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "not_natural", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "stripe_recurring",
+      "label": "Abonnements récurrents (Stripe Billing)",
+      "category": "payments",
+      "description": "Abonnements mensuels/annuels, pause, annulation, upgrade.",
+      "keywords": ["subscription","abonnement","recurring","stripe billing","monthly plan","annual plan","upgrade","downgrade"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "ideal", "solito": "good",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "hard", "game-expostack": "hard", "electron": "good",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "stripe_connect",
+      "label": "Stripe Connect (marketplace, split payments)",
+      "category": "payments",
+      "description": "Plateforme multi-vendeurs, split paiement, onboarding vendeurs.",
+      "keywords": ["stripe connect","marketplace","split payment","vendor","multi-vendor","platform payment"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "not_natural", "game-expostack": "not_natural", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "in_app_purchases",
+      "label": "Achats in-app (Apple IAP / Google Play)",
+      "category": "payments",
+      "description": "Achats natifs in-app iOS et Android.",
+      "keywords": ["in-app purchase","iap","apple iap","google play billing","in app buy","achat in-app"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "hard", "turborepo-python": "not_natural", "t3-stack": "not_natural", "solito": "good",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "not_natural", "astro": "not_natural", "browser-ext": "not_natural", "react-vite": "not_natural",
+        "nextjs": "not_natural", "streamlit": "not_natural", "game-expostack": "ok", "electron": "hard",
+        "tauri": "hard", "enterprise-pentagon": "hard"
+      }
+    },
+    {
+      "id": "paypal_payments",
+      "label": "PayPal / crypto payments",
+      "category": "payments",
+      "description": "Intégration PayPal, crypto via Coinbase ou Stripe Crypto.",
+      "keywords": ["paypal","crypto","bitcoin","coinbase","web3 payment","crypto payment"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "hard", "react-vite": "good",
+        "nextjs": "good", "streamlit": "hard", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "good"
+      }
+    },
+
+    {
+      "id": "email_transactional",
+      "label": "Emails transactionnels (Resend / SendGrid)",
+      "category": "notifications",
+      "description": "Emails de bienvenue, confirmations, alertes, templates React Email.",
+      "keywords": ["email","sendgrid","resend","mailgun","brevo","smtp","transactional email","mail"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "ideal", "solito": "good",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "good", "browser-ext": "hard", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "push_notifications",
+      "label": "Push notifications (FCM / APNS / Expo)",
+      "category": "notifications",
+      "description": "Notifs push iOS, Android, web. Expo Push, Firebase FCM.",
+      "keywords": ["push notification","fcm","apns","firebase notification","expo push","web push","notif"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "good", "expostack-realtime": "ideal", "expostack-offline": "ideal",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "ok", "solito": "ideal",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "ok", "streamlit": "not_natural", "game-expostack": "good", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "telegram_bot",
+      "label": "Telegram Bot",
+      "category": "notifications",
+      "description": "Notifications & commandes via bot Telegram.",
+      "keywords": ["telegram","telegram bot","bot telegram","telegraf","grammy"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ideal", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "good", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "discord_webhook",
+      "label": "Discord Integration",
+      "category": "notifications",
+      "description": "Webhooks Discord, bot commands, notifications de canaux.",
+      "keywords": ["discord","discord bot","discord webhook","discord notification"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ideal", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "ok", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "sms_notifications",
+      "label": "SMS (Twilio / Vonage)",
+      "category": "notifications",
+      "description": "Envoi de SMS transactionnels, OTP, alertes.",
+      "keywords": ["sms","twilio","vonage","text message","otp sms","sms notification"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "good",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "ok", "game-expostack": "hard", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "in_app_notifications",
+      "label": "Notifications in-app (bell, feed)",
+      "category": "notifications",
+      "description": "Centre de notifications in-app, badge, historique.",
+      "keywords": ["notification center","bell notification","in-app notification","notification feed","badge"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "ideal", "expostack-realtime": "ideal", "expostack-offline": "ideal",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "ideal",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "good", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "good", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "llm_integration",
+      "label": "LLM / IA générative (GPT, Claude, Gemini)",
+      "category": "ai_ml",
+      "description": "Intégration LLM pour complétion, chat, génération de texte.",
+      "keywords": ["llm","gpt","claude","chatgpt","openai","anthropic","gemini","ai generation","generative ai","ia générative"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ideal", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ideal", "game-expostack": "ok", "electron": "good",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "rag_vector_search",
+      "label": "RAG / Recherche vectorielle",
+      "category": "ai_ml",
+      "description": "Indexation vectorielle, embeddings, recherche sémantique, Pinecone/pgvector.",
+      "keywords": ["rag","vector search","embedding","pinecone","pgvector","semantic search","retrieval","recherche sémantique"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ideal", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "hard",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "ideal", "game-expostack": "not_natural", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "ai_image_gen",
+      "label": "Génération d'images IA (DALL-E, Nanobana, SD)",
+      "category": "ai_ml",
+      "description": "DALL-E, Midjourney, Stable Diffusion, Nanobana, ComfyUI.",
+      "keywords": ["image generation","dall-e","dalle","midjourney","stable diffusion","nanobana","ai image","generate image","image gen","comfyui"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ideal", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ideal", "game-expostack": "ok", "electron": "good",
+        "tauri": "ok", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "audio_transcription",
+      "label": "Audio / Transcription (Whisper, STT)",
+      "category": "ai_ml",
+      "description": "Enregistrement voix, Whisper, transcription, speech-to-text.",
+      "keywords": ["audio","transcription","whisper","speech to text","stt","voice recognition","microphone","enregistrement","voix"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ideal", "expostack-realtime": "ideal", "expostack-offline": "ok",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "good",
+        "react-native": "good", "flutter": "good", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "good", "react-vite": "good",
+        "nextjs": "good", "streamlit": "ideal", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "ai_code_gen",
+      "label": "Génération / complétion de code IA",
+      "category": "ai_ml",
+      "description": "Autocomplete, génération de code, assistant développeur.",
+      "keywords": ["code generation","code completion","copilot","ai coding","code assistant","generate code"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ideal", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "hard",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ideal", "react-vite": "good",
+        "nextjs": "good", "streamlit": "good", "game-expostack": "hard", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "embeddings_semantic",
+      "label": "Embeddings & similarité sémantique",
+      "category": "ai_ml",
+      "description": "Calcul d'embeddings, cosine similarity, clustering.",
+      "keywords": ["embedding","semantic similarity","cosine","vector embedding","text embedding"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ideal", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "hard",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "ideal", "game-expostack": "not_natural", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "ai_moderation",
+      "label": "Modération de contenu IA",
+      "category": "ai_ml",
+      "description": "Détection spam, nsfw, contenu toxique via API de modération.",
+      "keywords": ["moderation","content moderation","spam detection","nsfw","toxic content","ai safety"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ideal", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "ok",
+        "react-native": "ok", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "good", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "ai_personalization",
+      "label": "Personnalisation IA / recommandations",
+      "category": "ai_ml",
+      "description": "Recommandations personnalisées, scoring utilisateur, A/B IA.",
+      "keywords": ["recommendation","recommandation","personalization","personalisation","ai recommendation","collaborative filtering"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ideal", "expostack-realtime": "good", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "ideal", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "websocket_realtime",
+      "label": "Real-time / WebSocket",
+      "category": "realtime",
+      "description": "Socket.io, Partykit, WS — synchronisation temps réel.",
+      "keywords": ["websocket","realtime","real-time","socket.io","live sync","temps réel","temps-réel"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "ideal", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "ok", "solito": "good",
+        "react-native": "good", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "good", "streamlit": "ok", "game-expostack": "ideal", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "sse_streaming",
+      "label": "Server-Sent Events / Streaming",
+      "category": "realtime",
+      "description": "SSE, streaming de réponses IA, données en continu.",
+      "keywords": ["sse","server sent events","streaming","stream response","streaming ai","flux données"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ideal", "expostack-realtime": "ideal", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ideal", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "collaborative_editing",
+      "label": "Édition collaborative (CRDT, OT)",
+      "category": "realtime",
+      "description": "Collaboration en temps réel sur documents, CRDT, Yjs, OT.",
+      "keywords": ["collaboration","collaborative editing","crdt","yjs","operational transform","co-édition","concurrent editing"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "good", "expostack-realtime": "ideal", "expostack-offline": "good",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "ok", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "ok", "astro": "hard", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "good", "streamlit": "hard", "game-expostack": "hard", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "presence_tracking",
+      "label": "Présence utilisateur / curseurs en direct",
+      "category": "realtime",
+      "description": "Voir qui est en ligne, curseurs, statuts de présence.",
+      "keywords": ["presence","online users","live cursor","cursor sharing","qui est en ligne","online indicator"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "good", "expostack-realtime": "ideal", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "ok", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "ok", "astro": "hard", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "good", "streamlit": "hard", "game-expostack": "ideal", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "live_activity_feed",
+      "label": "Fil d'activité en direct",
+      "category": "realtime",
+      "description": "Stream d'événements, historique d'actions, audit live.",
+      "keywords": ["activity feed","live feed","event stream","audit trail live","fil activité","journal activité"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "ideal", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "good",
+        "react-native": "good", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "good", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "file_upload_s3",
+      "label": "Upload de fichiers (AWS S3 / R2)",
+      "category": "storage",
+      "description": "Upload fichiers, images, vidéos vers S3/R2, URLs signées.",
+      "keywords": ["s3","upload","file upload","aws s3","r2","bucket","cloudflare r2","téléversement","fichier upload"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "good",
+        "react-native": "good", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "image_optimization",
+      "label": "Optimisation d'images (Next/Image, Cloudflare)",
+      "category": "storage",
+      "description": "Redimensionnement, compression, WebP, CDN d'images.",
+      "keywords": ["image optimization","next image","cloudflare images","imgix","resizing","webp","image cdn"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "good", "solito": "good",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ideal", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "video_processing",
+      "label": "Traitement vidéo (Mux, FFmpeg)",
+      "category": "storage",
+      "description": "Upload vidéo, transcodage, streaming HLS, thumbnails.",
+      "keywords": ["video","mux","ffmpeg","video upload","hls","transcoding","video processing","vidéo"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "good", "t3-stack": "ok", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "pdf_generation",
+      "label": "Génération de PDF",
+      "category": "storage",
+      "description": "Factures, rapports, exports PDF via Puppeteer, PDFKit, React PDF.",
+      "keywords": ["pdf","pdf generation","invoice pdf","report pdf","puppeteer","pdfkit","react pdf","génération pdf"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "good", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "ideal", "game-expostack": "not_natural", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "document_store",
+      "label": "Stockage de documents (Notion-like)",
+      "category": "storage",
+      "description": "Stockage structuré de documents, versioning, attachements.",
+      "keywords": ["document store","document management","content store","file manager","gestionnaire documents","versioning files"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "good",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "hard", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "not_natural", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "cron_jobs",
+      "label": "Cron Jobs / Tâches planifiées",
+      "category": "infra",
+      "description": "Tâches périodiques, scheduler, Inngest, Bull/BullMQ.",
+      "keywords": ["cron","cron job","scheduled task","scheduler","inngest","bull","bullmq","periodic task","tâche planifiée"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "ok",
+        "react-native": "not_natural", "flutter": "not_natural", "swiftui": "not_natural", "kotlin": "not_natural",
+        "vanilla-web": "hard", "astro": "ok", "browser-ext": "not_natural", "react-vite": "hard",
+        "nextjs": "good", "streamlit": "good", "game-expostack": "ok", "electron": "ok",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "background_jobs",
+      "label": "Background Jobs / Queues",
+      "category": "infra",
+      "description": "Files d'attente, workers, processing asynchrone (BullMQ, Celery).",
+      "keywords": ["queue","worker","background job","async job","bullmq","celery","job queue","redis queue"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "hard",
+        "react-native": "not_natural", "flutter": "not_natural", "swiftui": "not_natural", "kotlin": "not_natural",
+        "vanilla-web": "hard", "astro": "ok", "browser-ext": "not_natural", "react-vite": "hard",
+        "nextjs": "good", "streamlit": "ok", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "rate_limiting",
+      "label": "Rate Limiting / Throttling",
+      "category": "infra",
+      "description": "Limitation de taux, protection API, abuse prevention.",
+      "keywords": ["rate limit","throttle","rate limiting","api protection","abuse prevention","quota"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "ok",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "hard", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "redis_caching",
+      "label": "Cache Redis / Upstash",
+      "category": "infra",
+      "description": "Mise en cache Redis, sessions, rate limiting, pub/sub.",
+      "keywords": ["redis","cache","caching","upstash","redis cache","pub/sub","cache layer"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ideal", "expostack-realtime": "ideal", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "ok",
+        "react-native": "not_natural", "flutter": "not_natural", "swiftui": "not_natural", "kotlin": "not_natural",
+        "vanilla-web": "hard", "astro": "ok", "browser-ext": "not_natural", "react-vite": "hard",
+        "nextjs": "ideal", "streamlit": "good", "game-expostack": "good", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "full_text_search",
+      "label": "Recherche full-text (Algolia, Typesense, pg)",
+      "category": "infra",
+      "description": "Recherche textuelle avancée, facettes, highlighting.",
+      "keywords": ["search","full-text search","algolia","typesense","elasticsearch","meilisearch","recherche","fulltext"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ideal", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "good", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "analytics_events",
+      "label": "Analytics & événements (Posthog, Mixpanel)",
+      "category": "infra",
+      "description": "Tracking événements, funnels, rétention, A/B testing.",
+      "keywords": ["analytics","posthog","mixpanel","amplitude","event tracking","funnel","ab test","a/b testing","statistiques"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "good",
+        "react-native": "good", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "good", "astro": "good", "browser-ext": "good", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ideal", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "feature_flags",
+      "label": "Feature Flags / LaunchDarkly",
+      "category": "infra",
+      "description": "Toggles de fonctionnalités, déploiements progressifs.",
+      "keywords": ["feature flag","launchdarkly","posthog flags","feature toggle","kill switch","progressive rollout"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "ok", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "api_versioning",
+      "label": "API versioning & docs (OpenAPI, Swagger)",
+      "category": "infra",
+      "description": "Versioning d'API, documentation Swagger/OpenAPI auto-générée.",
+      "keywords": ["api versioning","swagger","openapi","api documentation","api docs","versioning api"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "hard",
+        "react-native": "not_natural", "flutter": "not_natural", "swiftui": "not_natural", "kotlin": "not_natural",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "hard",
+        "nextjs": "good", "streamlit": "good", "game-expostack": "not_natural", "electron": "hard",
+        "tauri": "hard", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "admin_dashboard",
+      "label": "Admin Dashboard / Backoffice",
+      "category": "ui",
+      "description": "Panel d'administration, gestion users, stats, tables.",
+      "keywords": ["admin","dashboard","backoffice","admin panel","administration","tableau de bord","back-office"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "ideal", "solito": "ok",
+        "react-native": "hard", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "ideal", "game-expostack": "hard", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "dark_mode",
+      "label": "Mode sombre / Theming dynamique",
+      "category": "ui",
+      "description": "Dark/light mode, tokens CSS, thèmes multiples.",
+      "keywords": ["dark mode","light mode","theming","theme","sombre","mode nuit","color scheme"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "good",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "ideal", "solito": "ideal",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "good", "astro": "ideal", "browser-ext": "good", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "good", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "i18n_multilang",
+      "label": "Internationalisation (i18n, multi-langues)",
+      "category": "ui",
+      "description": "Traductions, locale, RTL, pluralisation.",
+      "keywords": ["i18n","internationalization","multilingual","translation","locale","rtl","multi-language","traduction"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "good",
+        "turborepo-nest": "ideal", "turborepo-python": "ok", "t3-stack": "ideal", "solito": "ideal",
+        "react-native": "good", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "ideal", "browser-ext": "good", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "landing_page",
+      "label": "Landing Page / Marketing",
+      "category": "ui",
+      "description": "Page d'accueil marketing, SEO, conversion, sections hero.",
+      "keywords": ["landing page","marketing","hero","seo","waitlist","lead generation","homepage","page d'accueil"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "hard", "expostack-offline": "hard",
+        "turborepo-nest": "ok", "turborepo-python": "hard", "t3-stack": "good", "solito": "good",
+        "react-native": "not_natural", "flutter": "not_natural", "swiftui": "not_natural", "kotlin": "not_natural",
+        "vanilla-web": "good", "astro": "ideal", "browser-ext": "not_natural", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "not_natural", "game-expostack": "hard", "electron": "hard",
+        "tauri": "hard", "enterprise-pentagon": "ok"
+      }
+    },
+    {
+      "id": "design_system",
+      "label": "Design System / Composants UI",
+      "category": "ui",
+      "description": "Bibliothèque de composants, Storybook, tokens de design.",
+      "keywords": ["design system","component library","storybook","ui components","shadcn","radix","tailwind components"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ok", "t3-stack": "ideal", "solito": "ideal",
+        "react-native": "good", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "good", "browser-ext": "ok", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "data_tables",
+      "label": "Tables de données / DataGrid",
+      "category": "ui",
+      "description": "Tableaux paginés, triables, filtrables, exports CSV.",
+      "keywords": ["data table","datagrid","table","pagination","sorting","filter table","tanstack table","csv export"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "ideal", "solito": "ok",
+        "react-native": "ok", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "ideal", "game-expostack": "not_natural", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "charts_analytics",
+      "label": "Graphiques / Visualisation (Recharts, D3)",
+      "category": "ui",
+      "description": "Charts, graphes, dashboards analytiques, recharts, d3.",
+      "keywords": ["chart","graph","recharts","d3","visualization","dashboard chart","analytics dashboard","graphique"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "good", "browser-ext": "ok", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "ideal", "game-expostack": "ok", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "onboarding_flow",
+      "label": "Onboarding / Wizard multi-étapes",
+      "category": "ui",
+      "description": "Flux d'onboarding, stepper, tour produit, setup guide.",
+      "keywords": ["onboarding","wizard","stepper","product tour","setup guide","getting started","first run"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "good",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "good", "solito": "ideal",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "good", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "good"
+      }
+    },
+
+    {
+      "id": "github_integration",
+      "label": "Intégration GitHub (API, Webhooks)",
+      "category": "integration",
+      "description": "GitHub API, repos, issues, PRs, webhooks, OAuth.",
+      "keywords": ["github","github api","github webhook","github integration","repository","pull request","github oauth"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ideal", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ideal", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "good", "game-expostack": "hard", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "google_workspace",
+      "label": "Google Workspace (Calendar, Drive, Sheets)",
+      "category": "integration",
+      "description": "APIs Google: Calendar, Drive, Sheets, Gmail.",
+      "keywords": ["google calendar","google drive","google sheets","gmail api","google workspace","google api"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ideal", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ideal", "game-expostack": "hard", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "slack_integration",
+      "label": "Slack (Bot, API, notifications)",
+      "category": "integration",
+      "description": "Bot Slack, messages, slash commands, integrations.",
+      "keywords": ["slack","slack bot","slack api","slack notification","slack integration","slack webhook"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ideal", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "good", "game-expostack": "hard", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "webhooks_outbound",
+      "label": "Webhooks sortants",
+      "category": "integration",
+      "description": "Envoi de webhooks à des systèmes tiers, retry, logs.",
+      "keywords": ["webhook","outbound webhook","webhook delivery","zapier","make.com","integromat"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "hard", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "calendar_scheduling",
+      "label": "Calendrier / Prise de rendez-vous",
+      "category": "integration",
+      "description": "Booking, disponibilités, Cal.com, calendrier intégré.",
+      "keywords": ["calendar","booking","appointment","scheduling","cal.com","rendez-vous","disponibilité","réservation"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ok", "t3-stack": "good", "solito": "good",
+        "react-native": "good", "flutter": "good", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "not_natural", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "not_natural", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "deep_linking",
+      "label": "Deep Links / Universal Links",
+      "category": "mobile",
+      "description": "Liens profonds iOS/Android, Universal Links, App Links.",
+      "keywords": ["deep link","universal link","app link","deep linking","schema uri","lien profond"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "good",
+        "turborepo-nest": "hard", "turborepo-python": "not_natural", "t3-stack": "hard", "solito": "ideal",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "hard", "astro": "hard", "browser-ext": "not_natural", "react-vite": "hard",
+        "nextjs": "ok", "streamlit": "not_natural", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "hard"
+      }
+    },
+    {
+      "id": "offline_sync",
+      "label": "Mode offline / Sync local-serveur",
+      "category": "mobile",
+      "description": "Fonctionnement hors-ligne, synchronisation différée, SQLite local.",
+      "keywords": ["offline","offline first","offline sync","sqlite","local storage","local db","mode hors ligne","synchronisation"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "hard", "expostack-offline": "ideal",
+        "turborepo-nest": "hard", "turborepo-python": "not_natural", "t3-stack": "hard", "solito": "good",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "hard", "browser-ext": "good", "react-vite": "ok",
+        "nextjs": "ok", "streamlit": "not_natural", "game-expostack": "ok", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ok"
+      }
+    },
+    {
+      "id": "biometric_auth",
+      "label": "Authentification biométrique",
+      "category": "mobile",
+      "description": "Face ID, Touch ID, empreinte digitale, LocalAuthentication.",
+      "keywords": ["biometric","face id","touch id","fingerprint","face recognition","authentification biométrique"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "good",
+        "turborepo-nest": "not_natural", "turborepo-python": "not_natural", "t3-stack": "not_natural", "solito": "ideal",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "not_natural", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "ok", "streamlit": "not_natural", "game-expostack": "not_natural", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ok"
+      }
+    },
+    {
+      "id": "camera_media",
+      "label": "Caméra / Accès médias natifs",
+      "category": "mobile",
+      "description": "Photo, vidéo, galerie, accès capteurs (expo-camera, AVFoundation).",
+      "keywords": ["camera","photo","gallery","media picker","expo camera","avfoundation","device camera","caméra"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "good",
+        "turborepo-nest": "not_natural", "turborepo-python": "not_natural", "t3-stack": "not_natural", "solito": "ideal",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "not_natural", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "ok", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "not_natural"
+      }
+    },
+    {
+      "id": "eas_build",
+      "label": "EAS Build / App Store Deployment",
+      "category": "mobile",
+      "description": "Build et publication iOS/Android via Expo EAS, OTA updates.",
+      "keywords": ["eas","eas build","app store","play store","expo build","ota update","expo go","deploy mobile"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "ideal", "expostack-realtime": "ideal", "expostack-offline": "ideal",
+        "turborepo-nest": "not_natural", "turborepo-python": "not_natural", "t3-stack": "not_natural", "solito": "ideal",
+        "react-native": "ideal", "flutter": "not_natural", "swiftui": "not_natural", "kotlin": "not_natural",
+        "vanilla-web": "not_natural", "astro": "not_natural", "browser-ext": "not_natural", "react-vite": "not_natural",
+        "nextjs": "not_natural", "streamlit": "not_natural", "game-expostack": "ideal", "electron": "not_natural",
+        "tauri": "not_natural", "enterprise-pentagon": "hard"
+      }
+    },
+    {
+      "id": "map_geolocation",
+      "label": "Carte / Géolocalisation",
+      "category": "mobile",
+      "description": "Google Maps, Mapbox, expo-location, géocodage.",
+      "keywords": ["map","geolocation","gps","google maps","mapbox","location","geo","carte","géolocalisation"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "ok", "expostack-realtime": "good", "expostack-offline": "good",
+        "turborepo-nest": "ok", "turborepo-python": "ok", "t3-stack": "ok", "solito": "ideal",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "good", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "good", "streamlit": "good", "game-expostack": "ideal", "electron": "good",
+        "tauri": "ok", "enterprise-pentagon": "good"
+      }
+    },
+
+    {
+      "id": "embeddable_widget",
+      "label": "Widget Embeddable (JS snippet)",
+      "category": "sdk_widget",
+      "description": "Widget JS à embarquer sur n'importe quel site via balise script.",
+      "keywords": ["widget","embed","embeddable","js snippet","script tag","chat widget","livechat","iframe widget"],
+      "stacks": {
+        "expostack": "hard", "expostack-ai": "ok", "expostack-realtime": "good", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "good", "solito": "hard",
+        "react-native": "not_natural", "flutter": "not_natural", "swiftui": "not_natural", "kotlin": "not_natural",
+        "vanilla-web": "ideal", "astro": "ok", "browser-ext": "hard", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "hard", "game-expostack": "hard", "electron": "hard",
+        "tauri": "hard", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "js_sdk",
+      "label": "SDK JavaScript publié (npm)",
+      "category": "sdk_widget",
+      "description": "Librairie JS/TS pour développeurs tiers, publiée sur npm.",
+      "keywords": ["sdk","npm package","javascript sdk","typescript sdk","library","npm publish","developer sdk"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ok", "t3-stack": "ok", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "good", "streamlit": "not_natural", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "white_label",
+      "label": "White Label / Personnalisation client",
+      "category": "sdk_widget",
+      "description": "Marque blanche, custom domain, personnalisation des couleurs/logos.",
+      "keywords": ["white label","white-label","custom domain","branded","custom branding","marque blanche","personnalisation client"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ok", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "hard", "game-expostack": "hard", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "audit_logs",
+      "label": "Logs d'audit",
+      "category": "security",
+      "description": "Historique des actions utilisateurs, compliance, SIEM.",
+      "keywords": ["audit log","audit trail","compliance","activity log","history log","journal d'audit","traçabilité"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "data_encryption",
+      "label": "Chiffrement des données (at rest & in transit)",
+      "category": "security",
+      "description": "AES, TLS, chiffrement end-to-end, gestion des clés.",
+      "keywords": ["encryption","chiffrement","end-to-end","e2e","tls","aes","at rest","key management","cryptography"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "good",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "ok", "solito": "ok",
+        "react-native": "good", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "gdpr_compliance",
+      "label": "RGPD / Conformité (consentement, suppression)",
+      "category": "security",
+      "description": "Bannière cookies, suppression compte, export données, DPO.",
+      "keywords": ["gdpr","rgpd","privacy","consentement","cookie banner","data protection","dpo","conformité"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "good", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "secrets_management",
+      "label": "Gestion des secrets (Vault, doppler)",
+      "category": "security",
+      "description": "Variables d'environnement sécurisées, rotation, Vault/Doppler.",
+      "keywords": ["secrets","vault","doppler","env vars","api keys management","secret rotation","hashicorp vault"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "ok",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "hard", "astro": "ok", "browser-ext": "hard", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "good", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "ddos_protection",
+      "label": "Protection DDoS / WAF",
+      "category": "security",
+      "description": "Cloudflare WAF, protection DDoS, géo-blocage, IP filtering.",
+      "keywords": ["ddos","waf","cloudflare","protection ddos","geo blocking","ip filter","firewall"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "ok", "solito": "ok",
+        "react-native": "not_natural", "flutter": "not_natural", "swiftui": "not_natural", "kotlin": "not_natural",
+        "vanilla-web": "ok", "astro": "good", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "hard",
+        "tauri": "hard", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "ci_cd_pipeline",
+      "label": "CI/CD Pipeline (GitHub Actions, Vercel)",
+      "category": "devops",
+      "description": "Pipeline automatisé tests/lint/build/deploy.",
+      "keywords": ["ci cd","github actions","vercel deploy","pipeline","continuous integration","continuous deployment","devops"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "good",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "ideal", "solito": "good",
+        "react-native": "good", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "good", "astro": "ideal", "browser-ext": "good", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "good", "game-expostack": "good", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "docker_deploy",
+      "label": "Docker / Conteneurisation",
+      "category": "devops",
+      "description": "Dockerfile, docker-compose, déploiement conteneurisé.",
+      "keywords": ["docker","container","dockerfile","docker-compose","containerization","kubernetes","k8s"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "good", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "ok",
+        "react-native": "not_natural", "flutter": "not_natural", "swiftui": "not_natural", "kotlin": "not_natural",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "ideal", "game-expostack": "ok", "electron": "hard",
+        "tauri": "hard", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "edge_deployment",
+      "label": "Déploiement Edge (Cloudflare Workers, Vercel Edge)",
+      "category": "devops",
+      "description": "Fonctions edge, latence faible, Cloudflare Workers, Vercel Edge.",
+      "keywords": ["edge","cloudflare workers","edge function","vercel edge","edge computing","edge deploy","deno deploy"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ok", "turborepo-python": "hard", "t3-stack": "ok", "solito": "ok",
+        "react-native": "not_natural", "flutter": "not_natural", "swiftui": "not_natural", "kotlin": "not_natural",
+        "vanilla-web": "ok", "astro": "ideal", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "not_natural", "game-expostack": "hard", "electron": "not_natural",
+        "tauri": "not_natural", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "error_monitoring",
+      "label": "Monitoring d'erreurs (Sentry, BetterStack)",
+      "category": "devops",
+      "description": "Tracking d'erreurs, alertes, stack traces, Sentry/BetterStack.",
+      "keywords": ["sentry","bugsnag","error tracking","monitoring","error monitoring","alerting","betterstack"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "good",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "ideal", "solito": "ideal",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "good", "astro": "ideal", "browser-ext": "good", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "good", "game-expostack": "ideal", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "log_aggregation",
+      "label": "Agrégation de logs (Datadog, Loki, Axiom)",
+      "category": "devops",
+      "description": "Centralisation des logs, recherche, dashboards opérationnels.",
+      "keywords": ["logging","logs","datadog","loki","axiom","log aggregation","structured logs","observability"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "good", "expostack-realtime": "good", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "ok",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "hard", "astro": "ok", "browser-ext": "hard", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "good", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "database_relational",
+      "label": "Base de données relationnelle (PostgreSQL)",
+      "category": "data",
+      "description": "PostgreSQL, MySQL, Drizzle ORM, Prisma.",
+      "keywords": ["postgresql","postgres","mysql","database","drizzle","prisma","orm","relational db","base de données"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "ideal", "expostack-realtime": "ideal", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "ideal", "solito": "ideal",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "ok",
+        "vanilla-web": "hard", "astro": "good", "browser-ext": "not_natural", "react-vite": "hard",
+        "nextjs": "ideal", "streamlit": "ideal", "game-expostack": "good", "electron": "good",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "database_nosql",
+      "label": "Base de données NoSQL (MongoDB, Firestore)",
+      "category": "data",
+      "description": "MongoDB, Firestore, DynamoDB, documents JSON.",
+      "keywords": ["mongodb","firestore","dynamodb","nosql","document db","firebase","cosmos db"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ideal", "expostack-realtime": "ideal", "expostack-offline": "good",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "good",
+        "react-native": "good", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "good", "streamlit": "ideal", "game-expostack": "good", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "data_export",
+      "label": "Export de données (CSV, Excel, JSON)",
+      "category": "data",
+      "description": "Export de tables et rapports en CSV, Excel, JSON.",
+      "keywords": ["export","csv export","excel","xlsx","data export","download data","export csv"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ideal", "game-expostack": "not_natural", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "data_import",
+      "label": "Import de données (CSV, Excel, bulk upload)",
+      "category": "data",
+      "description": "Import CSV/Excel, validation, mapping colonnes, bulk insert.",
+      "keywords": ["import","csv import","bulk upload","data import","excel import","batch import"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ideal", "game-expostack": "not_natural", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "data_migration",
+      "label": "Migrations de base de données",
+      "category": "data",
+      "description": "Migrations versionnées, rollback, Drizzle Kit, Prisma migrate.",
+      "keywords": ["migration","database migration","schema migration","drizzle kit","prisma migrate","alembic"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "ideal", "expostack-realtime": "ideal", "expostack-offline": "good",
+        "turborepo-nest": "ideal", "turborepo-python": "ideal", "t3-stack": "ideal", "solito": "ideal",
+        "react-native": "hard", "flutter": "hard", "swiftui": "hard", "kotlin": "ok",
+        "vanilla-web": "hard", "astro": "ok", "browser-ext": "not_natural", "react-vite": "hard",
+        "nextjs": "ideal", "streamlit": "good", "game-expostack": "ok", "electron": "good",
+        "tauri": "ideal", "enterprise-pentagon": "ideal"
+      }
+    },
+
+    {
+      "id": "product_catalog",
+      "label": "Catalogue produits",
+      "category": "commerce",
+      "description": "Gestion des produits, catégories, variantes, stocks.",
+      "keywords": ["product","catalog","catalogue","inventory","stock","sku","product management"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "ideal", "solito": "good",
+        "react-native": "good", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "ideal", "browser-ext": "not_natural", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "not_natural", "electron": "good",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "shopping_cart",
+      "label": "Panier d'achat",
+      "category": "commerce",
+      "description": "Gestion du panier, quantités, remises, checkout.",
+      "keywords": ["cart","shopping cart","panier","checkout cart","add to cart","basket"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ok", "t3-stack": "ideal", "solito": "good",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "good", "browser-ext": "not_natural", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "not_natural", "game-expostack": "not_natural", "electron": "good",
+        "tauri": "ok", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "digital_downloads",
+      "label": "Téléchargements numériques",
+      "category": "commerce",
+      "description": "Vente de fichiers numériques, licences, URLs signées.",
+      "keywords": ["digital download","file purchase","license key","gumroad","lemon squeezy","digital product","téléchargement numérique"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "good", "t3-stack": "ideal", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ideal", "browser-ext": "not_natural", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "marketplace",
+      "label": "Marketplace (multi-vendeurs)",
+      "category": "commerce",
+      "description": "Place de marché, comptes vendeurs, commissions, reviews.",
+      "keywords": ["marketplace","multi-vendor","vendor","seller","commission","market place","place de marché"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "good", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "hard", "kotlin": "hard",
+        "vanilla-web": "hard", "astro": "ok", "browser-ext": "not_natural", "react-vite": "ok",
+        "nextjs": "ideal", "streamlit": "not_natural", "game-expostack": "not_natural", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    },
+    {
+      "id": "loyalty_referral",
+      "label": "Programme de fidélité / parrainage",
+      "category": "commerce",
+      "description": "Points, récompenses, codes promo, système de parrainage.",
+      "keywords": ["loyalty","referral","points","rewards","promo code","parrainage","fidélité","coupon"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "ideal", "turborepo-python": "ok", "t3-stack": "good", "solito": "ok",
+        "react-native": "good", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "not_natural", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "not_natural", "game-expostack": "ok", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "good"
+      }
+    },
+
+    {
+      "id": "game_loop",
+      "label": "Game Loop / Moteur de jeu",
+      "category": "gaming",
+      "description": "Boucle de jeu, delta time, requestAnimationFrame, ECS.",
+      "keywords": ["game loop","game engine","ecs","entity component","animation frame","delta time","game dev"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "hard", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "not_natural", "turborepo-python": "not_natural", "t3-stack": "hard", "solito": "ok",
+        "react-native": "ok", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "good", "astro": "hard", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "hard", "streamlit": "not_natural", "game-expostack": "ideal", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "hard"
+      }
+    },
+    {
+      "id": "multiplayer_networking",
+      "label": "Multijoueur (networking/WebRTC)",
+      "category": "gaming",
+      "description": "Salles multijoueurs, rooms, peers, WebRTC, latency compensation.",
+      "keywords": ["multiplayer","webrtc","peer to peer","room","game room","latency","netcode","game server"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "hard", "expostack-realtime": "ideal", "expostack-offline": "not_natural",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "hard", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "good", "astro": "hard", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "ok", "streamlit": "not_natural", "game-expostack": "ideal", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "leaderboards",
+      "label": "Classements / Leaderboards",
+      "category": "gaming",
+      "description": "Scores, classements globaux et amis, redis sorted sets.",
+      "keywords": ["leaderboard","ranking","score","classement","high score","top players","sorted set"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "ideal", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "ok", "solito": "good",
+        "react-native": "good", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "good", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "good", "streamlit": "ok", "game-expostack": "ideal", "electron": "ideal",
+        "tauri": "good", "enterprise-pentagon": "ok"
+      }
+    },
+    {
+      "id": "in_game_economy",
+      "label": "Économie in-game (monnaie virtuelle)",
+      "category": "gaming",
+      "description": "Monnaie virtuelle, boutique, inventaire, transactions atomiques.",
+      "keywords": ["in-game currency","virtual currency","coins","gems","game shop","inventory","économie jeu"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "good", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ok", "t3-stack": "good", "solito": "ok",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "not_natural", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "good", "streamlit": "not_natural", "game-expostack": "ideal", "electron": "ideal",
+        "tauri": "good", "enterprise-pentagon": "ok"
+      }
+    },
+    {
+      "id": "game_analytics",
+      "label": "Analytics gaming (sessions, rétention)",
+      "category": "gaming",
+      "description": "D1/D7/D30 rétention, sessions, funnels specifiques jeux.",
+      "keywords": ["game analytics","retention","d1 d7","session game","player analytics","funnel game"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "good", "expostack-offline": "ok",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "ok",
+        "react-native": "good", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "not_natural", "browser-ext": "ok", "react-vite": "ok",
+        "nextjs": "ok", "streamlit": "ideal", "game-expostack": "ideal", "electron": "ideal",
+        "tauri": "good", "enterprise-pentagon": "ok"
+      }
+    },
+
+    {
+      "id": "voice_cloning",
+      "label": "Clonage vocal / TTS avancé",
+      "category": "ai_ml",
+      "description": "ElevenLabs, TTS voix custom, clonage vocal, synthèse vocale.",
+      "keywords": ["voice clone","voice cloning","elevenlabs","tts","text to speech","voice synthesis","clonage vocal","synthèse vocale"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ideal", "expostack-realtime": "good", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "good",
+        "nextjs": "good", "streamlit": "ideal", "game-expostack": "ok", "electron": "good",
+        "tauri": "ok", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "accessibility_wcag",
+      "label": "Accessibilité (WCAG 2.1 / ARIA)",
+      "category": "ui",
+      "description": "Conformité WCAG 2.1, ARIA labels, navigation clavier, screen reader.",
+      "keywords": ["accessibility","wcag","aria","a11y","screen reader","keyboard navigation","accessibilité"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ok", "expostack-realtime": "ok", "expostack-offline": "ok",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "ideal", "solito": "good",
+        "react-native": "good", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ideal", "astro": "ideal", "browser-ext": "good", "react-vite": "good",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "good",
+        "tauri": "good", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "drag_drop_ui",
+      "label": "Drag & Drop / Kanban",
+      "category": "ui",
+      "description": "Interfaces drag & drop, Kanban, sortable lists (dnd-kit).",
+      "keywords": ["drag drop","drag and drop","dnd","kanban","sortable","dnd-kit","glisser déposer","réorganisation"],
+      "stacks": {
+        "expostack": "good", "expostack-ai": "ok", "expostack-realtime": "good", "expostack-offline": "ok",
+        "turborepo-nest": "good", "turborepo-python": "ok", "t3-stack": "good", "solito": "ok",
+        "react-native": "ok", "flutter": "good", "swiftui": "good", "kotlin": "good",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ok", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "ok", "game-expostack": "ok", "electron": "ideal",
+        "tauri": "ideal", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "multi_language_ai",
+      "label": "IA multilingue / traduction automatique",
+      "category": "ai_ml",
+      "description": "Traduction automatique, DeepL, Google Translate, détection langue.",
+      "keywords": ["translation","auto translate","deepl","google translate","multilingual ai","langue","traduction automatique"],
+      "stacks": {
+        "expostack": "ok", "expostack-ai": "ideal", "expostack-realtime": "ok", "expostack-offline": "hard",
+        "turborepo-nest": "good", "turborepo-python": "ideal", "t3-stack": "ok", "solito": "ok",
+        "react-native": "ok", "flutter": "ok", "swiftui": "ok", "kotlin": "ok",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "ideal", "react-vite": "good",
+        "nextjs": "good", "streamlit": "ideal", "game-expostack": "ok", "electron": "good",
+        "tauri": "ok", "enterprise-pentagon": "good"
+      }
+    },
+    {
+      "id": "social_features",
+      "label": "Fonctionnalités sociales (follow, like, feed)",
+      "category": "ui",
+      "description": "Feed social, likes, commentaires, système de suivi.",
+      "keywords": ["social","follow","like","feed","comment","timeline","like system","followers","réseau social"],
+      "stacks": {
+        "expostack": "ideal", "expostack-ai": "good", "expostack-realtime": "ideal", "expostack-offline": "ok",
+        "turborepo-nest": "ideal", "turborepo-python": "ok", "t3-stack": "ideal", "solito": "ideal",
+        "react-native": "ideal", "flutter": "ideal", "swiftui": "ideal", "kotlin": "ideal",
+        "vanilla-web": "ok", "astro": "ok", "browser-ext": "not_natural", "react-vite": "ideal",
+        "nextjs": "ideal", "streamlit": "not_natural", "game-expostack": "good", "electron": "ok",
+        "tauri": "ok", "enterprise-pentagon": "ideal"
+      }
+    }
+  ]
+}

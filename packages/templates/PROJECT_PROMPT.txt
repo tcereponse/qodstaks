@@ -1,0 +1,351 @@
+# QOD - Quick Operations Dashboard
+## Application Mobile Autonome (Clone Mobile d'OpenCliw)
+
+---
+
+## 🎯 **Vision du Projet**
+
+**QOD** est l'extension mobile de la version **Atomic Fusion** de Tiger IA. C'est une application React Native complète qui embarque toute l'intelligence du nouveau TUI Unifié (`tigercliw-tui`).
+
+C'est le **clone mobile ultime** d'OpenCliw avec :
+- ✅ **Architecture Fusionnée** (Un seul Gateway pour tout)
+- ✅ **Routage Multi-LLM Dynamique** (DeepSeek, GPT-4, Claude)
+- ✅ **Skills MCP Natifs** (WhatsApp, YouTube, Windows)
+- ✅ **Gestion de Contexte Projet** (Lecture automatique Blueprint/LLMDOC)
+- ✅ **Interface "Cyber-Terminal"** mobile optimisée
+
+---
+
+## 📱 **Qu'est-ce que QOD ?**
+
+QOD = **OpenCliw Mobile Edition**
+
+### **Fonctionnalités Identiques à OpenCliw**
+
+1. **Chat Multi-LLM**
+   - DeepSeek, GPT-4, Claude, Gemini, etc.
+   - Routage automatique selon la tâche
+   - Streaming des réponses
+
+2. **Gestion de Projets**
+   - `/list` - Lister projets
+   - `/stack` - Créer projet (wizard Nuclear)
+   - `/check` - Audit cohérence
+   - `/map` - Carte Mermaid
+   - `/export` - Backup ZIP
+   - `lance [projet]` - Lancer projet
+
+3. **Skills MCP**
+   - YouTube (recherche, transcription)
+   - WhatsApp (envoi messages)
+   - Windows Commands
+   - Tous les skills d'OpenCliw
+
+4. **Sessions & Contexte**
+   - `/new` - Nouvelle session
+   - `/close` - Fermer session
+   - Gestion contexte projet (Blueprint, LLMDOC)
+
+5. **Configuration**
+   - Gestion clés API (10 providers)
+   - Changement de modèle
+   - Configuration skills
+
+---
+
+## 🏗️ **Architecture Technique**
+
+### **Stack Complète**
+
+```
+┌─────────────────────────────────────────┐
+│         QOD MOBILE APP                  │
+│         (React Native)                  │
+├─────────────────────────────────────────┤
+│  Screens:                               │
+│  - Dashboard                            │
+│  - Chat                                 │
+│  - Projects                             │
+│  - Skills                               │
+│  - Config                               │
+└──────────────┬──────────────────────────┘
+               │ WebSocket + HTTP
+               ↓
+┌─────────────────────────────────────────┐
+│      QOD GATEWAY (Node.js)              │
+│      (Clone de openclaw-gateway)        │
+├─────────────────────────────────────────┤
+│  - Routage multi-LLM                    │
+│  - Gestion sessions                     │
+│  - WebSocket Server                     │
+│  - API REST                             │
+└──────────────┬──────────────────────────┘
+               │
+      ┌────────┴────────┐
+      ↓                 ↓
+┌──────────┐    ┌──────────────┐
+│ Services │    │ Skills (MCP) │
+│          │    │              │
+│ - Chat   │    │ - YouTube    │
+│ - Projects│   │ - WhatsApp   │
+│ - Config │    │ - Windows    │
+└──────────┘    └──────────────┘
+```
+
+### **Technologies**
+
+#### **Frontend Mobile**
+- React Native (Expo) - Expo Stack SDK 50+
+- TypeScript
+- Tailwind CSS (NativeWind) pour un design Premium
+- Zustand (State Management)
+- TigerClient (WebSockets unifiés)
+
+#### **Backend (Gateway)**
+- Node.js + TypeScript
+- Express.js
+- Socket.io
+- Prisma (base de données)
+- JWT Auth
+
+#### **Services**
+- OpenClaw Service (routage IA)
+- Project Manager Service
+- Consistency Service
+- Skills Manager
+
+#### **Skills (MCP)**
+- YouTube Skill
+- WhatsApp Skill
+- Windows Commands Skill
+- Extensible (nouveaux skills)
+
+---
+
+## 📂 **Structure du Projet**
+
+```
+e:\opencliw\Cliwtigeria\PROJET\QOD\
+├── mobile/                    # App React Native
+│   ├── src/
+│   │   ├── screens/
+│   │   ├── components/
+│   │   ├── services/
+│   │   ├── store/
+│   │   └── navigation/
+│   ├── app.json
+│   └── package.json
+│
+├── gateway/                   # Backend Gateway
+│   ├── src/
+│   │   ├── api/
+│   │   ├── websocket/
+│   │   ├── services/
+│   │   ├── middleware/
+│   │   └── utils/
+│   ├── prisma/
+│   └── package.json
+│
+├── services/                  # Services partagés
+│   ├── openclaw-service/
+│   ├── project-manager/
+│   ├── consistency-service/
+│   └── skills-manager/
+│
+├── skills/                    # Skills MCP
+│   ├── youtube/
+│   ├── whatsapp/
+│   └── windows-commands/
+│
+├── shared/                    # Code partagé
+│   ├── types/
+│   ├── utils/
+│   └── constants/
+│
+├── docs/                      # Documentation
+│   ├── API.md
+│   ├── SKILLS.md
+│   └── DEPLOYMENT.md
+│
+├── scripts/                   # Scripts utilitaires
+│   ├── start-dev.cmd
+│   ├── build-mobile.cmd
+│   └── deploy.cmd
+│
+├── PROJECT_PROMPT.md
+├── IMPLEMENTATION_PLAN.md
+├── TASK.md
+├── README.md
+└── package.json               # Root package
+```
+
+---
+
+## 🎨 **Interface Mobile**
+
+### **Écrans Principaux**
+
+1. **Dashboard**
+   - Statut connexion
+   - Modèle IA actif
+   - Projets récents
+   - Skills actifs
+   - Notifications
+
+2. **Chat**
+   - Interface style terminal
+   - Historique messages
+   - Commandes rapides
+   - Streaming réponses
+
+3. **Projects**
+   - Liste projets
+   - Détails projet
+   - Actions (lancer, auditer, exporter)
+   - Création projet (wizard)
+
+4. **Skills**
+   - Liste skills disponibles
+   - Activation/désactivation
+   - Configuration skills
+   - Logs skills
+
+5. **Config**
+   - Clés API (10 providers)
+   - Modèles disponibles
+   - Paramètres connexion
+   - Préférences
+
+---
+
+## 🌐 **Modes de Connexion**
+
+### **Mode 1 : Local (WiFi)**
+```
+Mobile App → Gateway (localhost:3100)
+```
+- Latence ultra-faible
+- Pas besoin d'Internet
+- À la maison
+
+### **Mode 2 : Distant (Internet)**
+```
+Mobile App → ngrok tunnel → Gateway
+```
+- Accessible partout
+- 4G/5G
+- En déplacement
+
+### **Mode 3 : Autonome (Hors ligne)**
+```
+Mobile App → Services locaux (sur mobile)
+```
+- Fonctionnalités limitées
+- Historique en cache
+- Synchronisation à la reconnexion
+
+---
+
+## 🚀 **Fonctionnalités Complètes**
+
+### **Chat Multi-LLM**
+- ✅ DeepSeek, GPT-4, Claude, Gemini
+- ✅ Routage automatique
+- ✅ Streaming réponses
+- ✅ Historique sauvegardé
+- ✅ Sessions multiples
+
+### **Gestion Projets**
+- ✅ Lister projets (`/list`)
+- ✅ Créer projet (`/stack`)
+- ✅ Auditer projet (`/check`)
+- ✅ Carte Mermaid (`/map`)
+- ✅ Export ZIP (`/export`)
+- ✅ Lancer projet (`lance [nom]`)
+
+### **Skills MCP**
+- ✅ YouTube (recherche, transcription)
+- ✅ WhatsApp (envoi messages)
+- ✅ Windows Commands
+- ✅ Extensible (nouveaux skills)
+
+### **Configuration**
+- ✅ 10 providers IA
+- ✅ Gestion clés API
+- ✅ Changement modèle
+- ✅ Paramètres skills
+
+---
+
+## 🔐 **Sécurité**
+
+- JWT Authentication
+- Token refresh automatique
+- HTTPS (ngrok)
+- Rate limiting
+- Validation inputs
+
+---
+
+## 📦 **Livrables**
+
+1. **Application Mobile**
+   - APK Android
+   - IPA iOS (optionnel)
+   - Code source
+
+2. **Backend Gateway**
+   - Serveur Node.js
+   - Base de données
+   - Scripts démarrage
+
+3. **Services & Skills**
+   - Services OpenCliw
+   - Skills MCP
+   - Documentation
+
+4. **Documentation**
+   - Guide installation
+   - Guide utilisateur
+   - API Reference
+   - Guide développeur
+
+---
+
+## 🎯 **Objectifs**
+
+- **Performance** : < 100ms latence locale
+- **Taille APK** : < 80 MB
+- **RAM** : < 200 MB
+- **Batterie** : < 5% par heure
+- **Compatibilité** : Android 8.0+, iOS 13+
+
+---
+
+## 🚀 **Roadmap**
+
+### **Phase 1 : MVP (v1.0)**
+- Gateway + Services
+- App mobile (Dashboard, Chat)
+- Connexion locale
+- Chat multi-LLM
+
+### **Phase 2 : Projets (v1.1)**
+- Gestion projets
+- Création projets
+- Audit & Export
+
+### **Phase 3 : Skills (v1.2)**
+- YouTube Skill
+- WhatsApp Skill
+- Windows Commands
+
+### **Phase 4 : Advanced (v2.0)**
+- Mode hors ligne
+- Notifications push
+- Widgets
+- Éditeur code
+
+---
+
+**QOD - L'OpenCliw dans votre poche** 🚀📱

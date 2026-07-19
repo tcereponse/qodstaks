@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+
+# Build outputs
+/dist
+/.next
+/.expo
+/.turbo
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Runtime data
+*.pid
+*.seed
+*.pid.lock
+
+# Logs
+*.log
+logs
+
+# Coverage
+coverage/
+.nyc_output
+
+# Misc
+.DS_Store
+*.pem
+
+# Expo
+.expo/
+expo-web-cache/
+web-build/
+
+# System
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

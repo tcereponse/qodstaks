@@ -1,0 +1,56 @@
+name: canvas_processor
+description: Parses and validates Canvas JSON specifications (from the design tool) into a structured, type-safe internal representation. It maps static UI definitions to executable component trees and interaction bindings, serving as the bridge between design and runtime for the Pentagon Level 3 (Substation).
+metadata:
+  author: Systems Integration Team
+  category: Core Engine
+  tags: [canvas, parser, transformer, pentagon-level3]
+version: "1.0.0"
+last_tested: "2026-03-02"
+compatibility: ["Node.js 20+", "TypeScript 5.5+", "React 19+", "HeroUI 2.0+"]
+inputs:
+  - name: canvas_json_spec
+    type: string
+    description: Raw JSON string output from the design Canvas tool.
+    required: true
+  - name: tenant_id
+    type: string
+    description: The unique identifier for the current organization/tenant.
+    required: true
+outputs:
+  - name: processed_component_tree
+    type: object
+    description: A normalized, validated tree of UI components with mapped HeroUI primitives and interaction metadata.
+  - name: interaction_bindings
+    type: array
+    description: An extracted list of all triggers (onClick, onMount) and their associated action bindings (navigate, updateStore).
+  - name: validation_errors
+    type: array
+    description: A list of any schema or compatibility errors found during parsing.
+behavior:
+  - step: Validate input JSON structure against the CanvasSpec Zod schema.
+    file: src/Level3_Substation/CanvasProcessor.ts::validateSchema
+  - step: Inject tenant-specific context (theme, permissions) into the component definitions.
+    file: src/Level3_Substation/CanvasProcessor.ts::injectTenantContext
+  - step: Map Canvas component types (e.g., 'Navbar', 'StatsCard') to concrete HeroUI component imports and props.
+    file: src/Level3_Substation/CanvasProcessor.ts::mapToHeroUI
+  - step: Extract and normalize all interaction definitions from the spec into a standalone bindings map.
+    file: src/Level3_Substation/CanvasProcessor.ts::extractInteractions
+  - step: Serialize the final component tree and bindings for transmission to the frontend engine.
+    file: src/Level3_Substation/CanvasProcessor.ts::serializeForTransmission
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write
+    params:
+      path: "src/Level5_EndUser/engine/bindings/generated_bindings_[tenant_id].json"
+      content: "{{ interaction_bindings }}"
+test_scenarios:
+  - happy_path: Valid Canvas JSON for a dashboard with 6 components and 3 interactions is processed successfully.
+  - edge_case: Canvas JSON contains an unknown component type; skill logs a warning and renders a fallback placeholder.
+  - error_case: Input is malformed JSON; skill throws a structured validation error.
+error_handling:
+  validation_error: Log error details, return empty component tree and list of errors.
+  mapping_error: Use a default 'UnsupportedComponent' HeroUI element and log the issue for review.
+  tenant_context_error: Fall back to system-wide default theme and permissions.
+safety_guidelines:
+  - Never execute user-provided code from the Canvas spec directly.
+  - Sanitize all dynamic content (e.g., text labels, image URLs) before passing to the UI.
+  - Validate tenant_id against the active session to prevent cross-tenant data leakage.

@@ -1,0 +1,170 @@
+{
+  "project": "chat_saas",
+  "generatedAt": "2026-02-19T23:56:36.863Z",
+  "forgeVersion": "2.0.0",
+  "completionPercent": 0,
+  "totalTasks": 25,
+  "completedTasks": 0,
+  "phases": {
+    "phase_1": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P1-T1",
+          "title": "Initialize Monorepo & Core Packages",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T2",
+          "title": "Setup Convex Project & Define Core Schema",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T3",
+          "title": "Configure Shared TypeScript & Build Tools",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T4",
+          "title": "Implement Central Gateway Service (Level 1)",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_2": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P2-T1",
+          "title": "Build Transmission Event Service (Level 2)",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T2",
+          "title": "Implement Substation Logic Service (Level 3)",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T3",
+          "title": "Build Microgrid Data Service (Level 4)",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T4",
+          "title": "Create Shared UI Component Library",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_3": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P3-T1",
+          "title": "Develop Widget Core SDK & Bubble",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T2",
+          "title": "Implement Widget Context Collector (Level 5)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T3",
+          "title": "Build Admin Dashboard Shell & Layout",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T4",
+          "title": "Implement Admin Real-time Conversation Monitor",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_4": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P4-T1",
+          "title": "Integrate AI Pipeline & Response Logic",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T2",
+          "title": "Implement Human Fallback & Notification System",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T3",
+          "title": "Build Audio Recording & Processing Flow",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T4",
+          "title": "Create Memory Management System",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_5": {
+      "total": 5,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P5-T1",
+          "title": "Implement Website Configuration UI in Admin",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T2",
+          "title": "Add Authentication & API Key Management",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T3",
+          "title": "Configure Scheduled Jobs (Memory, Webhooks)",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T4",
+          "title": "Perform Security Hardening & Final Testing",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T5",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    }
+  }
+}

@@ -1,0 +1,67 @@
+name: interaction_engine
+version: "1.0.0"
+description: The core state and logic orchestrator for all UI interactions defined in the Canvas. Translates interaction bindings (e.g., 'navigate', 'updateStore') into executable functions, managing side-effects and state updates across the Pentagon levels.
+last_tested: "2026-02-24"
+compatibility:
+  - "Pentagon Level 2 (Transmission)"
+  - "Pentagon Level 3 (Substation)"
+  - "Pentagon Level 4 (Microgrid)"
+inputs:
+  - name: interaction_spec
+    type: object
+    description: A single interaction object from a CanvasComponent.
+    required: true
+  - name: component_context
+    type: object
+    description: Contextual data (e.g., component ID, current props) for the interaction.
+    required: true
+outputs:
+  - name: handler_function
+    type: Function
+    description: A callable function that, when invoked (e.g., on click), executes the intended interaction.
+behavior:
+  - step: Parse the interaction specification (trigger, binding, target).
+    path: src/Substation/InteractionEngine.ts
+    action: Calls `parseInteraction(interaction_spec)`.
+  - step: Based on the binding type, delegate to the appropriate service module.
+    path: src/Substation/InteractionEngine.ts
+    action: Uses a strategy pattern map: `bindingStrategies[binding]`.
+    - type: mcp_tool_call
+      tool: mcp__state__update
+      params:
+        path: "src/Microgrid/StateManager.ts"
+        key: "{{target}}"
+        value: "{{component_context}}"
+    - type: mcp_tool_call
+      tool: mcp__navigation__navigate
+      params:
+        path: "src/CentralController/AppRouter.ts"
+        route: "{{target}}"
+  - step: Wrap the core action in trigger-specific logic (e.g., debounce for onClick).
+    path: src/Substation/InteractionEngine.ts
+    action: Calls `wrapWithTriggerLogic(coreAction, interaction_spec.trigger)`.
+  - step: Return the final, wrapped handler function.
+    path: src/Substation/InteractionEngine.ts
+    action: Returns the handler.
+test_scenarios:
+  - name: Happy Path - Navigation Interaction
+    input:
+      interaction_spec: { "trigger": "onClick", "binding": "navigate", "target": "/dashboard" }
+    expected_output: A function that, when called, causes the app router to navigate to the '/dashboard' route.
+  - name: Edge Case - Complex State Update
+    input:
+      interaction_spec: { "trigger": "onSubmit", "binding": "updateStore", "target": "user.profile" }
+    expected_output: A function that collects form data and dispatches an update to the 'user.profile' slice in the global state manager.
+  - name: Error Case - Unknown Binding Type
+    input:
+      interaction_spec: { "trigger": "onHover", "binding": "unknownAction", "target": "x" }
+    expected_output: A handler function that logs an error and does nothing (no-op).
+error_handling:
+  BindingStrategyError:
+    recovery_action: Log the error, emit a failure event to the Transmission Network's EventBus, and return a no-op handler.
+  SideEffectError:
+    recovery_action: If a side-effect (e.g., API call) fails, trigger a user-facing notification via the PushNotificationService and revert any optimistic state updates.
+safety_guidelines:
+  - All navigation targets must be validated against a whitelist of allowed routes.
+  - State updates must be immutable to prevent unintended side-effects.
+  - Handlers for financial transactions (e.g., via Stripe) must include additional confirmation steps.

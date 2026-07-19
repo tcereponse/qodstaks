@@ -1,0 +1,60 @@
+name: social_image_generation_engine
+description: Generates shareable social media images from game collections using Canvas API with customizable templates and branding
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility: ["canvas-api", "vanilla-js", "web-components", "blob-urls"]
+inputs:
+  - name: collection_data
+    type: array
+    description: Array of game objects to include in image
+  - name: template
+    type: string
+    description: Template name - 'banner', 'mosaic', 'stats', 'custom'
+  - name: style_options
+    type: object
+    description: Color scheme, layout, branding options
+outputs:
+  - name: image_blob
+    type: Blob
+    description: Generated image as PNG blob
+  - name: image_url
+    type: string
+    description: Object URL for immediate display
+  - name: metadata
+    type: object
+    description: Image dimensions, size, and generation timestamp
+behavior:
+  - step: Validate collection data
+    action: Check minimum games count and data completeness
+  - step: Load template configuration
+    action: Retrieve template layout and styling rules
+  - step: type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "/src/substation/image-generator.js"
+  - step: Create offscreen canvas
+    action: Initialize canvas with template dimensions
+  - step: Render background and layout
+    action: Draw template structure with user styles
+  - step: Render game data
+    action: Draw game covers, titles, and metadata
+  - step: Add branding and watermark
+    action: Apply gzmre logo and user branding
+  - step: Export to blob
+    action: Convert canvas to PNG blob
+  - step: Generate shareable URL
+    action: Create object URL for immediate use
+test_scenarios:
+  - happy_path: Generate banner image with 5 popular games
+  - happy_path: Create statistics mosaic with user's collection stats
+  - edge_case: Handle missing game cover images with fallback
+  - error_case: Canvas memory limit with very large collections
+error_handling:
+  canvas_error: Fallback to SVG generation
+  memory_error: Reduce image quality or split into multiple images
+  template_error: Use default template with notification
+safety_guidelines:
+  - Respect copyright for game cover images (use API-provided URLs)
+  - Add visible watermark for generated images
+  - Comply with platform-specific image requirements
+  - Cache generated images to avoid regeneration

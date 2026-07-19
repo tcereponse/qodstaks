@@ -1,0 +1,16 @@
+name: widget_sdk_generator
+description: Generates secure, embeddable JavaScript widgets for third-party sites, allowing them to display LUXE Store products, carts, or checkout fragments. Handles isolation, theming, and data fetching.
+metadata:
+  category: sdk
+  complexity: medium
+  critical_path: false
+version: "1.0.0"
+last_tested: "2026-03-01"
+compatibility:
+  - ES6 Modules
+  - Shadow DOM
+  - CORS
+inputs:
+  - name: widget_type
+    type: string
+    description: Type of widget to generate (e.g., 'product_card', 'mini_cart', 'checkout

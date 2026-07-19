@@ -1,0 +1,91 @@
+name: game_data_orchestrator
+description: Orchestrates the complete lifecycle of game data management including CRUD operations, search, filtering, and data persistence for the gamezz platform.
+metadata:
+  category: data_management
+  complexity: medium
+  execution_time: fast
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility:
+  - vanilla_web
+  - html5
+  - es6+
+inputs:
+  - name: operation
+    type: string
+    description: Type of operation to perform (create, read, update, delete, search, filter)
+    required: true
+  - name: game_data
+    type: object
+    description: Game object data for create/update operations
+    required: false
+  - name: game_id
+    type: string
+    description: Unique identifier for game operations
+    required: false
+  - name: search_query
+    type: string
+    description: Search term for game search
+    required: false
+  - name: filters
+    type: object
+    description: Filter criteria object
+    required: false
+outputs:
+  - name: result
+    type: object
+    description: Operation result with data or status
+  - name: error
+    type: object
+    description: Error details if operation fails
+behavior:
+  - step: Validate input parameters
+    action: Check if required inputs are provided and valid
+    file: assets/js/game-manager.js
+  - step: Route to appropriate operation handler
+    action: Based on operation type, call corresponding function
+    file: assets/js/game-manager.js
+  - step: Execute data operation
+    action: Perform CRUD, search, or filter operation
+    file: assets/js/game-manager.js
+  - step: Persist data changes
+    action: Save to local storage if operation modifies data
+    file: assets/js/local-storage.js
+  - step: Update cache
+    action: Refresh cache with new data
+    file: assets/js/cache-manager.js
+  - step: Return operation result
+    action: Format and return success/error response
+    file: assets/js/game-manager.js
+test_scenarios:
+  happy_path:
+    - Create new game with complete data
+    - Search for existing game by title
+    - Filter games by platform and genre
+    - Update game rating and description
+  edge_cases:
+    - Search with empty query
+    - Create game with minimal required fields
+    - Update non-existent game ID
+    - Filter with no matching results
+  error_cases:
+    - Invalid game data structure
+    - Missing required operation parameter
+    - Local storage quota exceeded
+    - Network error during external API calls (future)
+error_handling:
+  validation_error:
+    recovery_action: Return detailed validation error to UI
+    retry: false
+  storage_error:
+    recovery_action: Fallback to in-memory cache, notify user
+    retry: true
+  network_error:
+    recovery_action: Queue operation for retry, use cached data
+    retry: true
+safety_guidelines:
+  - Validate all user input before processing
+  - Sanitize game data to prevent XSS attacks
+  - Implement data backup mechanism
+  - Limit batch operations to prevent performance issues
+  - Encrypt sensitive game metadata if needed

@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "."]
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://user:pass@localhost:5432/devgame"]
+    },
+    "web-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"]
+    },
+    "stripe": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-stripe", "--api-key", "sk_test_..."]
+    },
+    "discord": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-discord", "--token", "DISCORD_BOT_TOKEN"]
+    },
+    "s3": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-s3", "--bucket", "devgame-assets", "--region", "us-east-1"]
+    }
+  }
+}

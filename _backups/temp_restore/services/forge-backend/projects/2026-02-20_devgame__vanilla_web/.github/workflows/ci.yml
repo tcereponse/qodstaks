@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: latest
+
+      - name: Get pnpm store directory
+        id: pnpm-cache
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
+
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: '**/node_modules'
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-node-modules-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint (if applicable)
+        run: |
+          if [ -f "package.json" ] && grep -q '"lint"' package.json; then
+            pnpm run lint
+          else
+            echo "No lint script found in package.json"
+          fi
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Test
+        run: pnpm test
+
+      - name: Deployment Summary (main only)
+        if: github.ref == 'refs/heads/main' && success()
+        run: |
+          echo "# ✅ CI Pipeline Successful" >> $GITHUB_STEP_SUMMARY
+          echo "\n**Build completed successfully on main branch**" >> $GITHUB_STEP_SUMMARY
+          echo "\n**Next steps:**" >> $GITHUB_STEP_SUMMARY
+          echo "- Deploy frontend to production" >> $GITHUB_STEP_SUMMARY
+          echo "- Deploy admin-ui to production" >> $GITHUB_STEP_SUMMARY
+          echo "\n**Timestamp:** $(date -u)" >> $GITHUB_STEP_SUMMARY

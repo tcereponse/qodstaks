@@ -1,0 +1,200 @@
+{
+  "project": "gzmre",
+  "generatedAt": "2026-02-21T01:06:13.235Z",
+  "forgeVersion": "2.0.0",
+  "completionPercent": 0,
+  "totalTasks": 31,
+  "completedTasks": 0,
+  "phases": {
+    "phase_1": {
+      "total": 7,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P1-T1",
+          "title": "Setup Project Structure & Core HTML",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T2",
+          "title": "Implement Application Router",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T3",
+          "title": "Create Core Application Controller",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T4",
+          "title": "Implement Global Event Bus",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T5",
+          "title": "Setup Local Database (IndexedDB)",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T6",
+          "title": "Implement Global State Store",
+          "status": "pending"
+        },
+        {
+          "id": "P1-T7",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_2": {
+      "total": 6,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P2-T1",
+          "title": "Implement UI Manager for Transitions & Modals",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T2",
+          "title": "Create Keyboard Shortcuts System",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T3",
+          "title": "Build Sync Manager (IndexedDB ↔ API)",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T4",
+          "title": "Implement Game Manager (CRUD & Validation)",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T5",
+          "title": "Build Collection Logic & Statistics",
+          "status": "pending"
+        },
+        {
+          "id": "P2-T6",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_3": {
+      "total": 6,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P3-T1",
+          "title": "Implement Advanced Search Engine",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T2",
+          "title": "Create Cache Manager (LRU)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T3",
+          "title": "Build Import/Export System (JSON, CSV)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T4",
+          "title": "Develop Core UI Components (Game Card, Filter Bar)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T5",
+          "title": "Implement Theme Manager (Dark/Light Mode)",
+          "status": "pending"
+        },
+        {
+          "id": "P3-T6",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_4": {
+      "total": 6,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P4-T1",
+          "title": "Build Review & Rating System",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T2",
+          "title": "Implement Social Image Generator (Canvas API)",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T3",
+          "title": "Create Recommendation Engine",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T4",
+          "title": "Develop Widget SDK (Web Component)",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T5",
+          "title": "Build Notification Center (Toast)",
+          "status": "pending"
+        },
+        {
+          "id": "P4-T6",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    },
+    "phase_5": {
+      "total": 6,
+      "completed": 0,
+      "tasks": [
+        {
+          "id": "P5-T1",
+          "title": "Implement File Upload Handler",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T2",
+          "title": "Add Analytics Tracker (Privacy-focused)",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T3",
+          "title": "Integrate WebSocket Client for Realtime Features",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T4",
+          "title": "Final Performance Optimization & Testing",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T5",
+          "title": "Prepare Build & Deployment Configuration",
+          "status": "pending"
+        },
+        {
+          "id": "P5-T6",
+          "title": "Update SOPgenerateur",
+          "status": "pending"
+        }
+      ],
+      "completionPercent": 0
+    }
+  }
+}

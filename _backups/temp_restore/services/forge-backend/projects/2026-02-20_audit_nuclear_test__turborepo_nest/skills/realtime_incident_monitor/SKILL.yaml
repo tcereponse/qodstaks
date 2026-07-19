@@ -1,0 +1,68 @@
+name: realtime_incident_monitor
+description: Establishes and manages persistent WebSocket connections for real-time monitoring of nuclear audit data streams. Detects anomalies, triggers multi-channel alerts (Telegram, Discord, Email), and updates live dashboards. Ensures tenant data isolation over sockets.
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility: ["Socket.io", "BullMQ", "Telegraf", "Discord.js", "Resend"]
+inputs:
+  - name: sensor_data_stream
+    type: object
+    description: Incoming telemetry data from IoT sensors or audit logs (e.g., radiation levels, access logs)
+    required: true
+  - name: tenant_id
+    type: string
+    description: Source tenant identifier for routing and isolation
+    required: true
+  - name: connection_id
+    type: string
+    description: Unique ID of the WebSocket client connection (for targeted updates)
+    required: false
+outputs:
+  - name: websocket_broadcast
+    type: object
+    description: Data packet broadcast to all connected clients of a specific tenant
+  - name: alert_notification
+    type: object
+    description: Alert object dispatched to configured channels (Telegram, Discord, Email)
+behavior:
+  - step: Authenticate and authorize WebSocket connection
+    action: Validate JWT from handshake, extract `tenant_id`, map `connection_id` to tenant room
+    file: apps/api/src/modules/events/websocket.gateway.ts
+  - step: Ingest and validate sensor/audit data
+    action: Parse incoming stream, validate schema, check for missing values
+    file: apps/api/src/modules/events/notification.service.ts
+  - step: Apply tenant-specific anomaly detection rules
+    action: Compare data against thresholds defined in `TenantConfig` Prisma model
+    file: apps/api/src/prisma/schema.prisma
+  - step: Broadcast data to tenant dashboard room
+    action: Use Socket.io to emit 'data_update' event to room `tenant_{tenant_id}`
+    file: apps/web/src/lib/websocket.ts
+  - step: Trigger alerts if anomaly detected
+    action: If threshold breached, create job in BullMQ queue for async notification processing
+    file: apps/api/src/modules/events/notification.service.ts
+  - step: Process alert queue
+    action: Worker fetches job, formats message, sends via configured channels (Telegram bot, Discord webhook, Resend email)
+    files:
+      - apps/api/src/modules/events/telegram.bot.ts
+      - apps/api/src/modules/events/discord.webhook.ts
+      - apps/api/src/modules/events/email.service.ts
+  - step: type: mcp_tool_call
+    tool: mcp__monitoring__log_incident
+    params:
+      tenant_id: "{{tenant_id}}"
+      incident_severity: "{{severity}}"
+      metric: "{{breached_metric}}"
+      value: "{{breached_value}}"
+test_scenarios:
+  - happy_path: Radiation sensor sends normal data, dashboard updates live, no alerts
+  - edge_case: Brief sensor spike within acceptable fluctuation range (alert not triggered)
+  - error_case: WebSocket connection drops (client should attempt reconnection with backoff)
+  - error_case: Telegram bot API down (alert should failover to Discord and Email)
+error_handling:
+  websocket_auth_failed: Close connection with 4403 error code
+  data_validation_failed: Log error, discard message, increment error counter for tenant
+  notification_channel_failed: Retry failed channel twice, log persistent failure
+safety_guidelines:
+  - Never send sensitive sensor data (e.g., exact coordinates) in public notification channels like Discord
+  - Implement heartbeat mechanism to detect stale connections and clean up resources
+  - Encrypt sensitive payloads in WebSocket messages
+  - Rate limit broadcast emissions per tenant to prevent DoS

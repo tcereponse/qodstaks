@@ -1,0 +1,358 @@
+# Task List - QOD Mobile Clone
+
+## 📋 Vue d'Ensemble
+
+**QOD** = Clone mobile autonome complet d'OpenCliw avec toutes ses fonctionnalités.
+
+---
+
+## Phase 1 : Architecture & Alignement [EN COURS]
+
+### 1.1 Atomic Fusion Alignment
+- [x] Aligner PROJECT_PROMPT.md avec Tiger IA Unified
+- [x] Aligner IMPLEMENTATION_PLAN.md avec Tiger IA Unified
+- [x] Mettre à jour TASK.md (Checklist)
+- [/] Initialiser la structure physique du projet
+
+### 1.2 Infrastructure (Dossiers)
+- [x] Créer `e:\opencliw\Cliwtigeria\PROJET\QOD\mobile`
+- [x] Créer `e:\opencliw\Cliwtigeria\PROJET\QOD\gateway`
+- [x] Créer `e:\opencliw\Cliwtigeria\PROJET\QOD\shared`
+- [x] Créer `e:\opencliw\Cliwtigeria\PROJET\QOD\docs`
+- [x] Créer `package.json` root
+- [x] Créer `shared/TigerClient.ts` (Shared Core)
+- [x] Initialiser `mobile/App.tsx` (Skeleton)
+- [x] Initialiser `gateway/src/index.ts` (Core Proxy)
+
+---
+
+## Phase 2 : Gateway (Backend)
+
+### 2.1 Structure Gateway
+- [ ] Créer `gateway/package.json`
+- [ ] Installer dépendances (express, socket.io, etc.)
+- [ ] Créer structure dossiers (api/, websocket/, services/, middleware/)
+- [ ] Configurer TypeScript
+- [ ] Créer `gateway/src/index.ts`
+
+### 2.2 Copier depuis OpenCliw
+- [ ] Copier `openclaw-gateway/src/` → `gateway/src/`
+- [ ] Adapter imports
+- [ ] Adapter configuration
+- [ ] Tester compilation
+
+### 2.3 API REST
+- [ ] Créer `api/auth.ts` (login, refresh)
+- [ ] Créer `api/chat.ts` (message, history)
+- [ ] Créer `api/projects.ts` (list, create, launch, audit, export)
+- [ ] Créer `api/skills.ts` (list, execute)
+- [ ] Créer `api/config.ts` (get, update)
+
+### 2.4 WebSocket Server
+- [ ] Créer `websocket/server.ts`
+- [ ] Implémenter événement `chat:message`
+- [ ] Implémenter événement `chat:stream`
+- [ ] Implémenter événement `project:launch`
+- [ ] Implémenter événement `project:create`
+- [ ] Implémenter événement `skill:execute`
+- [ ] Implémenter émission `chat:response`
+- [ ] Implémenter émission `log:info`
+- [ ] Implémenter émission `notification`
+
+### 2.5 Middleware
+- [ ] Créer `middleware/auth.ts` (JWT verification)
+- [ ] Créer `middleware/rate-limit.ts`
+- [ ] Créer `middleware/error-handler.ts`
+- [ ] Créer `middleware/logger.ts`
+
+### 2.6 Database (Prisma)
+- [ ] Initialiser Prisma
+- [ ] Créer `prisma/schema.prisma`
+- [ ] Définir modèles (User, Session, Project, Message)
+- [ ] Générer client Prisma
+- [ ] Créer migrations
+
+---
+
+## Phase 3 : Services
+
+### 3.1 OpenClaw Service
+- [ ] Copier `e:\opencliw\services\openclaw-service\` → `services/openclaw-service/`
+- [ ] Adapter imports
+- [ ] Installer dépendances
+- [ ] Tester compilation
+- [ ] Intégrer au Gateway
+
+### 3.2 Project Manager Service
+- [ ] Copier `e:\opencliw\services\project-manager-service\` → `services/project-manager/`
+- [ ] Adapter imports
+- [ ] Installer dépendances
+- [ ] Tester compilation
+- [ ] Intégrer au Gateway
+
+### 3.3 Consistency Service
+- [ ] Copier `e:\opencliw\services\consistency-service\` → `services/consistency-service/`
+- [ ] Adapter imports
+- [ ] Installer dépendances
+- [ ] Tester compilation
+- [ ] Intégrer au Gateway
+
+### 3.4 Skills Manager
+- [ ] Créer `services/skills-manager/`
+- [ ] Implémenter détection skills
+- [ ] Implémenter exécution skills
+- [ ] Implémenter gestion erreurs
+- [ ] Intégrer au Gateway
+
+---
+
+## Phase 4 : Skills MCP
+
+### 4.1 YouTube Skill
+- [ ] Copier `e:\scoutai\skills\youtube\` → `skills/youtube/`
+- [ ] Adapter pour QOD
+- [ ] Tester recherche YouTube
+- [ ] Tester transcription
+- [ ] Intégrer au Skills Manager
+
+### 4.2 WhatsApp Skill
+- [ ] Copier `e:\scoutai\skills\whatsapp\` → `skills/whatsapp/`
+- [ ] Adapter pour QOD
+- [ ] Tester envoi message
+- [ ] Intégrer au Skills Manager
+
+### 4.3 Windows Commands Skill
+- [ ] Copier `e:\opencliw\skills\windows_commands_helper\` → `skills/windows-commands/`
+- [ ] Adapter pour QOD
+- [ ] Tester exécution commandes
+- [ ] Intégrer au Skills Manager
+
+---
+
+## Phase 5 : Application Mobile
+
+### 5.1 Initialisation
+- [ ] Créer `mobile/` avec Expo
+- [ ] Installer dépendances navigation
+- [ ] Installer dépendances UI
+- [ ] Installer dépendances state (Zustand)
+- [ ] Installer dépendances network (axios, socket.io-client)
+- [ ] Configurer TypeScript
+
+### 5.2 Thème & Design
+- [ ] Créer `theme/colors.ts`
+- [ ] Créer `theme/typography.ts`
+- [ ] Ajouter police FiraCode
+- [ ] Créer composant `TerminalBox`
+- [ ] Créer composant `TerminalText`
+- [ ] Créer composant `TerminalInput`
+
+### 5.3 Navigation
+- [ ] Créer `navigation/AppNavigator.tsx`
+- [ ] Configurer Stack Navigator
+- [ ] Ajouter écrans au navigator
+- [ ] Implémenter navigation conditionnelle (auth)
+
+### 5.4 Services Mobile
+- [ ] Créer `services/api.ts` (client HTTP)
+- [ ] Créer `services/websocket.ts` (client WebSocket)
+- [ ] Créer `services/storage.ts` (AsyncStorage)
+- [ ] Implémenter connexion/déconnexion
+- [ ] Implémenter reconnexion automatique
+
+### 5.5 State Management (Zustand)
+- [ ] Créer `store/useAuthStore.ts`
+- [ ] Créer `store/useChatStore.ts`
+- [ ] Créer `store/useProjectStore.ts`
+- [ ] Créer `store/useSkillStore.ts`
+- [ ] Créer `store/useConfigStore.ts`
+
+---
+
+## Phase 6 : Écrans Mobile
+
+### 6.1 Dashboard
+- [ ] Créer `screens/DashboardScreen.tsx`
+- [ ] Afficher statut connexion
+- [ ] Afficher modèle IA actif
+- [ ] Afficher projets récents (3)
+- [ ] Afficher skills actifs
+- [ ] Afficher notifications
+- [ ] Créer menu principal (10 options)
+
+### 6.2 Chat
+- [ ] Créer `screens/ChatScreen.tsx`
+- [ ] Créer composant `MessageBubble`
+- [ ] Créer composant `ChatInput`
+- [ ] Créer composant `TypingIndicator`
+- [ ] Implémenter affichage historique
+- [ ] Implémenter envoi message
+- [ ] Implémenter réception streaming
+- [ ] Implémenter détection commandes
+- [ ] Ajouter commandes `/clear`, `/back`, `/new`
+
+### 6.3 Projects
+- [ ] Créer `screens/ProjectsScreen.tsx`
+- [ ] Créer composant `ProjectCard`
+- [ ] Implémenter liste projets
+- [ ] Implémenter pull-to-refresh
+- [ ] Créer `screens/ProjectDetailScreen.tsx`
+- [ ] Afficher détails projet
+- [ ] Créer composant `ProjectActions`
+- [ ] Implémenter action "Lancer"
+- [ ] Implémenter action "Auditer"
+- [ ] Implémenter action "Exporter"
+
+### 6.4 Create Project
+- [ ] Créer `screens/CreateProjectScreen.tsx`
+- [ ] Implémenter sélection catégorie
+- [ ] Implémenter sélection stack
+- [ ] Implémenter wizard Nuclear
+- [ ] Afficher progression temps réel
+- [ ] Gérer réponses Tiger IA
+- [ ] Afficher résultat final
+
+### 6.5 Skills
+- [ ] Créer `screens/SkillsScreen.tsx`
+- [ ] Créer composant `SkillCard`
+- [ ] Afficher liste skills
+- [ ] Implémenter activation/désactivation
+- [ ] Créer `screens/SkillDetailScreen.tsx`
+- [ ] Afficher configuration skill
+- [ ] Implémenter exécution skill
+- [ ] Afficher logs skill
+
+### 6.6 Config
+- [ ] Créer `screens/ConfigScreen.tsx`
+- [ ] Afficher clés API configurées
+- [ ] Implémenter ajout/modification clé API
+- [ ] Afficher modèles disponibles
+- [ ] Implémenter changement de modèle
+- [ ] Afficher paramètres connexion
+- [ ] Implémenter déconnexion
+
+---
+
+## Phase 7 : Connexion Distante
+
+### 7.1 ngrok Setup
+- [ ] Créer `scripts/start-ngrok.cmd`
+- [ ] Détecter URL ngrok automatiquement
+- [ ] Afficher URL dans logs Gateway
+- [ ] Sauvegarder URL dans config mobile
+
+### 7.2 Modes de Connexion
+- [ ] Implémenter mode Local (WiFi)
+- [ ] Implémenter mode Distant (ngrok)
+- [ ] Implémenter détection automatique
+- [ ] Implémenter basculement auto
+
+---
+
+## Phase 8 : Fonctionnalités Avancées
+
+### 8.1 Notifications
+- [ ] Configurer expo-notifications
+- [ ] Implémenter notification "Projet lancé"
+- [ ] Implémenter notification "Build terminé"
+- [ ] Implémenter notification "Erreur"
+- [ ] Tester notifications background
+
+### 8.2 Mode Hors Ligne
+- [ ] Sauvegarder historique chat
+- [ ] Sauvegarder liste projets
+- [ ] Implémenter synchronisation
+- [ ] Afficher indicateur "Hors ligne"
+
+### 8.3 Optimisations
+- [ ] Optimiser performances (memo, useMemo)
+- [ ] Réduire taille APK
+- [ ] Optimiser batterie
+- [ ] Optimiser données mobiles
+
+---
+
+## Phase 9 : Tests & Documentation
+
+### 9.1 Tests Gateway
+- [ ] Tester API REST
+- [ ] Tester WebSocket
+- [ ] Tester intégration services
+- [ ] Tester intégration skills
+
+### 9.2 Tests Mobile
+- [ ] Tester connexion locale
+- [ ] Tester connexion distante
+- [ ] Tester chat multi-LLM
+- [ ] Tester gestion projets
+- [ ] Tester skills
+- [ ] Tester mode hors ligne
+
+### 9.3 Documentation
+- [ ] Créer `docs/INSTALLATION.md`
+- [ ] Créer `docs/USER_GUIDE.md`
+- [ ] Créer `docs/API.md`
+- [ ] Créer `docs/SKILLS.md`
+- [ ] Créer `docs/DEPLOYMENT.md`
+- [ ] Créer `docs/TROUBLESHOOTING.md`
+
+---
+
+## Phase 10 : Build & Deploy
+
+### 10.1 Build Mobile
+- [ ] Configurer EAS Build
+- [ ] Build APK debug
+- [ ] Tester APK debug
+- [ ] Build APK release
+- [ ] Signer APK
+- [ ] Créer release notes
+
+### 10.2 Package Gateway
+- [ ] Build TypeScript
+- [ ] Créer package
+- [ ] Tester package
+- [ ] Créer script installation
+
+---
+
+## 🎯 Priorités
+
+### Must Have (MVP - v1.0)
+- [/] Infrastructure & Structure
+- [/] Gateway + Services
+- [/] Mobile - Dashboard
+- [/] Mobile - Chat
+- [/] Connexion locale
+
+### Should Have (v1.1)
+- [ ] Gestion projets
+- [ ] Création projets
+- [ ] Skills (YouTube, WhatsApp)
+- [ ] Connexion distante
+
+### Nice to Have (v1.2+)
+- [ ] Notifications push
+- [ ] Mode hors ligne
+- [ ] Widgets Android
+- [ ] Optimisations
+
+---
+
+## 📊 Progression
+
+**Total** : 0 / 200 tâches
+
+**Infrastructure** : 0 / 10
+**Gateway** : 0 / 30
+**Services** : 0 / 20
+**Skills** : 0 / 15
+**Mobile** : 0 / 80
+**Tests** : 0 / 20
+**Docs** : 0 / 10
+**Build** : 0 / 15
+
+---
+
+**Dernière mise à jour** : 2026-02-12
+**Projet** : QOD - Clone Mobile d'OpenCliw

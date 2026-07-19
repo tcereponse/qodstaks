@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../../.."
+		},
+		{
+			"path": "../../../../supdesign"
+		},
+		{
+			"path": "../../../../QoD"
+		}
+	],
+	"settings": {
+		"git.ignoreLimitWarning": true
+	}
+}

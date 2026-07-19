@@ -1,0 +1,60 @@
+name: canvas_processor
+description: Parses and validates Canvas JSON design files, transforming them into structured component data for the Canvas Rendering Engine. Handles schema validation, asset resolution, and prepares the data for HeroUI component mapping.
+metadata:
+  author: Systems Integration Team
+  category: core_engine
+  complexity: high
+version: "1.0.0"
+last_tested: "2026-03-03"
+compatibility:
+  - "Canvas JSON v2.0+"
+  - "HeroUI v1.5+"
+  - "React 18+"
+  - "TypeScript 5.0+"
+inputs:
+  - name: canvas_json
+    type: string
+    description: Raw JSON string exported from Canvas design tool.
+    required: true
+  - name: asset_base_url
+    type: string
+    description: Base URL for resolving relative image/asset paths.
+    required: false
+    default: "/uploads"
+outputs:
+  - name: processed_canvas_data
+    type: object
+    description: Validated and normalized component tree with metadata.
+  - name: validation_errors
+    type: array
+    description: List of schema or data validation errors, if any.
+behavior:
+  - step: Validate input JSON structure against the Canvas v2 schema.
+    action: Load schema from `src/Level3_Substation/schemas/canvas-v2.schema.json` and validate.
+  - step: Parse and normalize component hierarchy.
+    action: Traverse JSON tree, converting Canvas-specific properties to a standard format. File: `src/Level3_Substation/CanvasProcessor.ts`.
+  - step: Resolve asset URLs.
+    action: Prepend `asset_base_url` to all relative image paths found in component styles.
+  - type: mcp_tool_call
+    tool: mcp__file_system__read
+    params:
+      path: "src/Level4_IndustrialSupply/shared/R2Storage.ts"
+    description: Check for pre-uploaded asset mappings in R2 storage.
+  - step: Extract interaction metadata.
+    action: Isolate `onClick`, `onMount` triggers and their associated actions (navigate, updateStore, etc.) into a separate map.
+  - step: Output final data structure.
+    action: Return `processed_canvas_data` object containing `components`, `styles`, `interactions`, and `metadata`.
+test_scenarios:
+  - happy_path: Valid Canvas JSON with images and interactions produces a complete component tree.
+  - edge_case: JSON with missing optional fields uses sensible defaults.
+  - edge_case: JSON with circular component references is detected and handled.
+  - error_case: Malformed JSON throws a descriptive parsing error.
+  - error_case: JSON violating the schema returns detailed validation_errors.
+error_handling:
+  JSONParseError: "Return validation_errors array with details; do not crash."
+  SchemaValidationError: "Log error, return partial processed data with errors flagged."
+  AssetResolutionError: "Substitute missing assets with a placeholder and log warning."
+safety_guidelines:
+  - "Sanitize all text content from Canvas JSON to prevent XSS injection."
+  - "Validate URL protocols for resolved assets (allow only http, https, data)."
+  - "Set recursion limits when traversing deep component trees to prevent stack overflow."

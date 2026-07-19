@@ -1,0 +1,9 @@
+{
+  "name": "turborepo-nest",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "echo TODO",
+    "build": "echo TODO"
+  }
+}

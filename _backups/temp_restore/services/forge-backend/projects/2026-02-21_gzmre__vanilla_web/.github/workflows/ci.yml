@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'bun'
+
+    - name: Install bun
+      uses: oven-sh/setup-bun@v1
+      with:
+        bun-version: latest
+
+    - name: Cache dependencies
+      uses: actions/cache@v4
+      with:
+        path: ~/.bun/install/cache
+        key: ${{ runner.os }}-bun-${{ hashFiles('**/bun.lockb') }}
+        restore-keys: |
+          ${{ runner.os }}-bun-
+
+    - name: Install dependencies
+      run: bun install --frozen-lockfile
+
+    - name: Lint (if applicable)
+      run: |
+        if [ -f "package.json" ] && grep -q '"lint"' package.json; then
+          bun run lint
+        else
+          echo "No lint script found in package.json, skipping lint step."
+        fi
+
+    - name: Build
+      run: bun run build
+
+    - name: Test
+      run: bun run test
+
+    - name: Deployment Summary (main only)
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: |
+        echo "# Deployment Summary" >> $GITHUB_STEP_SUMMARY
+        echo "✅ CI pipeline passed successfully!" >> $GITHUB_STEP_SUMMARY
+        echo "**Branch:** main" >> $GITHUB_STEP_SUMMARY
+        echo "**Commit:** ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+        echo "**Build completed at:** $(date -u)" >> $GITHUB_STEP_SUMMARY
+        echo "\nNext steps: Manual deployment to production environment." >> $GITHUB_STEP_SUMMARY

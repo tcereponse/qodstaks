@@ -1,0 +1,87 @@
+name: realtime_widget_manager
+description: Manages embedded chat widget lifecycle and real-time communication
+metadata:
+  category: frontend_integration
+  complexity: medium
+  requires_websocket: true
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility:
+  - nextjs
+  - convex
+  - typescript
+  - react
+inputs:
+  - name: website_url
+    type: string
+    description: Host website URL for widget embedding
+    required: true
+  - name: tenant_config
+    type: object
+    description: Tenant branding and configuration
+    required: true
+  - name: user_session
+    type: object
+    description: Current user session data
+    required: false
+outputs:
+  - name: widget_instance
+    type: object
+    description: Initialized widget with connection ID
+  - name: connection_status
+    type: enum
+    values: [connected, disconnected, reconnecting]
+  - name: session_token
+    type: string
+    description: Encrypted session token for reconnection
+behavior:
+  - step: Load widget configuration
+    action: Fetch tenant-specific widget settings
+    file: app/api/widget/route.ts
+    function: GET
+  - step: Initialize WebSocket connection
+    action: Establish real-time connection to Convex
+    file: lib/realtime/hooks.ts
+    function: useConvexWebSocket
+  - step: Inject widget DOM
+    action: Create and inject widget iframe/component
+    file: public/widget.js
+    function: initializeWidget
+  - step: Setup session tracking
+    action: Create or resume user session
+    file: convex/conversations/sessions.ts
+    function: createOrResumeSession
+  - step: Enable real-time subscriptions
+    action: Subscribe to conversation updates
+    type: mcp_tool_call
+    tool: mcp__convex__subscribe_query
+    params:
+      query: "convex/conversations/messages:getBySession"
+      args:
+        sessionId: "{{session_id}}"
+  - step: Handle connection lifecycle
+    action: Manage reconnection and heartbeat
+    file: lib/realtime/presence.ts
+    function: setupHeartbeat
+test_scenarios:
+  - happy_path: Widget loads and connects successfully
+  - edge_case: Slow network with reconnection
+  - error_case: Invalid tenant configuration
+  - edge_case: Multiple widgets on same page
+error_handling:
+  websocket_failure:
+    recovery_action: "Exponential backoff reconnection"
+    retry: true
+    max_retries: 5
+  session_expired:
+    recovery_action: "Create new session and notify user"
+    retry: false
+  config_load_error:
+    recovery_action: "Load default configuration with warning"
+    retry: true
+    max_retries: 3
+safety_guidelines:
+  - "Validate all incoming WebSocket messages"
+  - "Implement CSP headers for widget iframe"
+  - "Encrypt session tokens in localStorage"
+  - "Rate limit connection attempts per IP"

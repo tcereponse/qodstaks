@@ -1,0 +1,49 @@
+name: AI Pipeline Orchestrator
+version: 1.0.0
+description: Level 3 Substation module managing the flow of messages through the AI agent, including integration with Claude/OpenClaw, context management, and triggering human handoff.
+metadata:
+  author: AI Systems Team
+  architecture_level: 3
+  primary_technology: TypeScript, Convex Actions, AI Provider APIs
+inputs:
+  - name: user_message
+    type: object
+    description: A validated message object from a user, containing text, conversationId, and metadata.
+    required: true
+  - name: conversation_context
+    type: object
+    description: The current conversation state, including previous messages, website settings, and AI instructions.
+    required: true
+  - name: system_memory
+    type: object
+    description: Relevant embeddings or past human responses from the MemorySystem for context enhancement.
+    required: false
+outputs:
+  - name: ai_response
+    type: object
+    description: The generated AI response object, ready to be stored and sent to the user.
+  - name: handoff_trigger
+    type: object
+    description: Signal to route the conversation to a human agent, including reason and context.
+  - name: training_data
+    type: object
+    description: Structured data (user query, final response) to be sent to the MemorySystem for future learning.
+behavior:
+  - step: 1
+    action: Enrich the user_message with conversation_context and relevant system_memory.
+  - step: 2
+    action: Construct the prompt for the AI provider (Claude/OpenClaw) based on website settings (tone, instructions).
+  - step: 3
+    action: Call the external AI provider API via a Convex Action (HttpAction).
+  - step: 4
+    action: Analyze the AI response for confidence and intent. Apply business rules to determine if human handoff is required (e.g., low confidence, specific keywords).
+    condition: website.settings.autoRespond is true.
+  - step: 5
+    action: If handoff is not required, format the ai_response and generate training_data. If handoff is required, create the handoff_trigger.
+  - step: 6
+    action: Return the primary output (ai_response or handoff_trigger) and always output training_data for the MemorySystem.
+safety_guidelines:
+  - Never send PII (Personally Identifiable Information) to external AI APIs unless explicitly encrypted and permitted.
+  - Implement strict timeouts and fallback responses for AI API failures.
+  - Filter AI responses for harmful, biased, or inappropriate content before sending to the user.
+  - The decision logic for human handoff must be deterministic and auditable.

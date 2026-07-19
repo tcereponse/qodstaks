@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "v9canvas-filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "/path/to/v9canvas/project"],
+      "env": {}
+    },
+    "v9canvas-postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/v9canvas"],
+      "env": {
+        "PGPASSWORD": "your_postgres_password_here"
+      }
+    },
+    "v9canvas-redis": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-redis", "redis://localhost:6379"],
+      "env": {}
+    },
+    "v9canvas-web-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"],
+      "env": {
+        "SERPAPI_KEY": "your_serpapi_key_here"
+      }
+    },
+    "v9canvas-stripe": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-stripe"],
+      "env": {
+        "STRIPE_SECRET_KEY": "your_stripe_secret_key_here"
+      }
+    }
+  }
+}

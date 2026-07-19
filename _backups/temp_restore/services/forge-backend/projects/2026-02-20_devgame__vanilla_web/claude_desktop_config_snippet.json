@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "devgame-filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "/path/to/devgame/project"]
+    },
+    "devgame-postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/devgame"]
+    },
+    "devgame-stripe": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-stripe", "--api-key", "${STRIPE_API_KEY}"]
+    },
+    "devgame-discord": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-discord", "--token", "${DISCORD_BOT_TOKEN}"]
+    },
+    "devgame-s3": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-s3", "--bucket", "devgame-assets", "--region", "auto", "--endpoint", "https://${ACCOUNT_ID}.r2.cloudflarestorage.com"]
+    },
+    "web-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"]
+    }
+  }
+}

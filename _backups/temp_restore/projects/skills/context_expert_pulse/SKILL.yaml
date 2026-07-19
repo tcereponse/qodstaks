@@ -1,0 +1,32 @@
+name: context_expert_pulse
+description: >
+  Provide context and insights from PULSE.md
+metadata:
+  source_spec: "PULSE.md"
+  version: 1.0.0
+  created_at: "2026-02-18T01:24:33.474Z"
+inputs:
+  - name: query
+    description: >
+      The user question or request related to this document.
+    type: string
+
+outputs:
+  - name: answer
+    description: >
+      Factual response based on the document.
+    type: string
+
+  - name: quotes
+    description: >
+      Direct excerpts supporting the answer.
+    type: array
+    items:
+      type: string
+
+behavior: |
+  1. Search PULSE.md (located in specs/) for relevant sections matching `query`.
+  2. Synthesize an answer that is strictly grounded in the text.
+  3. If the document defines specific constraints or rules, highlight them.
+safety_guidelines: |
+  - Do not fabricate information. If it's not in the document, say "Unknown".

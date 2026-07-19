@@ -1,0 +1,59 @@
+name: widget_sdk_embedding_system
+description: Provides embeddable Web Components for external sites to display game collections with customizable styling and interactivity
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility: ["web-components", "custom-elements", "shadow-dom", "iframe", "cors"]
+inputs:
+  - name: user_id
+    type: string
+    description: gzmre user identifier
+  - name: widget_config
+    type: object
+    description: Widget type, size, theme, and content filters
+  - name: container_element
+    type: HTMLElement
+    description: DOM element to mount widget into
+outputs:
+  - name: widget_instance
+    type: HTMLElement
+    description: Mounted widget Web Component
+  - name: api_connection
+    type: object
+    description: Connection to gzmre API for real-time updates
+  - name: event_emitter
+    type: object
+    description: Event emitter for widget interactions
+behavior:
+  - step: Validate container and configuration
+    action: Check container existence and config validity
+  - step: Load Web Component definition
+    action: Dynamically import widget component class
+  - step: type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "/src/enduser/components/widget-sdk.js"
+  - step: Create widget instance
+    action: Instantiate custom element with configuration
+  - step: Fetch user collection data
+    action: Retrieve data via CORS API or JSONP fallback
+    file: "/src/transmission/websocket-client.js"
+  - step: Apply styling and theming
+    action: Inject CSS variables and theme overrides
+  - step: Mount to container
+    action: Append widget to target DOM element
+  - step: Initialize interactivity
+    action: Set up event listeners and real-time updates
+test_scenarios:
+  - happy_path: Embed collection grid on personal blog
+  - happy_path: Real-time updates when user adds new games
+  - edge_case: Widget in iframe with restricted permissions
+  - error_case: User data unavailable or private
+error_handling:
+  cors_error: Fallback to JSONP or static data export
+  component_error: Show graceful error message in widget
+  config_error: Use default configuration with notification
+safety_guidelines:
+  - Implement strict CORS policies for data access
+  - Sanitize all embedded content to prevent XSS
+  - Rate limit API calls from widgets
+  - Provide privacy controls for user data exposure

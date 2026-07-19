@@ -1,0 +1,210 @@
+[
+  {
+    "id": "P1-T1",
+    "phase": 1,
+    "title": "Initialize project with Pentagon 2.0 architecture structure",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T2",
+    "phase": 1,
+    "title": "Configure TypeScript with strict typing and core interfaces",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/tsconfig.json",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P1-T3",
+    "phase": 1,
+    "title": "Set up NextUI design system with glassmorphism utilities",
+    "status": "pending",
+    "file_ref": "packages/design-system/src/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P1-T4",
+    "phase": 1,
+    "title": "Implement Zustand store foundation with persistence layer",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/microgrid/store/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P1-T5",
+    "phase": 1,
+    "title": "Create canvas parser package structure and base types",
+    "status": "pending",
+    "file_ref": "packages/canvas-parser/src/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T1",
+    "phase": 2,
+    "title": "Implement canvas JSON parser with component mapping",
+    "status": "pending",
+    "file_ref": "packages/canvas-parser/src/parser/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P2-T2",
+    "phase": 2,
+    "title": "Build canvas engine for pixel-perfect component rendering",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/substation/canvas-engine/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P2-T3",
+    "phase": 2,
+    "title": "Create interaction handler for trigger/binding execution",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/transmission/interaction-handler/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P2-T4",
+    "phase": 2,
+    "title": "Develop event bus system for global component communication",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/transmission/event-bus/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P2-T5",
+    "phase": 2,
+    "title": "Implement performance monitoring for <100ms rendering",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/substation/validation/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T1",
+    "phase": 3,
+    "title": "Build comprehensive interaction dictionary (triggers/bindings)",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/substation/interaction-logic/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P3-T2",
+    "phase": 3,
+    "title": "Implement navigation binding with React Router integration",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/gateway/router/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T3",
+    "phase": 3,
+    "title": "Create store update binding with Zustand middleware",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/microgrid/store/middleware/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P3-T4",
+    "phase": 3,
+    "title": "Develop URL opening and external action bindings",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/gateway/api-client/",
+    "estimated_hours": 2
+  },
+  {
+    "id": "P3-T5",
+    "phase": 3,
+    "title": "Build notification system binding with real-time triggers",
+    "status": "pending",
+    "file_ref": "services/push-notification-service/src/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T1",
+    "phase": 4,
+    "title": "Implement WebSocket service for real-time notifications",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/transmission/websocket/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P4-T2",
+    "phase": 4,
+    "title": "Create notification delivery and management service",
+    "status": "pending",
+    "file_ref": "services/push-notification-service/src/delivery/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T3",
+    "phase": 4,
+    "title": "Build user notification preferences system",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/microgrid/store/notifications/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P4-T4",
+    "phase": 4,
+    "title": "Develop notification UI components with NextUI",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/enduser/components/notifications/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P4-T5",
+    "phase": 4,
+    "title": "Implement notification caching and offline support",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/microgrid/cache/",
+    "estimated_hours": 3
+  },
+  {
+    "id": "P5-T1",
+    "phase": 5,
+    "title": "Create admin analytics service for metrics collection",
+    "status": "pending",
+    "file_ref": "services/admin-analytics-service/src/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T2",
+    "phase": 5,
+    "title": "Build admin UI dashboard with NextUI components",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/enduser/pages/admin/",
+    "estimated_hours": 6
+  },
+  {
+    "id": "P5-T3",
+    "phase": 5,
+    "title": "Implement real-time metrics visualization",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/enduser/components/admin/charts/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T4",
+    "phase": 5,
+    "title": "Develop performance monitoring dashboard",
+    "status": "pending",
+    "file_ref": "apps/v2canvas-app/src/enduser/components/admin/performance/",
+    "estimated_hours": 4
+  },
+  {
+    "id": "P5-T5",
+    "phase": 5,
+    "title": "Create user interaction analytics and reporting",
+    "status": "pending",
+    "file_ref": "services/admin-analytics-service/src/reporting/",
+    "estimated_hours": 5
+  },
+  {
+    "id": "P5-T6",
+    "phase": 5,
+    "title": "Update SOPgenerateur — /SOP/solutions_fournies & /SOP/erreurs_rencontrees",
+    "status": "pending",
+    "file_ref": ".tiger/SOP/",
+    "estimated_hours": 2
+  }
+]

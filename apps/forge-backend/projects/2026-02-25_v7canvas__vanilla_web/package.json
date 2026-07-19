@@ -1,0 +1,36 @@
+{
+  "name": "v7canvas",
+  "version": "1.0.0",
+  "description": "Premium Canvas UI implementation with NextUI and glassmorphism effects",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Build step would bundle and minify assets here'",
+    "lint": "echo 'Linting would run here'",
+    "test": "echo 'Tests would run here'"
+  },
+  "keywords": [
+    "canvas",
+    "ui",
+    "nextui",
+    "glassmorphism",
+    "interactive"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@nextui-org/theme": "^2.1.14"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "browserslist": [
+    "chrome >= 90",
+    "firefox >= 88",
+    "safari >= 14"
+  ]
+}

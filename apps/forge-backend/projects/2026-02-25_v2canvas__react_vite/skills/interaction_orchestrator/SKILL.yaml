@@ -1,0 +1,76 @@
+name: interaction_orchestrator
+description: Manages the execution of canvas component interactions through a global event bus with support for triggers, bindings, and targets. Implements the Strategy pattern for different interaction types.
+metadata:
+  version: "1.0.0"
+  last_tested: "2026-02-25"
+  compatibility: ["React 18+", "Zustand 4.0+", "EventEmitter3 5.0+"]
+inputs:
+  - name: interaction_event
+    type: InteractionEvent
+    description: Event containing trigger, binding, target, and payload
+    required: true
+  - name: application_state
+    type: AppState
+    description: Current application state from Zustand store
+    required: false
+    default: "src/microgrid/store/useAppStore.ts"
+  - name: user_context
+    type: UserContext
+    description: Current user context including permissions
+    required: false
+    default: "src/gateway/providers/AuthProvider.tsx"
+outputs:
+  - name: execution_result
+    type: InteractionResult
+    description: Result of interaction execution with success/failure status
+  - name: state_update
+    type: StateUpdate
+    description: Updates to application state if applicable
+  - name: side_effects
+    type: SideEffect[]
+    description: Side effects triggered by the interaction
+behavior:
+  - type: event_reception
+    description: Receive interaction event from event bus
+    file: "src/transmission/event-bus/EventBus.ts"
+  - type: validation
+    description: Validate interaction against user permissions and business rules
+    file: "src/substation/validation/interaction-validator.ts"
+  - type: strategy_selection
+    description: Select appropriate strategy based on binding type
+    file: "src/substation/interaction-logic/strategy-selector.ts"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "src/substation/interaction-logic/strategies/index.ts"
+  - type: execution
+    description: Execute interaction using selected strategy
+    file: "src/substation/interaction-logic/executor.ts"
+  - type: state_update
+    description: Update application state if required
+    file: "src/microgrid/store/actions/interactionActions.ts"
+  - type: side_effect_handling
+    description: Handle side effects like navigation or notifications
+    file: "src/transmission/interaction-handler/side-effects.ts"
+test_scenarios:
+  - happy_path:
+      description: Execute valid navigation interaction
+      expected: Navigation occurs, state updates appropriately
+  - edge_case:
+      description: Execute interaction with complex payload and dependencies
+      expected: All dependencies resolved, interaction completes successfully
+  - error_case:
+      description: Execute interaction with insufficient permissions
+      expected: Graceful error with permission denial message
+error_handling:
+  permission_error:
+    recovery_action: Log attempt and show user-friendly permission error
+  validation_error:
+    recovery_action: Return detailed validation error to component
+  execution_error:
+    recovery_action: Roll back any partial state changes and show error
+safety_guidelines:
+  - Validate all user inputs before execution
+  - Implement transaction-like behavior for state updates
+  - Rate limit interaction execution to prevent abuse
+  - Audit log all sensitive interactions

@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "nuclear-audit-filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "/path/to/audit_nuclear_test"],
+      "env": {}
+    },
+    "nuclear-audit-db": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://user:pass@localhost:5432/nuclear_audit"],
+      "env": {
+        "PGPASSWORD": "pass"
+      }
+    },
+    "nuclear-regulations-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"],
+      "env": {
+        "BING_SEARCH_API_KEY": "your_bing_api_key_here"
+      }
+    },
+    "nuclear-audit-github": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-github", "--token", "your_github_token_here"],
+      "env": {}
+    },
+    "nuclear-audit-cache": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-redis", "redis://localhost:6379"],
+      "env": {}
+    }
+  }
+}

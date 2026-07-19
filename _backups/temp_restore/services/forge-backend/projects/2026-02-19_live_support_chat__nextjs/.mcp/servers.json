@@ -1,0 +1,44 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "/"],
+      "env": {}
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://user:pass@localhost:5432/live_support_chat"],
+      "env": {
+        "PGPASSWORD": "pass"
+      }
+    },
+    "redis": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-redis", "redis://localhost:6379"],
+      "env": {}
+    },
+    "convex": {
+      "command": "node",
+      "args": ["./scripts/mcp-convex-server.js"],
+      "env": {
+        "CONVEX_DEPLOYMENT": "your-deployment-url",
+        "CONVEX_ADMIN_KEY": "your-admin-key"
+      }
+    },
+    "web-search": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-web-search"],
+      "env": {
+        "BING_SEARCH_API_KEY": "${BING_API_KEY}"
+      }
+    },
+    "ai-orchestrator": {
+      "command": "node",
+      "args": ["./scripts/mcp-ai-server.js"],
+      "env": {
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}",
+        "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+      }
+    }
+  }
+}

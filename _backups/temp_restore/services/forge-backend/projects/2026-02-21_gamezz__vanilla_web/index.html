@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamezz - Your Video Game Catalog</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header / Navigation -->
+        <header class="app-header">
+            <div class="container">
+                <h1 class="logo"><i class="fas fa-gamepad"></i> Gamezz</h1>
+                <nav class="main-nav">
+                    <a href="#/" class="nav-link active" data-view="home"><i class="fas fa-home"></i> Home</a>
+                    <a href="#/games" class="nav-link" data-view="games"><i class="fas fa-list"></i> All Games</a>
+                    <a href="#/collections" class="nav-link" data-view="collections"><i class="fas fa-folder"></i> My Collections</a>
+                    <a href="#/add-game" class="nav-link" data-view="add-game"><i class="fas fa-plus-circle"></i> Add Game</a>
+                </nav>
+                <div class="search-box">
+                    <input type="text" id="global-search" placeholder="Search games...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="container">
+                <div id="view-container">
+                    <!-- Views will be dynamically loaded here -->
+                    <section id="home-view" class="view active">
+                        <h2>Welcome to Gamezz</h2>
+                        <p>Discover, organize, and share your video game collection.</p>
+                        <div class="stats">
+                            <div class="stat-card">
+                                <h3 id="total-games">0</h3>
+                                <p>Games Cataloged</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3 id="total-collections">0</h3>
+                                <p>Your Collections</p>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="games-view" class="view">
+                        <h2>All Games</h2>
+                        <div class="view-controls">
+                            <div class="filters">
+                                <select id="platform-filter">
+                                    <option value="">All Platforms</option>
+                                </select>
+                                <select id="genre-filter">
+                                    <option value="">All Genres</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="games-grid" class="games-grid">
+                            <!-- Game cards will be inserted here -->
+                        </div>
+                    </section>
+                    <section id="collections-view" class="view">
+                        <h2>My Collections</h2>
+                        <button id="create-collection-btn" class="btn-primary"><i class="fas fa-plus"></i> New Collection</button>
+                        <div id="collections-list" class="collections-list">
+                            <!-- Collection cards will be inserted here -->
+                        </div>
+                    </section>
+                    <section id="add-game-view" class="view">
+                        <h2>Add a New Game</h2>
+                        <form id="add-game-form">
+                            <div class="form-group">
+                                <label for="game-title">Game Title *</label>
+                                <input type="text" id="game-title" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="game-developer">Developer</label>
+                                    <input type="text" id="game-developer">
+                                </div>
+                                <div class="form-group">
+                                    <label for="game-release">Release Date</label>
+                                    <input type="date" id="game-release">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="game-platforms">Platforms</label>
+                                <div class="platform-tags" id="platform-tags-container">
+                                    <!-- Platform tags will be added here -->
+                                </div>
+                                <input type="text" id="platform-input" placeholder="Type a platform and press Enter">
+                            </div>
+                            <div class="form-group">
+                                <label for="game-description">Description</label>
+                                <textarea id="game-description" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Add Game</button>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="container">
+                <p>Gamezz &copy; 2023 - Your Video Game Catalog</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Game Detail Modal (Hidden by default) -->
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- Game details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

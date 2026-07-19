@@ -1,0 +1,17 @@
+{
+    "name": "@qodstaks/config",
+    "version": "0.1.0",
+    "private": true,
+    "main": "tsconfig.base.json",
+    "scripts": {
+        "build": "echo \"no-build\"",
+        "lint": "echo \"no-lint\""
+    },
+    "devDependencies": {
+        "typescript": "^5.6.0",
+        "eslint": "^9.0.0",
+        "tailwindcss": "^3.4.0",
+        "postcss": "^8.4.0",
+        "autoprefixer": "^10.4.0"
+    }
+}

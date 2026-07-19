@@ -1,0 +1,48 @@
+{
+  "root": [
+    "index.html",
+    "manifest.json",
+    "robots.txt",
+    "sitemap.xml",
+    ".gitignore",
+    "README.md",
+    "package.json"
+  ],
+  "src": {
+    "transmission": [
+      "EventBus.js",
+      "ScrollManager.js",
+      "ResizeObserver.js",
+      "IntersectionManager.js"
+    ],
+    "substation": [
+      "ThemeManager.js",
+      "AnimationEngine.js",
+      "PerformanceMonitor.js",
+      "AccessibilityEnforcer.js"
+    ],
+    "microgrid": [
+      "StateManager.js",
+      "LocalStorage.js",
+      "SessionManager.js",
+      "CacheManager.js"
+    ],
+    "enduser": [
+      "HeroSection.js",
+      "Navigation.js",
+      "Footer.js",
+      "ThemeToggle.js"
+    ],
+    "styles": [
+      "main.css",
+      "variables.css",
+      "animations.css",
+      "responsive.css"
+    ],
+    "assets": {
+      "images": [],
+      "fonts": [],
+      "icons": []
+    }
+  }
+}

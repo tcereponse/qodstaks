@@ -1,0 +1,68 @@
+name: vanilla_interactivity_engine
+description: Implements subtle, performant JavaScript interactions for the Tiger IA homepage without external dependencies. Focuses on smooth animations, event handling, and DOM manipulation with zero memory leaks.
+metadata:
+  category: frontend
+  complexity: intermediate
+  execution_time: 10-20 minutes
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility:
+  - vanilla-web
+  - es6+
+  - modern-browsers
+inputs:
+  - name: dom_structure
+    type: object
+    description: HTML element IDs, classes, and data attributes for targeting
+    required: true
+  - name: animation_specs
+    type: object
+    description: Desired animations (fade, slide, scale) with timing and easing
+    required: false
+outputs:
+  - name: script_js
+    type: file
+    description: Optimized JavaScript file with event listeners and animations
+    path: "./public/script.js"
+  - name: performance_report
+    type: object
+    description: Memory usage and execution time metrics
+    path: "./docs/performance.md"
+behavior:
+  - type: mcp_tool_call
+    tool: mcp__filesystem__read_file
+    params:
+      path: "./public/index.html"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "./public/script.js"
+      content: "// Vanilla JS with event delegation and requestAnimationFrame"
+  - type: mcp_tool_call
+    tool: mcp__browser__evaluate_javascript
+    params:
+      code: "performance.mark('interactivity_start')"
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "./docs/performance.md"
+      content: "# JavaScript Performance Metrics"
+test_scenarios:
+  happy_path:
+    - description: "Implement hover effects and scroll-triggered animations"
+    - expected: "Smooth 60fps animations with passive event listeners"
+  edge_cases:
+    - description: "User rapidly triggers multiple events"
+    - expected: "Debounced handlers and proper cleanup to prevent jank"
+  error_cases:
+    - description: "JavaScript disabled in browser"
+    - expected: "Progressive enhancement - page remains fully functional"
+error_handling:
+  dom_element_not_found: "Gracefully skip functionality and log warning"
+  animation_frame_drop: "Throttle animations and reduce complexity"
+  memory_leak_detected: "Implement proper event listener removal"
+safety_guidelines:
+  - "Use passive event listeners for scroll/touch events"
+  - "Implement requestAnimationFrame for all animations"
+  - "Remove all event listeners on page unload"
+  - "Avoid blocking the main thread with long-running tasks"

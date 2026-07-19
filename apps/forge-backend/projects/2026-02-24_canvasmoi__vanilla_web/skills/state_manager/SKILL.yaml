@@ -1,0 +1,58 @@
+name: state_manager
+version: "1.0.0"
+description: Centralized, immutable state management for the frontend application (Pentagon Level 4 - Microgrid). Provides predictable state updates, persistence hooks, and efficient reactivity for UI components. Uses a singleton pattern.
+last_tested: "2026-02-24"
+compatibility:
+  - "Zustand 4.0+"
+  - "Immer 10.0+"
+  - "Pentagon Level 4 (Microgrid)"
+inputs:
+  - name: action
+    type: object
+    description: A state update action containing type and payload.
+    required: true
+  - name: current_state
+    type: object
+    description: The current state snapshot (used internally by the store).
+    required: true
+outputs:
+  - name: next_state
+    type: object
+    description: The new, immutable state after applying the action.
+behavior:
+  - step: Receive an action from the Interaction Engine or other services.
+    path: src/Microgrid/StateManager.ts
+    action: Store method `dispatch(action)` is called.
+  - step: Use Immer to produce the next state immutably based on the action type.
+    path: src/Microgrid/StateManager.ts
+    action: Executes `produce(current_state, (draft) => { /* update logic */ })`.
+  - step: Persist relevant state slices to LocalStorage abstraction if marked as persistent.
+    path: src/Microgrid/StateManager.ts
+    action: Calls `LocalStorage.persist('app_state', state_slice)`.
+  - step: Notify all subscribed components (EndUser level) of the state change.
+    path: src/Microgrid/StateManager.ts
+    action: Store's internal subscription mechanism triggers re-renders.
+  - step: Emit a state change event to the Transmission Network for cross-tab sync.
+    path: src/Microgrid/StateManager.ts
+    action: Calls `EventBus.emit('STATE_UPDATED', { action, new_state })`.
+test_scenarios:
+  - name: Happy Path - Update User Profile
+    input:
+      action: { type: "USER_UPDATE", payload: { name: "Jane Doe" } }
+    expected_output: The state's `user.profile.name` is updated to "Jane Doe". All components subscribing to user data re-render.
+  - name: Edge Case - Throttled Rapid Updates
+    input: A rapid series of identical state update actions.
+    expected_output: State updates are debounced/throttled to prevent excessive re-renders; only the final state is committed and persisted.
+  - name: Error Case - Malformed Action Payload
+    input:
+      action: { type: "USER_UPDATE", payload: "invalid_string" }
+    expected_output: Action is rejected, state remains unchanged, and an error is logged to the monitoring service.
+error_handling:
+  StateMutationError:
+    recovery_action: Rollback to the last known good state snapshot, log critical error, and notify admin via monitoring.
+  PersistenceError:
+    recovery_action: Continue application operation in memory-only mode, alert user of limited functionality, and retry persistence periodically.
+safety_guidelines:
+  - State must never be mutated directly; always use the Immer `produce` function.
+  - Sensitive data (tokens, PII) must be encrypted before persistence.
+  - The state tree size must be monitored to prevent memory leaks.

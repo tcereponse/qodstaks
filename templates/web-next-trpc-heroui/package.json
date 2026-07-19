@@ -1,0 +1,18 @@
+{
+    "name": "@qodstaks/template-web-next-trpc-heroui",
+    "private": true,
+    "version": "0.1.0",
+    "scripts": {
+        "dev": "pnpm -C apps/web dev",
+        "build": "pnpm -r build",
+        "lint": "pnpm -r lint",
+        "clean": "powershell -Command \"Get-ChildItem -Path . -Filter node_modules -Recurse | Remove-Item -Recurse -Force; pnpm store prune\""
+    },
+    "devDependencies": {
+        "typescript": "^5.6.0",
+        "eslint": "^9.0.0",
+        "prettier": "^3.2.0",
+        "turbo": "^2.0.0"
+    },
+    "packageManager": "pnpm@9.0.0"
+}

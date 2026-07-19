@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "live-support-chat-files": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "/path/to/your/live-support-chat-project"],
+      "env": {}
+    },
+    "live-support-chat-db": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://user:pass@localhost:5432/live_support_chat"],
+      "env": {
+        "PGPASSWORD": "pass"
+      }
+    },
+    "live-support-chat-ai": {
+      "command": "node",
+      "args": ["/path/to/your/live-support-chat-project/scripts/mcp-ai-server.js"],
+      "env": {
+        "OPENAI_API_KEY": "your-openai-key",
+        "ANTHROPIC_API_KEY": "your-anthropic-key"
+      }
+    }
+  }
+}

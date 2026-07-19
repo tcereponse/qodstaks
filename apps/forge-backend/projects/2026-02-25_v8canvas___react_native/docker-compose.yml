@@ -1,0 +1,123 @@
+version: '3.8'
+
+services:
+  # Level 1: Central Controller (Gateway)
+  app:
+    build: .
+    container_name: v8canvas-app
+    ports:
+      - "3000:3000"
+      - "8081:8081"  # React Native debugger
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://postgres:password@db:5432/v8canvas
+      - REDIS_URL=redis://cache:6379
+      - R2_ENDPOINT=${R2_ENDPOINT:-http://localhost:9000}
+      - R2_ACCESS_KEY=${R2_ACCESS_KEY:-minioadmin}
+      - R2_SECRET_KEY=${R2_SECRET_KEY:-minioadmin}
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    networks:
+      - v8canvas-network
+    volumes:
+      - app-node-modules:/app/node_modules
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Level 3: Data Core (PostgreSQL with pgvector for embeddings)
+  db:
+    image: postgres:15-alpine
+    container_name: v8canvas-db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=v8canvas
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - v8canvas-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Level 2: Transmission Network (Redis for rate limiting & caching)
+  cache:
+    image: redis:7-alpine
+    container_name: v8canvas-cache
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    networks:
+      - v8canvas-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Media Processing & Storage (R2/S3 compatible)
+  minio:
+    image: minio/minio:latest
+    container_name: v8canvas-minio
+    ports:
+      - "9000:9000"  # API
+      - "9001:9001"  # Console
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio-data:/data
+    networks:
+      - v8canvas-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+  # WebSocket Server for Real-time Updates
+  websocket:
+    build: .
+    container_name: v8canvas-websocket
+    command: npm run start:websocket
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - REDIS_URL=redis://cache:6379
+    depends_on:
+      cache:
+        condition: service_healthy
+    networks:
+      - v8canvas-network
+    volumes:
+      - app-node-modules:/app/node_modules
+
+networks:
+  v8canvas-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local
+  minio-data:
+    driver: local
+  app-node-modules:
+    driver: local

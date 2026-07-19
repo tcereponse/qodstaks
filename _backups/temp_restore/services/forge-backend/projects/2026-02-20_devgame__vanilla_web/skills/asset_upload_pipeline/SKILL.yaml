@@ -1,0 +1,56 @@
+name: asset_upload_pipeline
+description: Manages the upload, processing, and storage of video and image assets for the devgame platform. Handles uploads from the admin UI, processes videos (e.g., generating thumbnails, optimizing), stores them in R2/S3, and updates the database with metadata and signed URLs.
+metadata:
+  category: backend
+  complexity: high
+  stateful: true
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility:
+  - cloudflare-r2 / aws-s3
+  - ffmpeg
+  - prisma-orm
+inputs:
+  - name: raw_upload_file
+    type: File
+    description: The raw video or image file uploaded via multipart form.
+  - name: upload_metadata
+    type: object
+    description: Additional data like title, category, tenant_id, and intended use (e.g., 'hero_video', 'info_card').
+outputs:
+  - name: storage_object_key
+    type: string
+    description: The unique key/identifier for the file in the R2/S3 bucket.
+  - name: public_access_url
+    type: string
+    description: A signed URL (or public URL if bucket is public) with appropriate expiry for frontend use.
+  - name: database_asset_record
+    type: object
+    description: The created record in the Prisma Asset model containing metadata and storage references.
+behavior:
+  - step: Validate and sanitize
+    action: Check file type, size limits, and scan for malware if service available. Sanitize the original filename.
+    file: src/modules/storage/uploadProcessor.js
+  - step: Generate unique storage key
+    action: Create a key using pattern: `tenant/${tenant_id}/assets/${uuid}/${sanitized_filename}`.
+    file: src/modules/storage/uploadProcessor.js
+  - step: Process video assets
+    action: If file is a video, use ffmpeg to generate a thumbnail, create multiple bitrate versions, and extract metadata (duration, resolution).
+    file: src/modules/storage/uploadProcessor.js
+  - step: Upload to cloud storage
+    action: Stream the processed file(s) to the configured R2/S3 bucket.
+    file: src/modules/storage/uploadProcessor.js
+  - step: Create database record
+    action: Create an entry in the Asset model with storage key, metadata, processing status, and tenant_id.
+    file: src/modules/storage/uploadProcessor.js
+  - step: Generate access URL
+    action: Create a signed URL for the asset with a defined expiry time (e.g., 7 days for temporary preview, longer for published content).
+    file: src/modules/storage/uploadProcessor.js
+  - type: mcp_tool_call
+    tool: mcp__filesystem__read
+    params:
+      path: /tmp/processed_${assetId}/thumbnail.jpg
+      encoding: base64
+test_scenarios:
+  - happy_path: Admin uploads a hero video. Thumbnail is generated, multiple versions are stored, and a signed URL is returned for the admin UI.
+  - edge_case: Upload of a very large video file (>2GB). Processing is chunked and progress is

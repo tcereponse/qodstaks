@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem", "."],
+      "env": {}
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/chatsaas"],
+      "env": {
+        "PGPASSWORD": "${env:PGPASSWORD}"
+      }
+    },
+    "redis": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-redis", "redis://localhost:6379"],
+      "env": {}
+    },
+    "http": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-http"],
+      "env": {}
+    },
+    "github": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-github", "--token", "${env:GITHUB_TOKEN}"],
+      "env": {}
+    }
+  }
+}

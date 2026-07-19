@@ -1,0 +1,48 @@
+{
+  "version": "nucleus-v2",
+  "forgeVersion": "2.0.0",
+  "generatedAt": "2026-02-24T23:21:57.260Z",
+  "projectName": "canvasmoi",
+  "sourcePromptPreview": "\nTu es un architecte frontend d'élite.\nCrée un projet web complet basé EXACTEMENT et FIDÈLEMENT sur cette arborescence de composants UI définie dans mon Canvas :\n\n[{\"type\":\"Button\",\"props\":{\"children\":\"contact\"},\"styles\":{\"backgroundColor\":\"rgba(255, 255, 255, 0.1)\",\"color\":\"#e2e8f0\",\"fontSize\":\"16px\",\"fontWeight\":\"regular\",\"textAlign\":\"center\",\"padding\":\"128px\",\"margin\":\"18px\",\"borderRadius\":\"0px\",\"width\":\"auto\",\"height\":\"auto\",\"position\":\"absolute\",\"top\":\"120px\",\"left\":\"60px\",\"zIndex\":10,\"opac",
+  "targetEngine": "vanilla-web",
+  "stackLabel": "HTML/CSS/JS",
+  "isComplex": false,
+  "canonicalStructure": {
+    "monorepo": false,
+    "apps": [
+      "canvasmoi"
+    ],
+    "packages": [],
+    "services": [],
+    "rootFiles": [
+      "package.json",
+      ".tiger/LLMDOC/INTERFACE_CONTRACTS.md",
+      ".tiger/LLMDOC/DATA_SCHEMA.md",
+      ".tiger/LLMDOC/UI_ATOMIC_CATALOG.md",
+      ".tiger/LLMDOC/DECISION_LOG.md"
+    ],
+    "dbEngine": "none",
+    "authStrategy": "custom"
+  },
+  "meta": {
+    "tokensUsed": 0
+  },
+  "artifactRoots": {
+    "specs": "specs/",
+    "tiger": ".tiger/",
+    "skills": "skills/",
+    "buildOutput": "e:/Qodstaks/staks-build/canvasmoi__vanilla_web"
+  },
+  "requiredArtifacts": [
+    "specs/BLUEPRINT.md",
+    "specs/IMPLEMENTATION_PLAN.md",
+    "blueprint.md",
+    "implementation_plan.md",
+    "nuclear_manifest.json",
+    "README.md",
+    ".tiger/LLMDOC/01_CONTEXT.md",
+    ".tiger/LLMDOC/02_ARCHITECTURE.md",
+    ".tiger/LLMDOC/03_IMPLEMENTATION.md",
+    ".tiger/LLMDOC/04_SKILLS_ROUTING.md"
+  ]
+}

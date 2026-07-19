@@ -1,0 +1,69 @@
+name: realtime_notification_hub
+description: Pentagon Level 2 multi-channel notification distribution system with WebSocket management, push notifications (Expo), Telegram, Discord, and email integration
+version: "1.0.0"
+last_tested: "2026-02-26"
+compatibility: ["Socket.IO", "Expo Push Notifications", "Telegram Bot API", "Discord Webhooks", "React 18+"]
+inputs:
+  - name: notification_payload
+    type: object
+    description: Notification content with message, priority, and target channels
+    required: true
+  - name: recipient_list
+    type: array
+    description: List of recipients with channel preferences
+    required: true
+  - name: tenant_context
+    type: object
+    description: Tenant context for channel configuration and rate limiting
+    required: true
+outputs:
+  - name: delivery_results
+    type: object
+    description: Delivery status per channel and recipient
+  - name: realtime_broadcast
+    type: object
+    description: WebSocket broadcast result for online users
+  - name: failed_deliveries
+    type: array
+    description: List of failed deliveries for retry queue
+behavior:
+  - step: Parse notification and validate
+    action: Validate notification schema and content
+    file: src/Level2_TransmissionNetwork/NotificationHub.ts
+  - step: Filter online recipients
+    action: Check PresenceTracker for currently online users
+    file: src/Level2_TransmissionNetwork/PresenceTracker.ts
+  - step: Deliver via WebSocket (online users)
+    action: Send realtime notification via Socket.IO
+    file: src/Level2_TransmissionNetwork/WebSocketManager.ts
+  - step: Queue for push notifications
+    action: Queue for Expo push notifications for mobile users
+    file: src/Level3_Substation/NotificationService.ts
+  - step: Send to external channels
+    action: Deliver to Telegram, Discord, email based on preferences
+    file: src/Level3_Substation/NotificationService.ts
+  - step: Update delivery status
+    action: Track delivery status in database
+    file: src/Level4_Microgrid/DatabaseClient.ts
+  - step: Handle failures and retries
+    action: Queue failed deliveries for retry with backoff
+    file: src/Level2_TransmissionNetwork/NotificationHub.ts
+  - type: mcp_tool_call
+    tool: mcp__telegram__send_message
+    params:
+      chat_id: "{{recipient_chat_id}}"
+      text: "{{notification_message}}"
+      parse_mode: "HTML"
+test_scenarios:
+  - happy_path: Multi-channel delivery to online and offline users
+  - happy_path: Priority notification with sound/vibration
+  - edge_case: Large recipient list (10K+ users)
+  - edge_case: Notification with rich media attachments
+  - error_case: Push notification token expired
+  - error_case: External API rate limit exceeded
+  - error_case: WebSocket connection dropped during delivery
+error_handling:
+  channel_unavailable: "Fall back to next preferred channel, log warning"
+  rate_limit_exceeded: "Queue for delayed delivery, implement exponential backoff"
+  invalid_recipient: "Remove from recipient list, continue with others"
+  delivery_timeout: "Retry with increased timeout, track failure count"

@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "v8canvas-filesystem": {
+      "command": "/usr/local/bin/npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/developer/v8canvas-project"
+      ]
+    },
+    "v8canvas-sqlite": {
+      "command": "/usr/local/bin/npx",
+      "args": [
+        "@modelcontextprotocol/server-sqlite",
+        "/Users/developer/v8canvas-project/data/v8canvas.db"
+      ]
+    },
+    "v8canvas-design-parser": {
+      "command": "/usr/local/bin/node",
+      "args": [
+        "/Users/developer/v8canvas-project/.mcp/servers/design-parser.js"
+      ],
+      "env": {
+        "CANVAS_API_KEY": "canvas_prod_...",
+        "REDIS_URL": "redis://localhost:6379"
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+name: multi_channel_notification_hub
+description: A unified dispatcher for sending notifications across multiple channels: in-app push, Telegram, and Discord. Centralizes template management, recipient resolution, and delivery logging.
+metadata:
+  author: Systems Integration Team
+  category: business_logic
+  complexity: medium
+version: "1.0.0"
+last_tested: "2026-03-03"
+compatibility:
+  - "Node.js 18+"
+  - "Telegraf (Telegram) v4.0+"
+  - "Discord.js v14.0+"
+  - "Web Push API"
+inputs:
+  - name: notification_event
+    type: object
+    description: Event object containing type (e.g., 'order_shipped'), recipient data, and dynamic payload.
+    required: true
+  - name: preferred_channels
+    type: array
+    description: User's preferred notification channels (e.g., ['push', 'telegram']).
+    required: false
+    default: ['push']
+outputs:
+  - name: delivery_receipts
+    type: array
+    description: Array of results for each attempted delivery, including status and channel.
+behavior:
+  - step: Resolve notification template.
+    action: Load template for `notification_event.type` from `src/Level3_Substation/features/notifications/templates/`. Inject dynamic payload.
+  - step: Resolve recipients.
+    action: Convert `notification_event.recipient` (could be userId, email, Telegram ID) to target addresses for each channel.
+  - step: Dispatch to preferred channels.
+    action: For each channel in `preferred_channels`, call the respective sender function.
+  - type: mcp_tool_call
+    tool: mcp__file_system__read
+    params:
+      path: "src/Level4_IndustrialSupply/shared/DatabaseClient.ts"
+    description: Fetch user's stored Telegram/Discord IDs and push subscription from the database.
+  - step: Send Telegram message.
+    action: Use Telegraf bot to send formatted message to user's Telegram ID. File: `src/Level3_Substation/features/notifications/TelegramSender.ts`.
+  - step: Send Discord message.
+    action: Use Discord.js webhook or DM to send message.
+  - step: Send in-app push.
+    action: Use Web Push API via a service worker to trigger browser/OS notification.
+  - step: Log results.
+    action: Record success/failure and message ID for each channel in the database.
+test_scenarios:
+  - happy_path: Order confirmation triggers an in-app push and a Telegram message successfully.
+  - edge_case: User has no Telegram ID configured; Telegram step is skipped gracefully.
+  - edge_case: Push notification permission is denied; fallback to other channels.
+  - error_case: Discord API is rate-limited; message is queued for retry.
+  - error_case: Notification template is missing; uses a safe default template.
+error_handling:
+  ChannelUnavailableError: "Skip the channel, log warning, and continue with others."
+  TemplateRenderError: "Use a plain-text fallback template and alert developers."
+  RateLimitError: "Queue the notification for retry after the specified delay."
+safety_guidelines:
+  - "Never expose API keys (Telegram bot token, Discord webhook URL) in client-side code."
+  - "Validate all recipient IDs to prevent sending notifications to unauthorized users."
+  - "Allow users to opt-out of specific notification channels and types."
+  - "Sanitize dynamic content injected into notification templates to prevent injection attacks."

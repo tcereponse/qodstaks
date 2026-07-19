@@ -1,0 +1,55 @@
+name: canvas_validator
+description: Validates Canvas JSON structures against the CanvasNode interface, ensuring type safety and preventing runtime errors in the renderer.
+metadata:
+  category: validation
+  complexity: medium
+  author: Tiger Road Colore Team
+version: "1.0.0"
+last_tested: "2026-03-11"
+compatibility:
+  - TypeScript 5.0+
+  - JSON Schema
+  - Zod (optional)
+inputs:
+  - name: canvasJson
+    type: JSON object
+    description: Canvas definition to validate
+    required: true
+outputs:
+  - name: validationResult
+    type: { isValid: boolean, errors: string[] }
+    description: Validation result with any errors found
+behavior:
+  - step: Define TypeScript interfaces for validation
+    action: Extract CanvasNode interface from INTERFACE_CONTRACTS.md
+  - step: Create validation function at src/utils/canvasValidator.ts
+    action: Implement recursive type checking
+  - step: Validate required fields (id, type, content)
+    action: Check for existence and correct types
+  - step: Validate node type enum
+    action: Ensure type is one of 'button' | 'text' | 'container' | 'image'
+  - step: Validate interactions structure
+    action: Check action types and payload formats
+  - step: Validate style object
+    action: Ensure valid CSS property names and values
+  - step: Recursively validate children
+    action: Apply same validation to nested nodes
+  - step: Return comprehensive error report
+    action: Aggregate all validation errors
+  - type: mcp_tool_call
+    tool: mcp__filesystem__write_file
+    params:
+      path: "src/utils/canvasValidator.ts"
+      content: |
+        import { CanvasNode } from '../.tiger/LLMDOC/INTERFACE_CONTRACTS.md';
+        
+        interface ValidationError {
+          path: string;
+          message: string;
+        }
+        
+        export const validateCanvas = (
+          nodes: any,
+          path: string = 'root'
+        ): ValidationError[] => {
+          const errors: Validation

@@ -1,0 +1,96 @@
+name: real_time_message_relay
+description: Handles sub-100ms message delivery between widgets and admin dashboard using Convex subscriptions. Manages connection state and message ordering.
+metadata:
+  category: transmission
+  complexity: high
+  requires_realtime: true
+version: "1.0.0"
+last_tested: "2026-02-19"
+compatibility:
+  - convex
+  - react
+  - websockets
+inputs:
+  - name: raw_message
+    type: object
+    description: Message from any source (widget, admin, AI)
+    structure:
+      source: string
+      conversationId: string
+      content: object
+      priority: number
+      metadata: object
+  - name: subscription_filters
+    type: object
+    description: Filters for which clients should receive the message
+    structure:
+      websiteId: string
+      conversationId: string
+      userId: string
+      role: string
+outputs:
+  - name: delivered_message
+    type: object
+    description: Message successfully delivered to recipients
+    structure:
+      messageId: string
+      deliveryTimestamp: number
+      recipientCount: number
+      failedRecipients: array
+  - name: subscription_update
+    type: object
+    description: Real-time update sent via Convex subscription
+    structure:
+      type: string
+      data: object
+      conversationId: string
+behavior:
+  - step: Validate message structure
+    action: Check required fields and sanitize content
+    file_path: convex/realtime/messageRelay.ts
+  - step: Determine recipients
+    action: Query active subscriptions matching filters
+    file_path: convex/realtime/messageRelay.ts
+  - step: Apply rate limiting
+    action: Check message frequency per conversation/website
+    file_path: convex/realtime/messageRelay.ts
+  - step: Store message in database
+    action: Create message record in Convex with delivery status
+    file_path: convex/realtime/messageRelay.ts
+  - step: Trigger real-time updates
+    action: Update Convex queries that subscribers are watching
+    file_path: convex/realtime/messageRelay.ts
+  - type: mcp_tool_call
+    tool: mcp__convex__query
+    params:
+      function: "getActiveSubscriptions"
+      args:
+        filters: "{{subscription_filters}}"
+  - step: Handle delivery failures
+    action: Retry failed deliveries and log persistent failures
+    file_path: convex/realtime/messageRelay.ts
+test_scenarios:
+  happy_path:
+    - description: Message from widget delivered to admin dashboard in <100ms
+      input: { raw_message: { source: "widget", priority: 1 }, subscription_filters: { conversationId: "conv_123" } }
+      expected_output: delivered_message with recipientCount > 0
+  edge_case:
+    - description: 1000+ concurrent messages for same conversation
+      input: { raw_message: { source: "ai", priority: 1 }, subscription_filters: { conversationId: "popular_conv" } }
+      expected_output: delivered_message with queued delivery for excess messages
+  error_case:
+    - description: Convex query timeout due to high load
+      input: { raw_message: { source: "admin" }, subscription_filters: {} }
+      expected_output: delivered_message with failedRecipients and retry scheduled
+error_handling:
+  subscription_overload:
+    recovery_action: "Implement backpressure, queue messages, and scale subscriptions"
+  message_too_large:
+    recovery_action: "Reject message > 256KB, notify sender with size limit"
+  ordering_violation:
+    recovery_action: "Use sequence numbers to reorder messages before delivery"
+safety_guidelines:
+  - "Validate all message sources to prevent impersonation"
+  - "Encrypt sensitive message content in transit and at rest"
+  - "Implement DDOS protection with rate limiting per IP"
+  - "Audit message delivery logs for security compliance"

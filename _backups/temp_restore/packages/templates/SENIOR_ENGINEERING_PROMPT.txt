@@ -1,0 +1,260 @@
+# Prompt Descriptif Technique - QOD (Quick Operations Dashboard)
+
+## 🚀 Vision et Positionnement Stratégique
+
+**QOD** (Quick Operations Dashboard) est une application mobile cross-platform (Android/iOS) conçue comme une extension autonome et un clone fonctionnel d'**OpenCliw**, intégrant l'intelligence de la **Tiger IA Atomic Fusion**. Son objectif principal est de fournir aux utilisateurs un contrôle total et intuitif de leur environnement PC (`TigerCliw`) directement depuis leur appareil mobile. Ce projet s'inscrit dans une démarche d'unification et de mobilité des capacités de l'IA, en offrant une interface "Cyber-Terminal" optimisée pour les plateformes mobiles.
+
+La vision est de démocratiser l'accès aux fonctionnalités avancées de Tiger IA, en permettant une interaction fluide et réactive, que l'utilisateur soit en local (même réseau WiFi) ou à distance (via Internet). QOD vise à être le compagnon mobile indispensable pour les développeurs et les utilisateurs avancés de Tiger IA, en encapsulant la puissance d'OpenCliw dans un format portable et toujours accessible.
+
+## 🎯 Objectifs Techniques et Fonctionnels
+
+### Objectifs Fonctionnels Clés
+
+1.  **Chat Multi-LLM Intégré**:
+    *   Prise en charge de multiples fournisseurs de modèles de langage (DeepSeek, GPT-4, Claude, Gemini, etc.) avec routage automatique basé sur la pertinence ou la configuration. [^1]
+    *   Streaming des réponses pour une expérience utilisateur dynamique et réactive.
+    *   Gestion de l'historique des conversations et support de sessions multiples.
+
+2.  **Gestion de Projets Avancée**:
+    *   Commandes dédiées pour lister (`/list`), créer (`/stack` avec wizard Nuclear), auditer (`/check`), visualiser (`/map` avec carte Mermaid) et exporter (`/export` en ZIP) des projets. [^1]
+    *   Capacité à lancer des projets à distance (`lance [projet]`).
+    *   Intégration de la gestion de contexte projet (lecture automatique de `Blueprint`/`LLMDOC`).
+
+3.  **Intégration des Skills MCP (Model Context Protocol)**:
+    *   Accès et exécution des compétences (Skills) de Tiger IA, telles que YouTube (recherche, transcription), WhatsApp (envoi de messages) et les commandes Windows. [^1]
+    *   Architecture extensible pour l'ajout facile de nouveaux Skills.
+
+4.  **Configuration Dynamique**:
+    *   Gestion des clés API pour une dizaine de fournisseurs d'IA.
+    *   Changement de modèle d'IA actif et configuration des paramètres des Skills directement depuis l'application mobile.
+
+### Objectifs de Performance et de Qualité [^2]
+
+*   **Latence** : Inférieure à 100 ms en mode local.
+*   **Taille de l'APK** : Inférieure à 80 MB.
+*   **Consommation RAM** : Inférieure à 200 MB.
+*   **Consommation Batterie** : Inférieure à 5% par heure d'utilisation active.
+*   **Compatibilité** : Android 8.0+ (API 26+) et iOS 13+.
+
+## 🏗️ Architecture Technique Détaillée
+
+QOD est implémenté comme un monorepo, structuré pour une séparation claire des préoccupations et une réutilisation maximale du code. L'architecture repose sur trois composants principaux : l'application mobile, le Gateway (backend) et un ensemble de services et de Skills partagés.
+
+### Diagramme Architectural [^1]
+
+```
+┌─────────────────┐
+│  Mobile App     │  React Native (Expo)
+│  (Android/iOS)  │
+└────────┬────────┘
+         │ WebSocket + HTTP
+         ↓
+┌─────────────────┐
+│  QOD Gateway    │  Node.js + Express + Socket.io
+│  (PC)           │
+└────────┬────────┘
+         │
+    ┌────┴────┐
+    ↓         ↓
+┌─────────┐ ┌──────────┐
+│Services │ │ Skills   │
+│         │ │ (MCP)    │
+│-OpenClaw│ │-YouTube  │
+│-Projects│ │-WhatsApp │
+│-Config  │ │-Windows  │
+└─────────┘ └──────────┘
+```
+
+### Composants Clés
+
+1.  **Mobile App (`mobile/`)**:
+    *   Développée avec **React Native (Expo)**, offrant une base de code unique pour Android et iOS.
+    *   Utilise **TypeScript** pour la robustesse et la maintenabilité.
+    *   Le style est géré par **Tailwind CSS (NativeWind)** pour un design cohérent et premium.
+    *   La gestion de l'état est assurée par **Zustand**.
+    *   La communication avec le Gateway se fait via **TigerClient** (WebSockets unifiés) et **Axios** pour les requêtes HTTP.
+    *   Structure des écrans (`screens/`), composants (`components/`), services (`services/`), gestion de l'état (`store/`) et navigation (`navigation/`).
+
+2.  **QOD Gateway (`gateway/`)**:
+    *   Un serveur **Node.js** basé sur **Express.js** et **Socket.io** pour la communication en temps réel.
+    *   Clone de l'architecture `openclaw-gateway`, adapté pour les besoins mobiles.
+    *   Responsable du routage multi-LLM, de la gestion des sessions, de l'API REST et du serveur WebSocket.
+    *   Utilise **Prisma** pour l'accès à la base de données (modèles User, Session, Project, Message). [^3]
+    *   L'authentification est gérée par **JWT (JSON Web Tokens)** avec un mécanisme de rafraîchissement automatique. [^1]
+    *   Implémente des middlewares pour l'authentification, le *rate limiting* et la gestion des erreurs.
+
+3.  **Services (`services/`)**:
+    *   **OpenClaw Service** : Cœur du routage multi-LLM et de la gestion de contexte IA.
+    *   **Project Manager Service** : Gère la détection, le chargement et les métadonnées des projets.
+    *   **Consistency Service** : Assure l'audit et la cohérence des projets.
+    *   **Skills Manager** : Détecte, exécute et gère les erreurs des Skills MCP.
+
+4.  **Skills MCP (`skills/`)**:
+    *   Modules autonomes permettant d'étendre les capacités de l'IA.
+    *   Exemples : YouTube Skill (recherche, transcription), WhatsApp Skill (envoi de messages), Windows Commands Skill (exécution de commandes système).
+    *   Chaque Skill est un répertoire contenant sa documentation (`SKILL.md`) et ses scripts d'exécution.
+
+5.  **Shared Code (`shared/`)**:
+    *   Contient le code commun aux différents modules, comme les définitions de types (`types/`), les utilitaires (`utils/`) et les constantes (`constants/`).
+    *   Inclut `TigerClient.ts` pour la communication WebSocket unifiée.
+
+## 💻 Technologies Utilisées
+
+### Frontend Mobile
+
+*   **Framework** : React Native (Expo SDK 50+)
+*   **Langage** : TypeScript
+*   **Styling** : Tailwind CSS (NativeWind)
+*   **Gestion d'état** : Zustand
+*   **Navigation** : `@react-navigation/native`, `@react-navigation/stack`
+*   **Réseau** : Axios, `socket.io-client`
+*   **Stockage** : `@react-native-async-storage/async-storage`
+*   **UI/UX** : `react-native-paper`, `react-native-vector-icons`
+
+### Backend (Gateway)
+
+*   **Runtime** : Node.js (v18+)
+*   **Langage** : TypeScript
+*   **Framework Web** : Express.js
+*   **WebSockets** : Socket.io
+*   **Base de données** : Prisma (ORM) avec une base de données relationnelle (ex: SQLite pour le développement, PostgreSQL/MySQL pour la production).
+*   **Authentification** : JSON Web Tokens (JWT)
+*   **Environnement** : `dotenv`
+*   **Sécurité** : `cors`, `helmet`
+
+### Services et Skills
+
+*   **Langage** : TypeScript/JavaScript
+*   **Communication** : WebSockets, API REST
+
+## 🌐 Modes de Connexion
+
+QOD supporte plusieurs modes de connexion pour s'adapter aux différents scénarios d'utilisation:
+
+| Mode de Connexion | Description | Avantages | Inconvénients | Cas d'Usage |
+| :---------------- | :---------- | :-------- | :------------ | :---------- |
+| **Local (WiFi)**  | L'application mobile se connecte directement au Gateway QOD sur le même réseau WiFi. | Latence ultra-faible, pas de dépendance à Internet. | Limité au réseau local. | Utilisation à domicile ou au bureau. |
+| **Distant (Internet)** | L'application mobile se connecte au Gateway QOD via un tunnel sécurisé (ex: ngrok). | Accessible partout (4G/5G), idéal pour les déplacements. | Dépendance à Internet, latence potentiellement plus élevée. | Contrôle du PC à distance. |
+| **Autonome (Hors ligne)** | Fonctionnalités limitées, l'application utilise un historique en cache et se synchronise à la reconnexion. | Fonctionnalité de base même sans connexion. | Fonctionnalités complètes indisponibles. | Consultation de l'historique, préparation de commandes hors ligne. |
+
+## 🔐 Sécurité
+
+La sécurité est une préoccupation majeure du projet QOD. Les mécanismes suivants sont mis en œuvre:
+
+*   **Authentification JWT** : Chaque session est sécurisée par un token JWT, généré lors de l'installation et géré par l'application mobile et le Gateway.
+*   **Token Refresh Automatique** : Pour maintenir la session active sans intervention manuelle fréquente.
+*   **HTTPS** : Via des tunnels comme ngrok pour les connexions distantes, assurant la confidentialité et l'intégrité des données en transit.
+*   **Rate Limiting** : Pour prévenir les attaques par déni de service et les abus d'API.
+*   **Validation des Inputs** : Pour protéger contre les injections et autres vulnérabilités liées aux données utilisateur.
+
+## 📂 Structure du Projet (Monorepo) [^1]
+
+```
+QOD/
+├── mobile/                    # Application React Native (Frontend)
+│   ├── src/                   # Code source de l'application mobile
+│   │   ├── screens/           # Écrans de l'application
+│   │   ├── components/        # Composants UI réutilisables
+│   │   ├── services/          # Services spécifiques à l'application mobile (API, WebSocket, stockage)
+│   │   ├── store/             # Stores Zustand pour la gestion de l'état
+│   │   └── navigation/        # Configuration de la navigation
+│   ├── app.json               # Configuration Expo
+│   └── package.json           # Dépendances du module mobile
+│
+├── gateway/                   # Backend Node.js (Gateway)
+│   ├── src/                   # Code source du Gateway
+│   │   ├── api/               # Points de terminaison API REST
+│   │   ├── websocket/         # Implémentation du serveur WebSocket
+│   │   ├── services/          # Intégration des services métier
+│   │   ├── middleware/        # Middlewares Express (authentification, logging, etc.)
+│   │   └── utils/             # Utilitaires spécifiques au Gateway
+│   ├── prisma/                # Schémas et migrations Prisma
+│   └── package.json           # Dépendances du module Gateway
+│
+├── services/                  # Services métier partagés
+│   ├── openclaw-service/      # Service de routage et gestion LLM
+│   ├── project-manager/       # Service de gestion de projets
+│   ├── consistency-service/   # Service d'audit et de cohérence
+│   └── skills-manager/        # Gestionnaire des Skills MCP
+│
+├── skills/                    # Skills MCP (modules de compétences)
+│   ├── youtube/               # Skill YouTube (recherche, transcription)
+│   ├── whatsapp/              # Skill WhatsApp (envoi de messages)
+│   └── windows-commands/      # Skill Commandes Windows
+│
+├── shared/                    # Code partagé entre les modules
+│   ├── types/                 # Définitions de types TypeScript
+│   ├── utils/                 # Fonctions utilitaires génériques
+│   └── constants/             # Constantes globales
+│
+├── docs/                      # Documentation du projet
+│   ├── API.md                 # Référence API
+│   ├── SKILLS.md              # Documentation des Skills
+│   └── DEPLOYMENT.md          # Guide de déploiement
+│
+├── scripts/                   # Scripts utilitaires (démarrage, build)
+│   ├── start-dev.cmd          # Script de démarrage de l'environnement de développement
+│   ├── build-mobile.cmd       # Script de build mobile
+│   └── deploy.cmd             # Script de déploiement
+│
+├── PROJECT_PROMPT.md          # Ce document
+├── IMPLEMENTATION_PLAN.md     # Plan détaillé d'implémentation
+├── TASK.md                    # Liste des tâches et progression
+├── README.md                  # Vue d'ensemble du projet
+└── package.json               # Fichier package.json racine du monorepo
+```
+
+## ⚙️ Processus d'Installation et de Démarrage
+
+L'installation de QOD est conçue pour être rapide et automatisée, visant une mise en service en moins de 15 minutes sur un PC Windows avec Node.js 18+.
+
+### Prérequis Système [^2]
+
+*   **PC** : Windows avec Node.js 18+ (LTS recommandé).
+*   **Mobile** : Android 8.0+ ou iOS 13+.
+*   **Outils Recommandés** : Git (pour le clonage du dépôt), ngrok (pour l'accès distant).
+
+### Installation et Démarrage Rapide (Méthode Recommandée) [^2]
+
+Pour une installation et un démarrage complets du projet (Gateway + Mobile), un script automatisé est fourni :
+
+```cmd
+# 1. Cloner le projet
+git clone https://github.com/votre-repo/qod.git
+cd qod
+
+# 2. Installer automatiquement toutes les dépendances, configurer la base de données, générer le token JWT et démarrer le Gateway.
+npm run setup
+
+# 3. Démarrer le serveur QOD Gateway (et ngrok si configuré)
+npm run start
+```
+
+Le script `npm run setup` est crucial car il orchestre l'installation des dépendances, la configuration initiale de la base de données (Prisma) et la génération du token d'authentification JWT nécessaire pour la connexion mobile. Le token généré doit être copié dans l'application mobile pour établir la connexion.
+
+### Commandes de Développement [^1]
+
+*   `npm run dev` : Démarre simultanément le Gateway et l'application mobile en mode développement.
+*   `npm run dev:gateway` : Démarre uniquement le Gateway en mode développement.
+*   `npm run dev:mobile` : Démarre uniquement l'application mobile en mode développement.
+
+### Commandes de Production [^1]
+
+*   `npm run build:gateway` : Compile le Gateway pour la production.
+*   `npm run build:android` : Génère l'APK Android de l'application mobile.
+*   `npm run build:ios` : Génère le package iOS de l'application mobile.
+
+## 🗺️ Roadmap et Priorités Actuelles
+
+Le projet QOD est en cours de développement, avec une roadmap claire définie en plusieurs phases. La **Phase 1 (MVP)** est axée sur l'établissement de l'infrastructure de base, le Gateway, le Dashboard mobile et la fonctionnalité de Chat multi-LLM en connexion locale. [^1]
+
+### Progression Actuelle (Basée sur `TASK.md`) [^4]
+
+La Phase 1 : Architecture & Alignement est en cours, avec l'alignement des documents et la création de la structure physique du projet déjà bien avancée. Les phases suivantes se concentreront sur l'implémentation du Gateway, des Services, des Skills MCP, et enfin de l'application mobile elle-même, avec un objectif de 16 jours pour les fonctionnalités principales. [^4]
+
+## Références
+
+[^1]: `PROJECT_PROMPT.md` - Fichier décrivant la vision, l'architecture et les fonctionnalités du projet QOD.
+[^2]: `INSTALLATION_GUIDE.md` - Guide détaillé pour l'installation et la configuration de QOD.
+[^3]: `IMPLEMENTATION_PLAN.md` - Plan détaillé de l'implémentation technique du projet QOD.
+[^4]: `TASK.md` - Liste des tâches et suivi de la progression du projet QOD.

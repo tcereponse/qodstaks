@@ -1,0 +1,57 @@
+name: performance_telemetry_collector
+description: A Substation-level module dedicated to monitoring, measuring, and logging client-side performance metrics (Core Web Vitals, custom timings) without external dependencies. It feeds data into the Microgrid and can trigger alerts.
+metadata:
+  architecture_level: Level 3 - Substation (Business Logic)
+  complexity: medium
+  critical_path: false
+inputs:
+  - name: navigation_timing_api
+    type: PerformanceNavigationTiming
+    source: window.performance
+    description: Native browser API for initial page load metrics.
+  - name: paint_timing_api
+    type: PerformancePaintTiming
+    source: window.performance
+    description: Native browser API for FCP, FCP.
+  - name: layout_shift_api
+    type: PerformanceObserver for LayoutShift
+    source: window.performance
+    description: API for observing Cumulative Layout Shift (CLS).
+  - name: event_timing_api
+    type: PerformanceObserver for EventTiming
+    source: window.performance
+    description: API for observing First Input Delay (FID).
+  - name: custom_marker
+    type: String
+    source: Application code (e.g., 'hero_loaded')
+    description: Arbitrary markers for custom timing measurements via performance.mark().
+outputs:
+  - name: performance_log_entry
+    type: PerformanceLog
+    description: Structured log object for a single metric, sent to the Microgrid's StateManager and CacheManager.
+  - name: performance_alert
+    type: CustomEvent
+    description: Dispatched if a critical metric (e.g., FCP > 150ms) exceeds a defined threshold.
+  - name: real_time_metrics
+    type: Object
+    description: A snapshot of current metrics available for potential real-time UI display (e.g., admin overlay).
+behavior:
+  - step: 1
+    action: On boot (via Gateway Orchestrator), set up PerformanceObserver instances for CLS, FID, and custom events.
+  - step: 2
+    action: Extract initial metrics from the Navigation Timing and Paint Timing APIs once the page is stable.
+  - step: 3
+    action: Listen for custom performance marks/measures placed throughout the application code.
+  - step: 4
+    action: When a metric is captured, format it into a PerformanceLog object, including device context from navigator.connection and navigator.deviceMemory.
+  - step: 5
+    action: Send the PerformanceLog to the Microgrid's StateManager for the current session and CacheManager for historical persistence.
+  - step: 6
+    action: Evaluate the metric against predefined thresholds. If a threshold is breached, dispatch a 'performance:threshold_exceeded' alert.
+  - step: 7
+    action: Provide a method for UI components to request a current metrics snapshot.
+safety_guidelines:
+  - Performance monitoring must have minimal overhead. Observers should be designed to not impact the metrics they measure.
+  - All data collection must be anonymous and contain no personally identifiable information (PII).
+  - Logging should be rate-limited or batched to prevent excessive writes to localStorage.
+  - The module must degrade gracefully if Performance APIs are not fully supported by the browser.

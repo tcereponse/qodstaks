@@ -1,0 +1,59 @@
+name: admin_analytics_dashboard_builder
+description: Constructs the dynamic admin dashboard by aggregating data from multiple services (orders, users, products) and serving configurable widgets (charts, tables, metrics) via a secure API.
+metadata:
+  category: analytics
+  complexity: medium
+  domain: admin_tools
+version: "1.0.0"
+last_tested: "2026-03-02"
+compatibility:
+  - react
+  - tanstack-table
+  - recharts
+  - prisma
+inputs:
+  - name: dashboard_config
+    type: object
+    description: Admin's saved dashboard layout specifying widget types, metrics, and date ranges.
+  - name: data_query_parameters
+    type: object
+    description: Filters such as date range, product category, and customer segment.
+outputs:
+  - name: widget_data_map
+    type: object
+    description: A map where keys are widget IDs and values are the fetched/calculated data (e.g., chart series, table rows, KPI numbers).
+  - name: dashboard_schema
+    type: object
+    description: The UI schema describing the layout, widget types, and their properties for the frontend renderer.
+behavior:
+  - step: Authenticate admin user and verify role permissions.
+    file: src/Level3_Substation/features/dashboard/AdminGuard.ts
+  - step: Parse the dashboard configuration and query parameters.
+    file: src/Level3_Substation/features/dashboard/ReportGenerator.ts
+  - step: For each widget in the config, execute the corresponding data query (e.g., daily sales, top products, user signups).
+    file: src/Level3_Substation/features/dashboard/AnalyticsService.ts
+  - step: Aggregate and transform raw database results into formats expected by frontend charting libraries (Recharts, TanStack Table).
+    file: src/shared/utils/dataFormatter.ts
+  - step: Compile the final widget data map and UI schema.
+    file: src/Level3_Substation/features/dashboard/ReportGenerator.ts
+  - type: mcp_tool_call
+    tool: mcp__database__query
+    params:
+      query: "SELECT SUM(total) FROM orders WHERE status = 'fulfilled' AND createdAt >= ?"
+      params: ["{data_query_parameters.startDate}"]
+test_scenarios:
+  happy_path:
+    - Admin loads dashboard, sees widgets populated with last 30 days of sales data.
+  edge_cases:
+    - Query for a date range with no data returns zeros/null, not an error.
+    - Admin with 'viewer' role requests a widget requiring 'editor' role; data is omitted.
+  error_cases:
+    - Database query times out; returns a partial response with error state for the affected widget.
+    - Malformed dashboard configuration JSON; falls back to a default layout.
+error_handling:
+  database_query_error:
+    recovery_action: Return error state for specific widget, log query, allow rest of dashboard to load.
+  permission_error:
+    recovery_action: Return 403 for the entire request, log security event.
+  data_processing_error:
+    recovery

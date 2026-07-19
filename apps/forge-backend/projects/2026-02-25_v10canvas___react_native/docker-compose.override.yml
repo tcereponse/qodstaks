@@ -1,0 +1,42 @@
+{
+  "version": "3.8",
+  "services": {
+    "app": {
+      "build": {
+        "context": ".",
+        "dockerfile": "Dockerfile.dev"
+      },
+      "environment": {
+        "NODE_ENV": "development",
+        "EXPO_DEVTOOLS_LISTEN_ADDRESS": "0.0.0.0"
+      },
+      "volumes": [
+        "./src:/app/src:rw",
+        "./public:/app/public:rw",
+        "./package.json:/app/package.json:ro",
+        "./tsconfig.json:/app/tsconfig.json:ro",
+        "./.env:/app/.env:ro"
+      ],
+      "ports": [
+        "3000:3000",
+        "3001:3001",
+        "8081:8081",
+        "19000:19000",
+        "19001:19001",
+        "19002:19002"
+      ],
+      "command": "npm run dev",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:3000/health"
+        ],
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+name: ai_agent_orchestrator
+description: Orchestrates AI-human handoff with memory system integration for hybrid support platform
+metadata:
+  category: business_logic
+  complexity: high
+  requires_ai: true
+version: "1.0.0"
+last_tested: "2026-02-20"
+compatibility:
+  - convex
+  - nextjs
+  - openai
+  - anthropic
+inputs:
+  - name: user_message
+    type: string
+    description: User's chat message
+    required: true
+  - name: session_context
+    type: object
+    description: User session data (URL, screenshots, events)
+    required: true
+  - name: tenant_id
+    type: string
+    description: Multi-tenant organization identifier
+    required: true
+outputs:
+  - name: ai_response
+    type: string
+    description: AI-generated response or handoff instruction
+  - name: memory_reference
+    type: string
+    description: ID of created/retrieved memory entry
+  - name: agent_status
+    type: enum
+    values: [ai_handling, human_escalated, training_triggered]
+behavior:
+  - step: Validate and enrich input context
+    action: Validate session context and enrich with metadata
+    file: convex/agents/orchestrator.ts
+    function: validateAndEnrichContext
+  - step: Check memory system for similar cases
+    action: Query conversation memory for relevant historical responses
+    file: convex/agents/memory.ts
+    function: findRelevantMemories
+  - step: Determine response strategy
+    action: Analyze complexity and decide AI vs human routing
+    file: convex/agents/orchestrator.ts
+    function: determineRoutingStrategy
+  - step: Generate AI response or escalate
+    action: Call AI provider or create human escalation ticket
+    type: mcp_tool_call
+    tool: mcp__anthropic__claude_complete
+    params:
+      prompt: "{{prompt_template}}"
+      model: "claude-3-sonnet-20240229"
+      max_tokens: 1000
+  - step: Store response in memory system
+    action: Create new memory entry if human responded
+    file: convex/agents/memory.ts
+    function: createMemoryEntry
+  - step: Update conversation state
+    action: Update real-time conversation status
+    file: convex/conversations/routing.ts
+    function: updateConversationStatus
+test_scenarios:
+  - happy_path: AI handles simple query and creates memory
+  - edge_case: Complex query triggers human handoff
+  - error_case: AI provider timeout with fallback to human
+  - edge_case: Memory system returns multiple relevant entries
+error_handling:
+  ai_provider_timeout:
+    recovery_action: "Fallback to human agent with timeout notification"
+    retry: false
+  memory_system_error:
+    recovery_action: "Continue without memory context, log error"
+    retry: true
+    max_retries: 2
+  validation_error:
+    recovery_action: "Return validation error to user"
+    retry: false
+safety_guidelines:
+  - "Never store PII in memory system without encryption"
+  - "Validate all AI responses for harmful content"
+  - "Implement rate limiting per tenant"
+  - "Audit all human-AI handoff decisions"

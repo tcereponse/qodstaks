@@ -1,0 +1,54 @@
+{
+  "mcpServers": {
+    "canvasmoi-filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/absolute/path/to/canvasmoi-project"
+      ]
+    },
+    "canvasmoi-database": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://localhost:5432/canvasmoi"
+      ],
+      "env": {
+        "PGPASSWORD": "your_secure_password"
+      }
+    },
+    "canvasmoi-web-research": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-web-search"
+      ],
+      "env": {
+        "SERPAPI_API_KEY": "your_serpapi_key"
+      }
+    },
+    "canvasmoi-parser": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/canvasmoi-project/src/Substation/CanvasParser.js"
+      ],
+      "env": {
+        "NODE_ENV": "production",
+        "CANVAS_API_KEY": "your_production_canvas_key"
+      }
+    },
+    "canvasmoi-components": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/canvasmoi-project/src/Substation/ComponentFactory.js"
+      ],
+      "env": {
+        "NODE_ENV": "production",
+        "UI_THEME": "dark-glassmorphism",
+        "ANIMATION_ENGINE": "framer-motion"
+      }
+    }
+  }
+}

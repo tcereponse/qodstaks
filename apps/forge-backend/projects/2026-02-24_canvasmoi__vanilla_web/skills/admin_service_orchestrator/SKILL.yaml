@@ -1,0 +1,48 @@
+name: admin_service_orchestrator
+version: "1.0.0"
+description: Orchestrates all admin-specific functionality, including user management, analytics, and system monitoring. Securely bridges the admin UI (EndUser) with business logic (Substation) and data (Microgrid).
+last_tested: "2026-02-24"
+compatibility:
+  - "Pentagon Level 3 (Substation)"
+  - "Pentagon Level 5 (EndUser)"
+  - "Custom Auth System"
+inputs:
+  - name: admin_action
+    type: object
+    description: An action request from the Admin Dashboard UI, including type, payload, and admin user context.
+    required: true
+outputs:
+  - name: action_result
+    type: object
+    description: The result of the admin action, including success status, data, or error messages.
+behavior:
+  - step: Authenticate and authorize the admin action using the custom auth system.
+    path: src/Substation/AdminService.ts
+    action: Calls `AuthGateway.verifyAdminPermission(admin_action.context)`.
+  - step: Route the action to the appropriate handler module (e.g., UserManager, AnalyticsAggregator).
+    path: src/Substation/AdminService.ts
+    action: Uses `actionRouter[admin_action.type]`.
+    - type: mcp_tool_call
+      tool: mcp__analytics__aggregate
+      params:
+        path: "src/Substation/AdminService/UserAnalytics.ts"
+        metric: "{{admin_action.payload.metric}}"
+        timeframe: "{{admin_action.payload.timeframe}}"
+  - step: Execute the action, which may involve querying state, processing data, or calling external services.
+    path: src/Substation/AdminService.ts
+    action: Executes the routed handler function.
+  - step: Format and return the result securely to the Admin Dashboard.
+    path: src/Substation/AdminService.ts
+    action: Returns `{ success: true, data: processed_data }` or error object.
+test_scenarios:
+  - name: Happy Path - Fetch User Analytics
+    input:
+      admin_action: { type: "FETCH_USER_GROWTH", payload: { timeframe: "7d" }, context: { userId: "admin_1", role: "superadmin" } }
+    expected_output: A result object containing aggregated user growth data for the past 7 days.
+  - name: Edge Case - Unauthorized Admin Request
+    input:
+      admin_action: { type: "DELETE_USER", payload: { userId: "user_123" }, context: { userId: "admin_2", role: "viewer" } }
+    expected_output: A result object with `success: false` and an "Insufficient permissions" error.
+  - name: Error Case - External Service Failure (Stripe)
+    input:
+      admin_action: { type: "REFUND_TRANSACTION", payload: { chargeId: "ch_xxx" }, context: { userId: "admin_1", role:

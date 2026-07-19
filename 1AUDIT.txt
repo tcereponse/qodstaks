@@ -1,0 +1,4465 @@
+si je voulais utiliser le projet qodstack et la creation de documentation et le nuclear protocol quel type de documentation complete il faudrais produire por arriver a cree le meme espace UI U X que sup design ou plutot quelle documentation suplementaire l'aplication qostack machine en rout de vrais faire en plus pour avoir un expace ui ux pour les projet futur
+
+
+Existant dans Qodstaks:
+├── BLUEPRINT.md              → Architecture technique
+├── IMPLEMENTATION_PLAN.md    → Plan d'implémentation  
+├── IDENTITY.md               → Identité du projet
+├── nucleus/protocol-stack.md → Protocole de build
+├── nucleus/tech-rules.json   → Règles techniques
+├── nucleus/stacks.json       → Stacks disponibles
+└── .tiger/LLMDOC/            → Documentation LLM
+
+{
+  "version": "1.0.0",
+  "name": "Qodstaks Sovereign UI",
+  "description": "Système de design unifié pour tous les projets Qodstaks",
+  
+  "colors": {
+    "backgrounds": {
+      "primary": "#000000",
+      "secondary": "#0a0a12",
+      "card": "#0d0d1a",
+      "input": "#12122a",
+      "elevated": "#161630",
+      "overlay": "rgba(0,0,0,0.8)"
+    },
+    "borders": {
+      "default": "#1a1a3e",
+      "active": "#6C5CE7",
+      "subtle": "#0f0f2a",
+      "error": "#EF4444",
+      "success": "#10B981"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#8888AA",
+      "muted": "#555577",
+      "accent": "#6C5CE7",
+      "danger": "#EF4444",
+      "success": "#10B981",
+      "warning": "#F59E0B"
+    },
+    "accents": {
+      "purple": "#6C5CE7",
+      "green": "#10B981",
+      "teal": "#14B8A6",
+      "blue": "#3B82F6",
+      "orange": "#F59E0B",
+      "pink": "#EC4899",
+      "red": "#EF4444",
+      "cyan": "#06B6D4"
+    },
+    "gradients": {
+      "primaryButton": "linear-gradient(135deg, #6C5CE7, #8B5CF6)",
+      "dangerButton": "linear-gradient(135deg, #EF4444, #DC2626)",
+      "successGlow": "linear-gradient(135deg, #10B981, #059669)",
+      "cardHover": "linear-gradient(135deg, rgba(108,92,231,0.1), rgba(108,92,231,0.05))"
+    }
+  },
+
+  "typography": {
+    "fontFamilies": {
+      "mono": "'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace",
+      "sans": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+      "display": "'Space Grotesk', 'Inter', sans-serif"
+    },
+    "sizes": {
+      "xs": "10px",
+      "sm": "12px",
+      "md": "14px",
+      "lg": "16px",
+      "xl": "20px",
+      "2xl": "24px",
+      "3xl": "32px",
+      "title": "28px"
+    },
+    "weights": {
+      "normal": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "black": 900
+    },
+    "letterSpacing": {
+      "tight": "-0.02em",
+      "normal": "0",
+      "wide": "0.05em",
+      "ultraWide": "0.15em",
+      "label": "0.2em"
+    },
+    "textTransform": {
+      "labels": "uppercase",
+      "titles": "uppercase",
+      "body": "none",
+      "code": "none"
+    }
+  },
+
+  "spacing": {
+    "unit": 4,
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "20px",
+    "2xl": "24px",
+    "3xl": "32px",
+    "4xl": "48px"
+  },
+
+  "borders": {
+    "radius": {
+      "none": "0",
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px",
+      "xl": "16px",
+      "full": "9999px"
+    },
+    "width": {
+      "thin": "1px",
+      "medium": "2px",
+      "thick": "3px"
+    }
+  },
+
+  "shadows": {
+    "none": "none",
+    "card": "0 2px 8px rgba(0,0,0,0.3)",
+    "elevated": "0 4px 16px rgba(0,0,0,0.4)",
+    "glow-purple": "0 0 20px rgba(108,92,231,0.3)",
+    "glow-green": "0 0 20px rgba(16,185,129,0.3)",
+    "glow-orange": "0 0 20px rgba(245,158,11,0.3)"
+  },
+
+  "animations": {
+    "duration": {
+      "fast": "150ms",
+      "normal": "250ms",
+      "slow": "400ms"
+    },
+    "easing": {
+      "default": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "bounce": "cubic-bezier(0.68, -0.55, 0.265, 1.55)"
+    }
+  },
+
+  "breakpoints": {
+    "mobile": "480px",
+    "tablet": "768px",
+    "desktop": "1024px",
+    "wide": "1440px"
+  },
+
+  "zIndex": {
+    "base": 0,
+    "card": 10,
+    "sidebar": 100,
+    "modal": 1000,
+    "toast": 2000,
+    "tooltip": 3000
+  }
+}
+
+# UI COMPONENT SPECIFICATIONS
+
+## LAYOUT COMPONENTS
+
+### AppShell
+- **Description**: Container principal qui encapsule toute l'application
+- **Structure**: MenuBar + TabBar + [Sidebar + ContentArea] + ChatPanel + StatusBar
+- **Comportement**: Fixe, ne scroll jamais, hauteur 100vh
+- **Props**: aucune
+- **Z-index**: base
+
+### MenuBar
+- **Position**: top, full width
+- **Hauteur**: 32px
+- **Background**: var(--bg-primary)
+- **Contenu**: Items de menu centrés (File, Edit, Selection, View, Go, Run, Terminal, Help)
+- **Style items**: font-size 12px, color text-secondary, hover: text-primary
+- **Border-bottom**: 1px solid var(--border-default)
+
+### TabBar  
+- **Position**: sous MenuBar, full width
+- **Hauteur**: 36px
+- **Background**: var(--bg-primary)
+- **Contenu**: Onglets de fichiers ouverts
+- **Tab active**: border-bottom 2px solid accent-purple, text-primary
+- **Tab inactive**: text-muted, hover: text-secondary
+- **Border-bottom**: 1px solid var(--border-default)
+
+### Sidebar
+- **Position**: left
+- **Largeur**: 54px
+- **Background**: var(--bg-primary)
+- **Sections**:
+  1. Tool icons (top) - 6 icônes outils
+  2. Divider - ligne 1px
+  3. Project icons (bottom) - 6 icônes projets scrollable
+- **Icon size**: 20px dans container 36x36
+- **Active indicator**: barre gauche 3px accent-purple
+- **Border-right**: 1px solid var(--border-default)
+
+### ContentArea
+- **Position**: centre, flex: 1
+- **Background**: var(--bg-secondary)
+- **Overflow**: auto (scroll vertical)
+- **Padding**: 0 (chaque écran gère son padding)
+
+### ChatPanel
+- **Position**: bottom, full width
+- **Hauteur**: 52px
+- **Background**: var(--bg-primary)
+- **Contenu**: Input "Describe what to build next" + badges + bouton send
+- **Border-top**: 1px solid var(--border-default)
+
+### StatusBar
+- **Position**: very bottom, full width
+- **Hauteur**: 24px
+- **Background**: accent-purple
+- **Contenu**: branch, curseur, encodage, format
+
+---
+
+## INTERACTIVE COMPONENTS
+
+### Button
+**Variantes:**
+| Variante | Background | Text | Border | Hover |
+|----------|-----------|------|--------|-------|
+| primary | gradient purple | white | none | opacity 0.9 |
+| secondary | transparent | accent-purple | 1px accent-purple | bg-card |
+| ghost | transparent | text-secondary | none | bg-card |
+| danger | gradient red | white | none | opacity 0.9 |
+| badge-simple | bg-input | text-secondary | 1px border | bg-card |
+| badge-pentagon | accent-purple | white | none | opacity 0.9 |
+
+**Tailles:**
+| Taille | Height | Padding | Font-size |
+|--------|--------|---------|-----------|
+| sm | 28px | 8px 12px | 11px |
+| md | 36px | 10px 16px | 13px |
+| lg | 44px | 12px 24px | 15px |
+| xl | 52px | 16px 32px | 16px |
+
+### Input / TextInput
+- **Background**: var(--bg-input)
+- **Border**: 1px solid var(--border-default)
+- **Border-radius**: 8px
+- **Color**: text-primary
+- **Placeholder**: text-muted
+- **Focus**: border-color accent-purple, shadow glow-purple
+- **Height**: 40px (single), auto (textarea)
+- **Font**: mono pour code, sans pour texte
+
+### Card
+- **Background**: var(--bg-card)
+- **Border**: 1px solid var(--border-default)  
+- **Border-radius**: 12px
+- **Padding**: 16px
+- **Hover**: border-color accent-purple, shadow glow-purple
+- **Selected**: border-color accent-purple, bg légèrement teinté
+
+### FilterChip
+- **Inactive**: bg-card, text-secondary, border
+- **Active**: accent-purple bg, white text, no border
+- **Height**: 28px
+- **Border-radius**: full (pill)
+- **Font**: 11px, uppercase, letter-spacing wide
+
+### ProgressBar
+- **Track**: bg-input, height 4px, border-radius full
+- **Fill**: accent-purple gradient, animated width
+- **Glow**: shadow glow-purple quand actif
+
+### StepIndicator
+- **Pending**: circle vide, border text-muted
+- **Active**: Arrow icon, bg accent-purple, text white
+- **Completed**: Checkmark, bg accent-green, text white
+- **Container**: bg-card, border, border-radius 8px, padding 12px
+
+### Badge
+- **Variantes**: success (green), warning (orange), error (red), info (purple)
+- **Size**: padding 4px 8px, font-size 10px, uppercase
+- **Border-radius**: 4px
+
+---
+
+## ICON SYSTEM
+
+### Source: Ionicons (Expo) → Lucide React (Web)
+| Usage | Icon name | Couleur |
+|-------|-----------|---------|
+| AI Forge | hammer | #6C5CE7 |
+| Factory Tooling | settings / cog | #10B981 |
+| Retro-fit | archive | #14B8A6 |
+| Cloud Mesh | cloud | #3B82F6 |
+| Nuclear Console | terminal | #F59E0B |
+| Nexus UI | layout-grid | #EC4899 |
+| Explorer | files | text-secondary |
+| Search | search | text-secondary |
+| Git | git-branch | text-secondary |
+| Debug | bug | text-secondary |
+| Extensions | puzzle | text-secondary |
+| Components | box | text-secondary |
+| Close | x | text-secondary |
+| Send | send | accent-purple |
+| Attach | paperclip | text-secondary |
+| Settings | settings | text-secondary |
+| Flash | zap | accent-orange |
+
+--# NAVIGATION ARCHITECTURE
+
+## Primary Navigation: Sidebar Icons
+
+```
+Sidebar (toujours visible, 54px)
+│
+├── [TOOLS SECTION]
+│   ├── Explorer      → Ouvre/ferme panneau fichiers dans ContentArea
+│   ├── Search        → Ouvre recherche globale
+│   ├── Git           → Ouvre panneau Git
+│   ├── Debug         → Ouvre console debug
+│   ├── Extensions    → Ouvre marketplace skills
+│   └── Components    → Ouvre bibliothèque composants
+│
+├── [DIVIDER]
+│
+└── [PROJECTS SECTION]
+    ├── AI Forge       → ContentArea = NuclearProtocol
+    ├── Factory Tooling→ ContentArea = SkillsManager
+    ├── Retro-fit ID   → ContentArea = FileExplorer + CodeEditor
+    ├── Cloud Mesh     → ContentArea = SyncDashboard
+    ├── Nuclear Console→ ContentArea = PipelineConsole
+    └── Nexus UI       → ContentArea = ComponentBuilder
+```
+
+## Secondary Navigation: TabBar
+
+```
+TabBar (dynamique, basé sur fichiers ouverts)
+│
+├── Tab = fichier ouvert dans Retro-fit
+├── Tab = fichier ouvert dans Retro-fit  
+└── Max visible: 8 tabs, scroll horizontal si plus
+```
+
+## Tertiary Navigation: Menu Bar
+
+```
+MenuBar (actions globales)
+│
+├── File
+│   ├── New Project        → Ouvre NuclearProtocol (AI Forge)
+│   ├── Import Project     → Ouvre scanner dans Retro-fit
+│   ├── Save               → Sauvegarde fichier actif
+│   └── Export             → Export du projet
+│
+├── Edit
+│   ├── Undo / Redo
+│   ├── Find & Replace
+│   └── Preferences       → Ouvre Settings
+│
+├── View
+│   ├── Toggle Sidebar
+│   ├── Toggle Chat Panel
+│   └── Toggle Status Bar
+│
+├── Run
+│   ├── Start Build        → Lance Nuclear Protocol
+│   ├── Start Dev Server   → Lance preview
+│   └── Run Tests          → Lance audit
+│
+├── Terminal
+│   └── Open Console       → Focus sur Nuclear Console
+│
+└── Help
+    ├── Documentation
+    ├── Keyboard Shortcuts
+    └── About Qodstaks
+```
+
+## Screen Flows
+
+### Flow 1: Création de projet
+```
+AI Forge (NuclearProtocol)
+  → Nomme le projet
+  → Sélectionne une stack  
+  → Écrit les directives
+  → Click "INITIATE NUCLEAR PROTOCOL"
+  → Auto-switch vers Nuclear Console (pipeline démarre)
+  → Pipeline terminé → Auto-switch vers Retro-fit (explorer le projet)
+```
+
+### Flow 2: Édition de fichiers
+```
+Retro-fit ID
+  → Scanner un projet existant
+  → Arborescence s'affiche à gauche
+  → Click fichier → Éditeur de code à droite
+  → Tab s'ouvre dans TabBar
+  → Modifications → Save
+```
+
+### Flow 3: Monitoring
+```
+Nuclear Console
+  → Vue pipeline en temps réel
+  → 17 étapes avec progression
+  → Logs live WebSocket
+  → CLEAR pour reset
+  → ✕ pour retour
+```-
+
+# SCREEN SPECIFICATIONS
+
+## SCREEN: NuclearProtocol (AI Forge)
+
+### Layout
+```
+┌──────────────────────────────────────────┐
+│ (⚛) STADE 1 : NUCLEAR PROTOCOL          │
+├──────────────────────────────────────────┤
+│ PROJECT IDENTITY                         │
+│ ┌──────────────────────────────────────┐ │
+│ │ PROJECT_NAME_X                       │ │
+│ └──────────────────────────────────────┘ │
+│                                          │
+│ CROSS-POLLINATION (OPTIONAL INSPIRATION) │
+│ [+ INJECTER UN ADN SOURCE]              │
+│                                          │
+│ STACK ENGINE & ARCHITECTURE              │
+│ ┌─────────────┐ [ALL][MONO][MOB][WEB].. │
+│ │ 🔍 Search   │                         │
+│ └─────────────┘                         │
+│ ┌────────┐ ┌────────┐ ┌────────┐       │
+│ │ Stack1 │ │ Stack2 │ │ Stack3 │       │
+│ │ Simple │ │ Simple │ │ Simple │       │
+│ │Pentagon│ │Pentagon│ │Pentagon│       │
+│ └────────┘ └────────┘ └────────┘       │
+│ ... (grille 3 colonnes, scroll)         │
+│                                          │
+│ NUCLEAR DIRECTIVES                       │
+│ ┌──────────────────────────────────────┐ │
+│ │ Textarea                             │ │
+│ └──────────────────────────────────────┘ │
+│ ┌──────────────────────────────────────┐ │
+│ │ ⚡ INITIATE NUCLEAR PROTOCOL         │ │
+│ └──────────────────────────────────────┘ │
+└──────────────────────────────────────────┘
+```
+
+### Données requises
+- GET /api/stacks → liste des stacks
+- POST /api/forge/init → lancer le protocole
+
+### Interactions
+- Input projectName: libre, placeholder "PROJECT_NAME_X"
+- FilterChips: filtrent la grille par catégorie
+- Search: filtre par nom de stack
+- StackCard click: sélectionne (border purple + glow)
+- Badge "Simple" / "Pentagon": mode de génération
+- Bouton "INITIATE": disabled si pas de nom + stack
+
+---
+
+## SCREEN: RetroFit (Retro-fit ID)
+
+### Layout
+```
+┌──────────────┬───────────────────────────┐
+│ RETRO-FIT    │ Select a file to preview  │
+│ ◆ SOVEREIGN  │                           │
+│              │                           │
+│ [SYNC][INSP] │         🗄️               │
+│              │  CHOISISSEZ UN PROJET     │
+│ AUCUN PROJET │  VIA FILE > IMPORT       │
+│ CHARGÉ       │                           │
+│              │  (quand fichier ouvert:)  │
+│ NUCLEAR      │  ┌─ Tab: filename.js ──┐ │
+│ CONSOLE 0%   │  │ 1 | import React    │ │
+│ ──────────── │  │ 2 | from 'react';   │ │
+│              │  │ 3 |                  │ │
+│ 🔍 Search    │  │ 4 | export default  │ │
+│              │  │ ...                  │ │
+│ 📁 backend/  │  └────────────────────┘ │
+│ 📁 database/ │                           │
+│ 📁 docs/     │  ┌─ ACTIVE DELTA ──────┐ │
+│ 📄 package   │  │ mission1  [GENERATED]│ │
+│ 📄 README    │  │ mission2  [PENDING]  │ │
+│              │  └─────────────────────┘ │
+│ INIT REQUISE │                           │
+│ [path input] │                           │
+│ [NEW][SCAN]  │                           │
+└──────────────┴───────────────────────────┘
+```
+
+### Layout specs
+- Panneau gauche: 300px fixe
+- Panneau droit: flex 1
+- Split: border 1px vertical
+
+### Données requises
+- POST /api/project/scan → arborescence
+- GET /api/project/file?path= → contenu fichier
+- GET /api/missions → missions actives
+
+---
+
+## SCREEN: NuclearConsole
+
+### Layout
+```
+┌──────────────────────────────────────────┐
+│ >_ NUCLEAR PIPELINE CONSOLE    CLEAR  ✕ │
+│    Documentation + Build live stream     │
+├──────────────────────────────────────────┤
+│ PIPELINE PROGRESS                    0%  │
+│ 0% ·····························    100% │
+│ ████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  │
+│ Étape active: Réception des directives   │
+│                                          │
+│ ┌─ Step 1 ─────┐ ┌─ Step 2 ─────┐      │
+│ │→ Réception   │ │○ Init NUCLEAR│      │
+│ └──────────────┘ └──────────────┘      │
+│ ┌─ Step 3 ─────┐ ┌─ Step 4 ─────┐      │
+│ │○ Génération  │ │○ Blueprint   │      │
+│ └──────────────┘ └──────────────┘      │
+│ ... (grille 2 colonnes, 17 steps)       │
+│                                          │
+│ ┌──────────────────────────────────────┐ │
+│ │ [03:01:56] [STREAM] Connexion...    │ │
+│ │ [03:02:02] [STREAM] Connexion...    │ │
+│ │ [03:02:07] [STREAM] Connexion...    │ │
+│ │ (auto-scroll, monospace, bg dark)    │ │
+│ └──────────────────────────────────────┘ │
+└──────────────────────────────────────────┘
+```
+
+### Données requises
+- WS ws://localhost:3010/ws/stream → logs temps réel
+- État pipeline local (17 étapes)
+
+---
+# API ↔ UI CONTRACT
+
+## Endpoints nécessaires pour l'UI
+
+### Nuclear Protocol (AI Forge)
+
+```
+GET  /api/stacks
+Response: {
+  stacks: [
+    {
+      id: string,
+      name: string,
+      description: string,
+      icon: string,
+      category: "monorepo"|"mobile"|"web"|"fullstack"|"api"|"game"|"desktop"|"enterprise",
+      modes: ["simple", "pentagon"]
+    }
+  ]
+}
+
+POST /api/forge/init
+Body: {
+  projectName: string,
+  stackId: string,
+  mode: "simple"|"pentagon",
+  directives: string,
+  crossPollination?: { sourceProject: string }
+}
+Response: {
+  success: boolean,
+  projectId: string,
+  pipelineId: string
+}
+```
+
+### Nuclear Console (Pipeline)
+
+```
+WS /ws/stream
+Messages reçus:
+  { type: "log", timestamp: string, message: string }
+  { type: "progress", percent: number, step: number, label: string }
+  { type: "step_complete", stepIndex: number, status: "completed" }
+  { type: "pipeline_complete", projectPath: string }
+  { type: "error", message: string }
+
+POST /api/pipeline/clear
+Response: { success: boolean }
+```
+
+### Retro-fit (File Explorer)
+
+```
+POST /api/project/scan
+Body: { path: string }
+Response: {
+  name: string,
+  files: [
+    { name: string, path: string, type: "file"|"folder", children?: [] }
+  ]
+}
+
+GET /api/project/file?path={encodedPath}
+Response: {
+  name: string,
+  path: string,
+  content: string,
+  language: string,
+  size: number
+}
+
+PUT /api/project/file
+Body: { path: string, content: string }
+Response: { success: boolean }
+```
+
+### Factory Tooling (Skills)
+
+```
+GET  /api/skills/list
+Response: {
+  skills: [
+    { id: string, name: string, category: string, version: string, status: "active"|"inactive" }
+  ]
+}
+
+POST /api/skills/inject
+Body: { skillId: string, projectId: string }
+Response: { success: boolean, injectedFiles: string[] }
+```
+
+### Missions (Tiger)
+
+```
+GET  /api/missions
+Response: {
+  missions: [
+    { 
+      id: string, 
+      description: string, 
+      status: "pending"|"running"|"generated"|"failed",
+      createdAt: string
+    }
+  ]
+}
+```
+
+### Chat IA
+
+
+
+```
+POST /api/chat
+Body: { 
+  message: string, 
+  context?: { projectId: string, filePath: string }
+}
+Response: {
+  reply: string,
+  actions?: [{ type: string, payload: any }]
+}
+```
+
+### API Keys
+
+```
+GET  /api/keys
+Response: {
+  keys: [
+    { provider: string, configured: boolean, lastUsed?: string }
+  ]
+}
+
+POST /api/keys
+Body: { provider: string, key: string }
+Response: { success: boolean }
+
+
+# INTERACTION PATTERNS
+
+## 1. Sélection de projet (Sidebar)
+
+```
+TRIGGER:  Click sur icône projet dans sidebar
+FEEDBACK: 
+  - Icône: border-left 3px accent du projet
+  - Glow: shadow couleur du projet
+  - ContentArea: transition fade 200ms vers le nouvel écran
+  - TabBar: peut changer selon le contexte
+ANIMATION: ease-out 250ms
+```
+
+## 2. Pipeline en temps réel
+
+```
+TRIGGER:  "INITIATE NUCLEAR PROTOCOL" clicked
+FLOW:
+  1. Bouton → loading spinner 500ms
+  2. Auto-navigation → Nuclear Console
+  3. WebSocket connect
+  4. Chaque message WS:
+     - type "progress" → barre avance (transition 300ms)
+     - type "step_complete" → step passe de ○ à ✓ (scale animation)
+     - type "log" → nouvelle ligne dans terminal (auto-scroll)
+  5. type "pipeline_complete" → 
+     - Toutes les steps ✓ vert
+     - Barre 100%
+     - Toast "Build terminé!" 
+     - Bouton "Ouvrir dans Retro-fit" apparaît
+```
+
+## 3. Explorateur de fichiers
+
+```
+TRIGGER:  Click "SCANNER"
+FLOW:
+  1. Bouton → loading
+  2. POST /api/project/scan
+  3. Arborescence s'anime (stagger 50ms par item)
+  4. Click dossier → expand/collapse (rotate chevron)
+  5. Click fichier → 
+     - GET /api/project/file
+     - Contenu affiché dans éditeur
+     - Tab ajouté dans TabBar
+     - Syntax highlighting par extension
+```
+
+## 4. Chat IA
+
+```
+TRIGGER:  User tape message + Enter ou click send
+FLOW:
+  1. Message apparaît (aligné droite, bg-purple)
+  2. "..." typing indicator
+  3. Réponse IA (aligné gauche, bg-card)
+  4. Si réponse contient action:
+     - Bouton inline "Appliquer" 
+     - Click → exécute l'action
+```
+
+## 5. Filtres de stacks
+
+```
+TRIGGER:  Click sur FilterChip
+FLOW:
+  1. Chip actif → bg-purple, scale 1.05, 150ms
+  2. Grille de stacks → fade out 100ms
+  3. Filtrage appliqué
+  4. Grille → fade in 200ms (stagger 30ms par card)
+```
+
+## 6. États de chargement
+
+```
+GLOBAL:
+  - Skeleton: bg-card avec shimmer animation
+  - Spinner: cercle border accent-purple, rotation
+  - Progress: barre horizontale purple
+  
+PAR ZONE:
+  - ContentArea loading: skeleton plein écran
+  - Card loading: skeleton 3 lignes
+  - Button loading: spinner inline + texte "Loading..."
+  - File content: skeleton lignes de code
+```
+
+## 7. États d'erreur
+
+```
+PATTERNS:
+  - Toast: slide-in depuis le haut, bg-red, auto-dismiss 5s
+  - Inline: texte rouge sous le champ, icône ⚠️
+  - Full screen: icône erreur + message + bouton retry
+  - Connexion perdue: banner jaune en haut "Reconnexion..."
+```
+
+## 8. Responsive
+
+```
+BREAKPOINTS:
+  >= 1024px (desktop): Layout complet
+  768-1023px (tablet): Sidebar collapsée (icônes only, 54px)
+  < 768px (mobile):  
+    - Sidebar: drawer overlay depuis la gauche
+    - ChatPanel: hauteur augmente à 30vh
+    - Grille stacks: 1 colonne
+    - RetroFit: panels empilés (explorateur dessus, code dessous)
+
+
+nucleus/design-system/
+├── DESIGN_SYSTEM.json              # Tokens: couleurs, typo, spacing, etc.
+├── UI_COMPONENT_SPECS.md           # Specs de chaque composant
+├── NAVIGATION_MAP.md               # Architecture de navigation
+├── SCREEN_SPECS.md                 # Layout ASCII de chaque écran
+├── API_UI_CONTRACT.md              # Contrat API ↔ UI
+├── INTERACTION_PATTERNS.md         # Patterns d'interaction
+├── RESPONSIVE_SPECS.md             # Règles responsive
+├── ACCESSIBILITY_SPECS.md          # Règles a11y (contraste, focus, aria)
+└── assets/
+    ├── icons.json                  # Mapping icônes par usage
+    ├── screenshots/                # Captures de référence
+    └── figma-export/               # Si design Figma exporté
+
+// ÉTAPE EXISTANTE 5: "Génération documentation & plan"
+// → AJOUTER sous-étapes:
+
+{
+  "step": 5,
+  "name": "Génération documentation & plan",
+  "sub_steps": [
+    "Générer BLUEPRINT.md (existant)",
+    "Générer IMPLEMENTATION_PLAN.md (existant)",
+    "NOUVEAU: Générer DESIGN_SYSTEM.json depuis le stack choisi",
+    "NOUVEAU: Générer UI_COMPONENT_SPECS.md",
+    "NOUVEAU: Générer SCREEN_SPECS.md adapté au type de projet",
+    "NOUVEAU: Générer NAVIGATION_MAP.md",
+    "NOUVEAU: Générer API_UI_CONTRACT.md",
+    "NOUVEAU: Générer INTERACTION_PATTERNS.md"
+  ]
+}
+
+// ÉTAPE EXISTANTE 5: "Génération documentation & plan"
+// → AJOUTER sous-étapes:
+
+{
+  "step": 5,
+  "name": "Génération documentation & plan",
+  "sub_steps": [
+    "Générer BLUEPRINT.md (existant)",
+    "Générer IMPLEMENTATION_PLAN.md (existant)",
+    "NOUVEAU: Générer DESIGN_SYSTEM.json depuis le stack choisi",
+    "NOUVEAU: Générer UI_COMPONENT_SPECS.md",
+    "NOUVEAU: Générer SCREEN_SPECS.md adapté au type de projet",
+    "NOUVEAU: Générer NAVIGATION_MAP.md",
+    "NOUVEAU: Générer API_UI_CONTRACT.md",
+    "NOUVEAU: Générer INTERACTION_PATTERNS.md"
+  ]
+}
+
+Analyse complète de l'état actuel du projet Qodstaks
+Laisse-moi examiner ce qui existe réellement dans le projet.
+
+🔍 Ce qui a été fait (l'existant réel)
+✅ INFRASTRUCTURE MONOREPO (en place)
+✅ DOCUMENTATION STRATÉGIQUE (en place)
+Fichier	Status	Contenu
+BLUEPRINT.md	✅ Complet	Vision architecture complète Qodstaks
+IDENTITY.md	✅ Complet	Identité du projet, mission, principes
+IMPLEMENTATION_PLAN.md	✅ Complet	Plan d'implémentation par phases
+IRONCLAW_INTEGRATION_PLAN.md	✅ Complet	Plan intégration IronClaw
+FORGE_IMPROVEMENT_PLAN.md	✅ Complet	Plan amélioration Forge
+TASK.md	✅ Existe	Tâches courantes
+README.md	✅ Existe	Documentation racine
+DEBUG_LOG.md	✅ Existe	Logs de debug
+✅ ENGINE TUI (le cœur - fonctionnel)
+
+engine/
+├── index.js                      ✅ Point d'entrée
+├── tui-core.js                   ✅ Interface Terminal (TUI)
+├── tui-screens.js                ✅ Écrans TUI
+├── tui-api-keys.js               ✅ Gestion clés API dans TUI
+├── keyboard-handler.js           ✅ Gestion clavier
+├── api-key-manager.js            ✅ Gestionnaire de clés API
+├── direct-ai-client.js           ✅ Client IA direct
+├── gateway-launcher.js           ✅ Lanceur gateway
+├── project-launcher.js           ✅ Lanceur de projets
+├── project-context-manager.js    ✅ Contexte projet
+├── skills-manager.js             ✅ Gestionnaire de skills
+├── consistency-service.js        ✅ Service de cohérence
+├── tiger-client.js               ✅ Client Tiger (HTTP)
+└── tiger-client.ws.js            ✅ Client Tiger (WebSocket)
+
+
+
+bin/
+├── qod-tui.js                ✅ CLI TUI principal
+├── qod.cmd                   ✅ Lanceur Windows
+├── tiger.js                  ✅ CLI Tiger
+└── benchmark-nuclear.js      ✅ Benchmarks
+
+
+nucleus/
+├── instructions.md           ✅ Instructions pour les agents IA
+├── protocol-stack.md         ✅ Protocoles de communication
+├── feature_matrix.json       ✅ Matrice de fonctionnalités
+├── stacks.json               ✅ Définition des stacks techno
+├── tech-rules.json           ✅ Règles techniques
+├── AUTONOMY_PLAN.md          ✅ Plan d'autonomie
+├── AUTONOMY_TASKS.md         ✅ Tâches d'autonomie
+├── _secure_forge_snapshot.ps1 ✅ Script backup
+database/
+├── 01_master_schema.sql         ✅ Schéma principal
+├── 02_artisan_schema.sql        ✅ Schéma artisan
+├── 03_seed_data.sql             ✅ Données initiales
+├── 04_rpc_vector_search.sql     ✅ Recherche vectorielle
+├── 05_rag_gestion_pro.sql       ✅ RAG professionnel
+├── 06_rag_refinements.sql       ✅ Raffinements RAG
+└── README.md                    ✅ Documentation
+└── methodologies/            ✅ Dossier méthodologies
+
+
+skills/                          ✅ Dossier skills racine
+antigravity-skills-main/         ✅ Bibliothèque de skills externe
+├── skills_index.json            ✅ Index
+├── skills_sources.json          ✅ Sources
+├── skills/                      ✅ Skills individuels
+├── spec/                        ✅ Spécifications
+├── template/                    ✅ Templates
+├── docs/                        ✅ Documentation
+└── scripts/                     ✅ Scripts
+
+
+scripts/
+├── audit_forge.mjs              ✅ Audit
+├── fix-rollup-native.js         ✅ Fix build
+├── generate-material-embeddings-cli.ts ✅ Embeddings
+├── lancer_forge_auto.ps1        ✅ Lancement auto
+├── lancer_total.ps1             ✅ Lancement total
+├── manual_self_repair.mjs       ✅ Auto-réparation
+├── prepare-doc.js               ✅ Préparation docs
+├── send-instructions-http.js    ✅ Envoi instructions HTTP
+├── send-instructions-to-tiger.js ✅ Envoi instructions Tiger
+├── send-instructions-ws.js      ✅ Envoi instructions WS
+├── sync-agent.js                ✅ Sync agent
+└── tiger_backup.ps1             ✅ Backup Tiger
+
+.qoder/agents/                   ✅ Configs agents
+.qoder/skills/                   ✅ Configs skills
+.tiger/missions.json             ✅ Missions Tiger
+.tiger/NUCLEUS_CHECKLIST_REPORT.md ✅ Rapport
+.tiger/LLMDOC/                   ✅ Doc LLM
+.tiger/skills/                   ✅ Skills Tiger
+.vscode/settings.json            ✅ Settings VS Code
+openclaw.json                    ✅ Config OpenClaw
+
+apps/
+├── forge-ui/                 🟡 Dossier existe - contenu à vérifier
+├── mobile/                   🟡 Dossier existe - contenu à vérifier
+├── spec-generator/           🟡 Dossier existe - contenu à vérifier
+└── sup-dashboard/            🟡 Dossier existe - contenu à vérifier
+apps/
+├── forge-ui/                 🟡 Dossier existe - contenu à vérifier
+├── mobile/                   🟡 Dossier existe - contenu à vérifier
+├── spec-generator/           🟡 Dossier existe - contenu à vérifier
+└── sup-dashboard/            🟡 Dossier existe - contenu à vérifier
+
+services/                     🟡 Dossier existe - contenu à vérifier
+packages/
+├── shared/                   🟡 Dossier existe - contenu à vérifier
+├── sop-engine/               🟡 Dossier existe - contenu à vérifier
+└── templates/                🟡 Dossier existe - contenu à vérifier
+
+
+SOPgenerateur/                🟡 Dossier existe - contenu à vérifier
+staks-build/                  🟡 Dossier existe - contenu à vérifier
+docs/ironclaw/                🟡 Dossier existe - contenu à vérifier
+
+
+Qodstaks/Qodstaks/              ⚠️ COPIE COMPLÈTE du projet dans lui-même!
+Qodstaks/Qodstaks-1/            ⚠️ AUTRE COPIE!
+_backups/                        ✅ Normal - backups de forge
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                    QODSTAKS - ÉTAT RÉEL                      ║
+╠══════════════════════════════════════════════════════════════╣
+║                                                              ║
+║  ✅ FAIT ET FONCTIONNEL                                      ║
+║  ─────────────────────                                       ║
+║  • Engine TUI (terminal interface)          → 13 fichiers    ║
+║  • CLI binaires                             → 4 fichiers     ║
+║  • Nucleus (cerveau/config)                 → 9 fichiers     ║
+║  • Database schemas SQL                     → 6 fichiers     ║
+║  • Skills system + antigravity              → complet        ║
+║  • Scripts automatisation                   → 12 fichiers    ║
+║  • Documentation stratégique                → 8 fichiers     ║
+║  • Configs (.qoder, .tiger, .vscode)        → en place       ║
+║  • Monorepo infrastructure (pnpm)           → en place       ║
+║                                                              ║
+║  🟡 CRÉÉ MAIS VIDE/INCOMPLET                                ║
+║  ────────────────────────────                                ║
+║  • apps/forge-ui        (interface web)     → à implémenter  ║
+║  • apps/mobile          (app mobile)        → à implémenter  ║
+║  • apps/spec-generator  (générateur)        → à implémenter  ║
+║  • apps/sup-dashboard   (monitoring)        → à implémenter  ║
+║  • services/*           (backend API)       → à implémenter  ║
+║  • packages/shared      (code partagé)      → à implémenter  ║
+║  • packages/sop-engine  (moteur SOP)        → à implémenter  ║
+║  • packages/templates   (templates)         → à implémenter  ║
+║  • SOPgenerateur        (générateur SOP)    → à implémenter  ║
+║  • staks-build          (build system)      → à implémenter  ║
+║                                                              ║
+║  ⚠️ PROBLÈMES                                               ║
+║  ────────────                                                ║
+║  • Qodstaks/Qodstaks/   → duplication récursive du projet   ║
+║  • Qodstaks/Qodstaks-1/ → copie supplémentaire              ║
+║                                                              ║
+║  📈 PROGRESSION ESTIMÉE                                      ║
+║  ═══════════════════════                                     ║
+║  ████████████░░░░░░░░░░░░░░░░░░░░  ~35%                     ║
+║                                                              ║
+║  FAIT: Fondations + Engine + Nucleus + DB + Skills + Scripts ║
+║  RESTE: Apps UI + Services Backend + Packages + Build        ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+# Supprimer les duplications
+Remove-Item -Recurse -Force "e:\Qodstaks\Qodstaks\Qodstaks"
+Remove-Item -Recurse -Force "e:\Qodstaks\Qodstaks\Qodstaks-1"
+
+Priorité 2 — Backend (services/)
+forge-backend — API principale (Hono/Express + Supabase)
+gateway — Gateway API proxy
+tiger-server — Serveur Tiger pour agents
+
+Priorité 3 — Packages partagés
+shared — Types, utils, schemas Zod partagés
+sop-engine — Moteur d'exécution SOP
+templates — Templates de génération de code
+
+Priorité 4 — Apps UI
+forge-ui — Interface web Next.js du Forge
+sup-dashboard — Dashboard de monitoring
+
+Priorité 5 — Apps secondaires
+mobile — App mobile Expo
+spec-generator — Générateur de specs
+
+En résumé : les fondations sont solides (engine TUI, nucleus, database, skills, scripts). Il reste à construire la couche services (backend API) et la couche apps (interfaces UI). Le projet est à ~35% d'avancement.
+
+Voulez-vous que je commence à implémenter un module spécifique ?
+
+ IMPLÉMENTATION COMPLÈTE QODSTAKS — TOUT CE QUI RESTE
+PRIORITÉ 1 — NETTOYER
+
+# filepath: e:\Qodstaks\scripts\cleanup.ps1
+# ============================================
+# QODSTAKS CLEANUP SCRIPT
+# Supprime les duplications et fichiers inutiles
+# ============================================
+
+Write-Host "🧹 Nettoyage Qodstaks..." -ForegroundColor Cyan
+
+# 1. Supprimer les dossiers dupliqués
+if (Test-Path "e:\Qodstaks\Qodstaks\Qodstaks") {
+    Remove-Item -Recurse -Force "e:\Qodstaks\Qodstaks\Qodstaks"
+    Write-Host "  ✅ Supprimé: Qodstaks/Qodstaks/Qodstaks (récursion)" -ForegroundColor Green
+}
+
+if (Test-Path "e:\Qodstaks\Qodstaks-1") {
+    Remove-Item -Recurse -Force "e:\Qodstaks\Qodstaks-1"
+    Write-Host "  ✅ Supprimé: Qodstaks-1 (copie)" -ForegroundColor Green
+}
+
+# 2. Supprimer les fichiers temporaires
+if (Test-Path "e:\Qodstaks\tmp_index_css_served.txt") {
+    Remove-Item "e:\Qodstaks\tmp_index_css_served.txt"
+    Write-Host "  ✅ Supprimé: tmp_index_css_served.txt" -ForegroundColor Green
+}
+
+if (Test-Path "e:\Qodstaks\audit_results.txt") {
+    Move-Item "e:\Qodstaks\audit_results.txt" "e:\Qodstaks\_backups\audit_results.txt" -Force
+    Write-Host "  ✅ Déplacé: audit_results.txt → _backups/" -ForegroundColor Green
+}
+
+# 3. Nettoyer les dossiers de test vides dans projects/
+$testDirs = @(
+    "e:\Qodstaks\projects\audit_test_1771548643164",
+    "e:\Qodstaks\projects\audit_test_1771548644619"
+)
+foreach ($dir in $testDirs) {
+    if (Test-Path $dir) {
+        $items = Get-ChildItem $dir -Recurse
+        if ($items.Count -eq 0) {
+            Remove-Item -Recurse -Force $dir
+            Write-Host "  ✅ Supprimé: $dir (vide)" -ForegroundColor Green
+        }
+    }
+}
+
+# 4. S'assurer que le sous-dossier Qodstaks/ restant est propre
+if (Test-Path "e:\Qodstaks\Qodstaks") {
+    Write-Host ""
+    Write-Host "  ⚠️  Le dossier Qodstaks/Qodstaks/ existe encore." -ForegroundColor Yellow
+    Write-Host "  S'il est identique à la racine, supprimer manuellement:" -ForegroundColor Yellow
+    Write-Host "  Remove-Item -Recurse -Force 'e:\Qodstaks\Qodstaks'" -ForegroundColor Yellow
+}
+
+Write-Host ""
+Write-Host "✅ Nettoyage terminé!" -ForegroundColor Green
+
+
+PRIORITÉ 2 — BACKEND (services/)
+2.1 — forge-backend : API principal
+
+
+```// filepath: e:\Qodstaks\services\forge-backend\package.json
+{
+  "name": "@qodstaks/forge-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup src/index.ts --format esm --dts",
+    "start": "node dist/index.js",
+    "test": "vitest",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "@hono/node-server": "^1.13.0",
+    "@hono/zod-validator": "^0.4.0",
+    "@supabase/supabase-js": "^2.47.0",
+    "zod": "^3.23.0",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "ws": "^8.18.0",
+    "nanoid": "^5.0.0",
+    "pino": "^9.5.0",
+    "pino-pretty": "^11.3.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0",
+    "@types/jsonwebtoken": "^9.0.0",
+    "@types/bcryptjs": "^2.4.0",
+    "@types/ws": "^8.5.0",
+    "eslint": "^9.0.0"
+  }
+}
+
+
+// filepath: e:\Qodstaks\services\forge-backend\tsconfig.json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true,
+    "declarationDir": "dist",
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "baseUrl": "."
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "tests"]
+}
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\types\index.ts
+// ============================================
+// QODSTAKS FORGE BACKEND — TYPES
+// ============================================
+
+// ── User ──
+export interface User {
+  id: string;
+  email: string;
+  full_name: string;
+  avatar_url?: string;
+  role: 'admin' | 'developer' | 'viewer';
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AuthTokens {
+  access_token: string;
+  refresh_token: string;
+  expires_in: number;
+}
+
+// ── Project ──
+export interface Project {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  owner_id: string;
+  stack: ProjectStack;
+  status: ProjectStatus;
+  config: ProjectConfig;
+  created_at: string;
+  updated_at: string;
+}
+
+export type ProjectStatus = 'draft' | 'initializing' | 'active' | 'building' | 'deployed' | 'archived' | 'error';
+
+export interface ProjectStack {
+  framework: string;
+  language: string;
+  styling: string;
+  database?: string;
+  auth?: string;
+  deployment?: string;
+}
+
+export interface ProjectConfig {
+  features: string[];
+  screens: ScreenSpec[];
+  theme: ThemeConfig;
+  sop_id?: string;
+}
+
+export interface ScreenSpec {
+  id: string;
+  name: string;
+  description: string;
+  route: string;
+  layout: string;
+  sections: SectionSpec[];
+  guard?: string;
+}
+
+export interface SectionSpec {
+  name: string;
+  type: string;
+  component: string;
+  props?: Record<string, unknown>;
+}
+
+export interface ThemeConfig {
+  mode: 'dark' | 'light' | 'auto';
+  primary_color: string;
+  font_family?: string;
+  radius?: string;
+}
+
+// ── Forge Session ──
+export interface ForgeSession {
+  id: string;
+  project_id: string;
+  user_id: string;
+  status: ForgeStatus;
+  current_step: number;
+  total_steps: number;
+  steps: ForgeStep[];
+  logs: ForgeLog[];
+  started_at: string;
+  completed_at?: string;
+}
+
+export type ForgeStatus = 'idle' | 'running' | 'paused' | 'completed' | 'failed' | 'cancelled';
+
+export interface ForgeStep {
+  id: string;
+  name: string;
+  description: string;
+  status: 'pending' | 'running' | 'completed' | 'failed' | 'skipped';
+  skill_id?: string;
+  output?: string;
+  error?: string;
+  started_at?: string;
+  completed_at?: string;
+}
+
+export interface ForgeLog {
+  timestamp: string;
+  level: 'info' | 'warn' | 'error' | 'debug' | 'success';
+  message: string;
+  step_id?: string;
+  data?: Record<string, unknown>;
+}
+
+// ── Skill ──
+export interface Skill {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  category: SkillCategory;
+  version: string;
+  author: string;
+  input_schema: Record<string, unknown>;
+  output_schema: Record<string, unknown>;
+  prompt_template: string;
+  dependencies: string[];
+  tags: string[];
+  enabled: boolean;
+}
+
+export type SkillCategory = 'core' | 'frontend' | 'backend' | 'devops' | 'testing' | 'documentation' | 'custom';
+
+// ── Agent ──
+export interface Agent {
+  id: string;
+  name: string;
+  type: AgentType;
+  description: string;
+  config: AgentConfig;
+  status: 'idle' | 'active' | 'busy' | 'error' | 'offline';
+  skills: string[];
+  created_at: string;
+}
+
+export type AgentType = 'forge' | 'review' | 'test' | 'deploy' | 'monitor' | 'custom';
+
+export interface AgentConfig {
+  model: string;
+  temperature: number;
+  max_tokens: number;
+  system_prompt: string;
+  tools: string[];
+}
+
+// ── SOP ──
+export interface SOP {
+  id: string;
+  name: string;
+  description: string;
+  version: string;
+  project_type: string;
+  stack_requirements: string[];
+  steps: SOPStep[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SOPStep {
+  id: string;
+  order: number;
+  name: string;
+  description: string;
+  skill_id: string;
+  input_mapping: Record<string, string>;
+  output_mapping: Record<string, string>;
+  conditions?: SOPCondition[];
+  retry: number;
+  timeout: number;
+  rollback_step_id?: string;
+}
+
+export interface SOPCondition {
+  field: string;
+  operator: 'eq' | 'neq' | 'gt' | 'lt' | 'contains' | 'exists';
+  value: unknown;
+}
+
+// ── API ──
+export interface ApiResponse<T = unknown> {
+  success: boolean;
+  data?: T;
+  error?: ApiError;
+  meta?: ApiMeta;
+}
+
+export interface ApiError {
+  code: string;
+  message: string;
+  details?: Record<string, unknown>;
+}
+
+export interface ApiMeta {
+  page?: number;
+  per_page?: number;
+  total?: number;
+  total_pages?: number;
+}
+
+// ── WebSocket ──
+export interface WSMessage {
+  type: WSMessageType;
+  payload: Record<string, unknown>;
+  session_id?: string;
+  timestamp: string;
+}
+
+export type WSMessageType =
+  | 'forge:start'
+  | 'forge:step:start'
+  | 'forge:step:complete'
+  | 'forge:step:error'
+  | 'forge:log'
+  | 'forge:complete'
+  | 'forge:cancel'
+  | 'agent:status'
+  | 'agent:message'
+  | 'ping'
+  | 'pong';
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\config\index.ts
+// ============================================
+// QODSTAKS FORGE BACKEND — CONFIGURATION
+// ============================================
+
+import 'dotenv/config';
+
+export const config = {
+  // Server
+  port: parseInt(process.env.FORGE_PORT || '4200'),
+  host: process.env.FORGE_HOST || '0.0.0.0',
+  env: process.env.NODE_ENV || 'development',
+  
+  // Supabase
+  supabase: {
+    url: process.env.SUPABASE_URL || '',
+    anonKey: process.env.SUPABASE_ANON_KEY || '',
+    serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
+  },
+
+  // JWT
+  jwt: {
+    secret: process.env.JWT_SECRET || 'qodstaks-dev-secret-change-in-production',
+    expiresIn: '24h',
+    refreshExpiresIn: '7d',
+  },
+
+  // AI Providers
+  ai: {
+    openai: {
+      apiKey: process.env.OPENAI_API_KEY || '',
+      model: process.env.OPENAI_MODEL || 'gpt-4o',
+    },
+    anthropic: {
+      apiKey: process.env.ANTHROPIC_API_KEY || '',
+      model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-20250514',
+    },
+    google: {
+      apiKey: process.env.GOOGLE_API_KEY || '',
+      model: process.env.GOOGLE_MODEL || 'gemini-2.0-flash',
+    },
+    groq: {
+      apiKey: process.env.GROQ_API_KEY || '',
+      model: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+    },
+    defaultProvider: process.env.DEFAULT_AI_PROVIDER || 'anthropic',
+  },
+
+  // WebSocket
+  ws: {
+    port: parseInt(process.env.WS_PORT || '4201'),
+    heartbeatInterval: 30000,
+  },
+
+  // Paths
+  paths: {
+    skills: process.env.SKILLS_PATH || '../../skills',
+    nucleus: process.env.NUCLEUS_PATH || '../../nucleus',
+    projects: process.env.PROJECTS_PATH || '../../projects',
+    templates: process.env.TEMPLATES_PATH || '../../packages/templates',
+  },
+
+  // Rate Limiting
+  rateLimit: {
+    windowMs: 60 * 1000,    // 1 minute
+    max: 100,                // 100 req/min
+    forgeMax: 10,            // 10 forge sessions/min
+  },
+
+  // Logging
+  log: {
+    level: process.env.LOG_LEVEL || 'info',
+    pretty: process.env.NODE_ENV !== 'production',
+  },
+} as const;
+
+export type Config = typeof config;
+
+// filepath: e:\Qodstaks\services\forge-backend\src\config\database.ts
+// ============================================
+// SUPABASE CLIENT
+// ============================================
+
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { config } from './index.js';
+
+let supabaseClient: SupabaseClient | null = null;
+let supabaseAdmin: SupabaseClient | null = null;
+
+export function getSupabase(): SupabaseClient {
+  if (!supabaseClient) {
+    if (!config.supabase.url || !config.supabase.anonKey) {
+      throw new Error('SUPABASE_URL and SUPABASE_ANON_KEY are required');
+    }
+    supabaseClient = createClient(config.supabase.url, config.supabase.anonKey);
+  }
+  return supabaseClient;
+}
+
+export function getSupabaseAdmin(): SupabaseClient {
+  if (!supabaseAdmin) {
+    if (!config.supabase.url || !config.supabase.serviceKey) {
+      throw new Error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required');
+    }
+    supabaseAdmin = createClient(config.supabase.url, config.supabase.serviceKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
+  }
+  return supabaseAdmin;
+}
+
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\config\ai-providers.ts
+// ============================================
+// AI PROVIDER CONFIGURATION
+// ============================================
+
+import { config } from './index.js';
+
+export interface AIProvider {
+  name: string;
+  apiKey: string;
+  model: string;
+  baseUrl: string;
+  headers: Record<string, string>;
+  maxTokens: number;
+  temperature: number;
+}
+
+const providers: Record<string, AIProvider> = {
+  openai: {
+    name: 'openai',
+    apiKey: config.ai.openai.apiKey,
+    model: config.ai.openai.model,
+    baseUrl: 'https://api.openai.com/v1',
+    headers: { 'Authorization': `Bearer ${config.ai.openai.apiKey}` },
+    maxTokens: 4096,
+    temperature: 0.7,
+  },
+  anthropic: {
+    name: 'anthropic',
+    apiKey: config.ai.anthropic.apiKey,
+    model: config.ai.anthropic.model,
+    baseUrl: 'https://api.anthropic.com/v1',
+    headers: {
+      'x-api-key': config.ai.anthropic.apiKey,
+      'anthropic-version': '2023-06-01',
+    },
+    maxTokens: 4096,
+    temperature: 0.7,
+  },
+  google: {
+    name: 'google',
+    apiKey: config.ai.google.apiKey,
+    model: config.ai.google.model,
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+    headers: {},
+    maxTokens: 4096,
+    temperature: 0.7,
+  },
+  groq: {
+    name: 'groq',
+    apiKey: config.ai.groq.apiKey,
+    model: config.ai.groq.model,
+    baseUrl: 'https://api.groq.com/openai/v1',
+    headers: { 'Authorization': `Bearer ${config.ai.groq.apiKey}` },
+    maxTokens: 4096,
+    temperature: 0.7,
+  },
+};
+
+export function getProvider(name?: string): AIProvider {
+  const providerName = name || config.ai.defaultProvider;
+  const provider = providers[providerName];
+  if (!provider) {
+    throw new Error(`AI provider '${providerName}' not configured`);
+  }
+  if (!provider.apiKey) {
+    throw new Error(`API key for '${providerName}' not set`);
+  }
+  return provider;
+}
+
+export function getAvailableProviders(): string[] {
+  return Object.entries(providers)
+    .filter(([_, p]) => p.apiKey)
+    .map(([name]) => name);
+}
+
+export { providers };
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\middleware\logger.ts
+// ============================================
+// LOGGER MIDDLEWARE
+// ============================================
+
+import pino from 'pino';
+import { config } from '../config/index.js';
+import type { Context, Next } from 'hono';
+
+export const logger = pino({
+  level: config.log.level,
+  transport: config.log.pretty
+    ? { target: 'pino-pretty', options: { colorize: true, translateTime: 'HH:MM:ss' } }
+    : undefined,
+});
+
+export async function loggerMiddleware(c: Context, next: Next) {
+  const start = Date.now();
+  const method = c.req.method;
+  const path = c.req.path;
+
+  logger.info({ method, path }, `→ ${method} ${path}`);
+
+  await next();
+
+  const duration = Date.now() - start;
+  const status = c.res.status;
+
+  const logFn = status >= 500 ? logger.error : status >= 400 ? logger.warn : logger.info;
+  logFn.call(logger, { method, path, status, duration: `${duration}ms` }, `← ${method} ${path} ${status} (${duration}ms)`);
+}
+
+// filepath: e:\Qodstaks\services\forge-backend\src\middleware\error-handler.ts
+// ============================================
+// ERROR HANDLER MIDDLEWARE
+// ============================================
+
+import type { Context } from 'hono';
+import { HTTPException } from 'hono/http-exception';
+import { logger } from './logger.js';
+import type { ApiResponse } from '../types/index.js';
+
+export function errorHandler(err: Error, c: Context): Response {
+  logger.error({ err: err.message, stack: err.stack }, 'Unhandled error');
+
+  if (err instanceof HTTPException) {
+    const response: ApiResponse = {
+      success: false,
+      error: {
+        code: `HTTP_${err.status}`,
+        message: err.message,
+      },
+    };
+    return c.json(response, err.status);
+  }
+
+  // Zod validation errors
+  if (err.name === 'ZodError') {
+    const response: ApiResponse = {
+      success: false,
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: 'Invalid request data',
+        details: { issues: (err as any).issues },
+      },
+    };
+    return c.json(response, 400);
+  }
+
+  const response: ApiResponse = {
+    success: false,
+    error: {
+      code: 'INTERNAL_ERROR',
+      message: process.env.NODE_ENV === 'production'
+        ? 'An internal error occurred'
+        : err.message,
+    },
+  };
+  return c.json(response, 500);
+}
+
+// filepath: e:\Qodstaks\services\forge-backend\src\middleware\auth.middleware.ts
+// ============================================
+// AUTH MIDDLEWARE (JWT + Supabase)
+// ============================================
+
+import type { Context, Next } from 'hono';
+import jwt from 'jsonwebtoken';
+import { config } from '../config/index.js';
+import { getSupabase } from '../config/database.js';
+import type { User, ApiResponse } from '../types/index.js';
+import { logger } from './logger.js';
+
+// Extend Hono context
+declare module 'hono' {
+  interface ContextVariableMap {
+    user: User;
+    userId: string;
+  }
+}
+
+export async function authMiddleware(c: Context, next: Next) {
+  const authHeader = c.req.header('Authorization');
+
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    const response: ApiResponse = {
+      success: false,
+      error: { code: 'UNAUTHORIZED', message: 'Missing or invalid authorization header' },
+    };
+    return c.json(response, 401);
+  }
+
+  const token = authHeader.slice(7);
+
+  try {
+    // Try Supabase auth first
+    if (config.supabase.url) {
+      const supabase = getSupabase();
+      const { data: { user }, error } = await supabase.auth.getUser(token);
+
+      if (user && !error) {
+        c.set('user', {
+          id: user.id,
+          email: user.email || '',
+          full_name: user.user_metadata?.full_name || '',
+          avatar_url: user.user_metadata?.avatar_url,
+          role: user.user_metadata?.role || 'developer',
+          created_at: user.created_at,
+          updated_at: user.updated_at || user.created_at,
+        } as User);
+        c.set('userId', user.id);
+        await next();
+        return;
+      }
+    }
+
+    // Fallback to JWT
+    const decoded = jwt.verify(token, config.jwt.secret) as { userId: string; email: string; role: string };
+    c.set('userId', decoded.userId);
+    c.set('user', {
+      id: decoded.userId,
+      email: decoded.email,
+      full_name: '',
+      role: decoded.role as User['role'],
+      created_at: '',
+      updated_at: '',
+    } as User);
+
+    await next();
+  } catch (err) {
+    logger.warn({ err: (err as Error).message }, 'Auth failed');
+    const response: ApiResponse = {
+      success: false,
+      error: { code: 'UNAUTHORIZED', message: 'Invalid or expired token' },
+    };
+    return c.json(response, 401);
+  }
+}
+
+// Optional auth — sets user if present, continues if not
+export async function optionalAuthMiddleware(c: Context, next: Next) {
+  const authHeader = c.req.header('Authorization');
+  if (!authHeader) {
+    await next();
+    return;
+  }
+  return authMiddleware(c, next);
+}
+
+// filepath: e:\Qodstaks\services\forge-backend\src\middleware\rate-limiter.ts
+// ============================================
+// RATE LIMITER
+// ============================================
+
+import type { Context, Next } from 'hono';
+import { config } from '../config/index.js';
+import type { ApiResponse } from '../types/index.js';
+
+interface RateLimitEntry {
+  count: number;
+  resetAt: number;
+}
+
+const store = new Map<string, RateLimitEntry>();
+
+// Cleanup expired entries periodically
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, entry] of store) {
+    if (entry.resetAt <= now) {
+      store.delete(key);
+    }
+  }
+}, 60000);
+
+export function rateLimiter(maxRequests?: number) {
+  const max = maxRequests || config.rateLimit.max;
+  const windowMs = config.rateLimit.windowMs;
+
+  return async (c: Context, next: Next) => {
+    const key = c.req.header('x-forwarded-for') || c.req.header('x-real-ip') || 'unknown';
+    const now = Date.now();
+
+    let entry = store.get(key);
+
+    if (!entry || entry.resetAt <= now) {
+      entry = { count: 0, resetAt: now + windowMs };
+      store.set(key, entry);
+    }
+
+    entry.count++;
+
+    c.header('X-RateLimit-Limit', String(max));
+    c.header('X-RateLimit-Remaining', String(Math.max(0, max - entry.count)));
+    c.header('X-RateLimit-Reset', String(Math.ceil(entry.resetAt / 1000)));
+
+    if (entry.count > max) {
+      const response: ApiResponse = {
+        success: false,
+        error: {
+          code: 'RATE_LIMITED',
+          message: `Rate limit exceeded. Max ${max} requests per ${windowMs / 1000}s`,
+        },
+      };
+      return c.json(response, 429);
+    }
+
+    await next();
+  };
+}
+
+// filepath: e:\Qodstaks\services\forge-backend\src\services\ai-orchestrator.ts
+// ============================================
+// AI ORCHESTRATOR — Routes requests to AI providers
+// ============================================
+
+import { getProvider, getAvailableProviders, type AIProvider } from '../config/ai-providers.js';
+import { logger } from '../middleware/logger.js';
+
+export interface AIRequest {
+  prompt: string;
+  systemPrompt?: string;
+  model?: string;
+  provider?: string;
+  maxTokens?: number;
+  temperature?: number;
+  stream?: boolean;
+}
+
+export interface AIResponse {
+  content: string;
+  model: string;
+  provider: string;
+  usage: {
+    prompt_tokens: number;
+    completion_tokens: number;
+    total_tokens: number;
+  };
+  duration_ms: number;
+}
+
+export class AIOrchestrator {
+  async complete(request: AIRequest): Promise<AIResponse> {
+    const provider = getProvider(request.provider);
+    const start = Date.now();
+
+    logger.info({ provider: provider.name, model: provider.model }, 'AI request started');
+
+    try {
+      const content = await this.callProvider(provider, request);
+      const duration = Date.now() - start;
+
+      logger.info({ provider: provider.name, duration: `${duration}ms` }, 'AI request completed');
+
+      return {
+        content,
+        model: request.model || provider.model,
+        provider: provider.name,
+        usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 },
+        duration_ms: duration,
+      };
+    } catch (err) {
+      logger.error({ provider: provider.name, err: (err as Error).message }, 'AI request failed');
+
+      // Fallback to another provider
+      const available = getAvailableProviders().filter(p => p !== provider.name);
+      if (available.length > 0) {
+        logger.info({ fallback: available[0] }, 'Trying fallback provider');
+        const fallback = getProvider(available[0]);
+        const content = await this.callProvider(fallback, request);
+        return {
+          content,
+          model: fallback.model,
+          provider: fallback.name,
+          usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 },
+          duration_ms: Date.now() - start,
+        };
+      }
+
+      throw err;
+    }
+  }
+
+  private async callProvider(provider: AIProvider, request: AIRequest): Promise<string> {
+    switch (provider.name) {
+      case 'openai':
+      case 'groq':
+        return this.callOpenAICompatible(provider, request);
+      case 'anthropic':
+        return this.callAnthropic(provider, request);
+      case 'google':
+        return this.callGoogle(provider, request);
+      default:
+        throw new Error(`Unsupported provider: ${provider.name}`);
+    }
+  }
+
+  private async callOpenAICompatible(provider: AIProvider, request: AIRequest): Promise<string> {
+    const messages: Array<{ role: string; content: string }> = [];
+    if (request.systemPrompt) {
+      messages.push({ role: 'system', content: request.systemPrompt });
+    }
+    messages.push({ role: 'user', content: request.prompt });
+
+    const response = await fetch(`${provider.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...provider.headers,
+      },
+      body: JSON.stringify({
+        model: request.model || provider.model,
+        messages,
+        max_tokens: request.maxTokens || provider.maxTokens,
+        temperature: request.temperature ?? provider.temperature,
+      }),
+    });
+
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`${provider.name} API error ${response.status}: ${text}`);
+    }
+
+    const data = await response.json() as any;
+    return data.choices[0].message.content;
+  }
+
+  private async callAnthropic(provider: AIProvider, request: AIRequest): Promise<string> {
+    const response = await fetch(`${provider.baseUrl}/messages`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...provider.headers,
+      },
+      body: JSON.stringify({
+        model: request.model || provider.model,
+        max_tokens: request.maxTokens || provider.maxTokens,
+        system: request.systemPrompt || 'You are a helpful AI assistant.',
+        messages: [{ role: 'user', content: request.prompt }],
+        temperature: request.temperature ?? provider.temperature,
+      }),
+    });
+
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`Anthropic API error ${response.status}: ${text}`);
+    }
+
+    const data = await response.json() as any;
+    return data.content[0].text;
+  }
+
+  private async callGoogle(provider: AIProvider, request: AIRequest): Promise<string> {
+    const url = `${provider.baseUrl}/models/${request.model || provider.model}:generateContent?key=${provider.apiKey}`;
+
+    const contents: any[] = [];
+    if (request.systemPrompt) {
+      contents.push({ role: 'user', parts: [{ text: request.systemPrompt }] });
+      contents.push({ role: 'model', parts: [{ text: 'Understood.' }] });
+    }
+    contents.push({ role: 'user', parts: [{ text: request.prompt }] });
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents,
+        generationConfig: {
+          maxOutputTokens: request.maxTokens || provider.maxTokens,
+          temperature: request.temperature ?? provider.temperature,
+        },
+      }),
+    });
+
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`Google API error ${response.status}: ${text}`);
+    }
+
+    const data = await response.json() as any;
+    return data.candidates[0].content.parts[0].text;
+  }
+
+  getAvailableProviders(): string[] {
+    return getAvailableProviders();
+  }
+}
+
+export const aiOrchestrator = new AIOrchestrator();
+
+// filepath: e:\Qodstaks\services\forge-backend\src\services\forge-engine.ts
+// ============================================
+// FORGE ENGINE — Core build orchestration
+// ============================================
+
+import { nanoid } from 'nanoid';
+import { aiOrchestrator } from './ai-orchestrator.js';
+import { skillResolver } from './skill-resolver.js';
+import { logger } from '../middleware/logger.js';
+import type {
+  ForgeSession,
+  ForgeStep,
+  ForgeLog,
+  ForgeStatus,
+  Project,
+  SOP,
+  SOPStep,
+} from '../types/index.js';
+
+type ForgeEventListener = (session: ForgeSession, event: string, data?: any) => void;
+
+export class ForgeEngine {
+  private sessions: Map<string, ForgeSession> = new Map();
+  private listeners: Map<string, ForgeEventListener[]> = new Map();
+
+  async startSession(project: Project, sop: SOP, userId: string): Promise<ForgeSession> {
+    const sessionId = nanoid();
+
+    const steps: ForgeStep[] = sop.steps.map((sopStep: SOPStep) => ({
+      id: nanoid(),
+      name: sopStep.name,
+      description: sopStep.description,
+      status: 'pending' as const,
+      skill_id: sopStep.skill_id,
+    }));
+
+    const session: ForgeSession = {
+      id: sessionId,
+      project_id: project.id,
+      user_id: userId,
+      status: 'running',
+      current_step: 0,
+      total_steps: steps.length,
+      steps,
+      logs: [],
+      started_at: new Date().toISOString(),
+    };
+
+    this.sessions.set(sessionId, session);
+    this.addLog(sessionId, 'info', `🔥 Forge session started for "${project.name}"`);
+    this.emit(sessionId, 'forge:start', { sessionId });
+
+    // Execute steps asynchronously
+    this.executeSteps(sessionId, project, sop).catch(err => {
+      logger.error({ err: err.message, sessionId }, 'Forge session failed');
+      this.updateSessionStatus(sessionId, 'failed');
+    });
+
+    return session;
+  }
+
+  private async executeSteps(sessionId: string, project: Project, sop: SOP): Promise<void> {
+    const session = this.sessions.get(sessionId);
+    if (!session) return;
+
+    for (let i = 0; i < sop.steps.length; i++) {
+      const currentSession = this.sessions.get(sessionId);
+      if (!currentSession || currentSession.status === 'cancelled') {
+        this.addLog(sessionId, 'warn', '⚠️ Session cancelled');
+        return;
+      }
+
+      if (currentSession.status === 'paused') {
+        this.addLog(sessionId, 'info', '⏸️ Session paused, waiting...');
+        await this.waitForResume(sessionId);
+      }
+
+      const sopStep = sop.steps[i];
+      const forgeStep = currentSession.steps[i];
+
+      currentSession.current_step = i;
+      forgeStep.status = 'running';
+      forgeStep.started_at = new Date().toISOString();
+
+      this.addLog(sessionId, 'info', `▶ Step ${i + 1}/${sop.steps.length}: ${sopStep.name}`);
+      this.emit(sessionId, 'forge:step:start', { stepIndex: i, step: forgeStep });
+
+      try {
+        // Resolve skill and execute
+        const skill = await skillResolver.resolveSkill(sopStep.skill_id);
+        const prompt = this.buildStepPrompt(project, sopStep, skill);
+
+        const aiResponse = await aiOrchestrator.complete({
+          prompt,
+          systemPrompt: this.getSystemPrompt(project),
+          maxTokens: 8192,
+          temperature: 0.3,
+        });
+
+        forgeStep.output = aiResponse.content;
+        forgeStep.status = 'completed';
+        forgeStep.completed_at = new Date().toISOString();
+
+        this.addLog(sessionId, 'success', `✅ Step "${sopStep.name}" completed (${aiResponse.duration_ms}ms)`);
+        this.emit(sessionId, 'forge:step:complete', { stepIndex: i, step: forgeStep, output: aiResponse.content });
+
+      } catch (err) {
+        const errorMsg = (err as Error).message;
+        forgeStep.status = 'failed';
+        forgeStep.error = errorMsg;
+        forgeStep.completed_at = new Date().toISOString();
+
+        this.addLog(sessionId, 'error', `❌ Step "${sopStep.name}" failed: ${errorMsg}`);
+        this.emit(sessionId, 'forge:step:error', { stepIndex: i, step: forgeStep, error: errorMsg });
+
+        // Retry logic
+        if (sopStep.retry > 0) {
+          this.addLog(sessionId, 'info', `🔄 Retrying step "${sopStep.name}"...`);
+          // Decrement retry count and re-process
+          sopStep.retry--;
+          i--; // Retry same step
+          continue;
+        }
+
+        // Mark session as failed
+        this.updateSessionStatus(sessionId, 'failed');
+        return;
+      }
+    }
+
+    this.updateSessionStatus(sessionId, 'completed');
+    this.addLog(sessionId, 'success', `🎉 Forge session completed! All ${sop.steps.length} steps done.`);
+    this.emit(sessionId, 'forge:complete', { sessionId });
+  }
+
+  private buildStepPrompt(project: Project, step: SOPStep, skill: any): string {
+    const skillTemplate = skill?.prompt_template || '';
+
+    return `
+## Project Context
+- Name: ${project.name}
+- Stack: ${JSON.stringify(project.stack)}
+- Features: ${project.config.features.join(', ')}
+
+## Current Step: ${step.name}
+${step.description}
+
+## Skill Instructions
+${skillTemplate}
+
+## Input Data
+${JSON.stringify(step.input_mapping, null, 2)}
+
+## Requirements
+1. Generate complete, production-ready code
+2. Follow the project's stack conventions
+3. Include proper error handling
+4. Add inline comments for clarity
+5. Output ONLY the code/content requested
+`.trim();
+  }
+
+  private getSystemPrompt(project: Project): string {
+    return `You are Qodstaks Forge, an expert AI code generator.
+You are building a ${project.stack.framework} project called "${project.name}".
+Stack: ${project.stack.language}, ${project.stack.styling}, ${project.stack.framework}.
+Generate clean, complete, production-ready code following best practices.`;
+  }
+
+  private waitForResume(sessionId: string): Promise<void> {
+    return new Promise((resolve) => {
+      const check = setInterval(() => {
+        const session = this.sessions.get(sessionId);
+        if (!session || session.status !== 'paused') {
+          clearInterval(check);
+          resolve();
+        }
+      }, 1000);
+    });
+  }
+
+  // ── Session Management ──
+
+  getSession(sessionId: string): ForgeSession | undefined {
+    return this.sessions.get(sessionId);
+  }
+
+  getAllSessions(): ForgeSession[] {
+    return Array.from(this.sessions.values());
+  }
+
+  getUserSessions(userId: string): ForgeSession[] {
+    return Array.from(this.sessions.values()).filter(s => s.user_id === userId);
+  }
+
+  pauseSession(sessionId: string): boolean {
+    return this.updateSessionStatus(sessionId, 'paused');
+  }
+
+  resumeSession(sessionId: string): boolean {
+    return this.updateSessionStatus(sessionId, 'running');
+  }
+
+  cancelSession(sessionId: string): boolean {
+    return this.updateSessionStatus(sessionId, 'cancelled');
+  }
+
+  private updateSessionStatus(sessionId: string, status: ForgeStatus): boolean {
+    const session = this.sessions.get(sessionId);
+    if (!session) return false;
+    session.status = status;
+    if (status === 'completed' || status === 'failed' || status === 'cancelled') {
+      session.completed_at = new Date().toISOString();
+    }
+    return true;
+  }
+
+  // ── Logging ──
+
+  private addLog(sessionId: string, level: ForgeLog['level'], message: string, data?: Record<string, unknown>) {
+    const session = this.sessions.get(sessionId);
+    if (!session) return;
+    const log: ForgeLog = {
+      timestamp: new Date().toISOString(),
+      level,
+      message,
+      data,
+    };
+    session.logs.push(log);
+    logger.info({ sessionId, level: log.level }, log.message);
+  }
+
+  // ── Events ──
+
+  on(sessionId: string, listener: ForgeEventListener): void {
+    const listeners = this.listeners.get(sessionId) || [];
+    listeners.push(listener);
+    this.listeners.set(sessionId, listeners);
+  }
+
+  off(sessionId: string, listener: ForgeEventListener): void {
+    const listeners = this.listeners.get(sessionId) || [];
+    this.listeners.set(sessionId, listeners.filter(l => l !== listener));
+  }
+
+  private emit(sessionId: string, event: string, data?: any): void {
+    const session = this.sessions.get(sessionId);
+    if (!session) return;
+    const listeners = this.listeners.get(sessionId) || [];
+    listeners.forEach(l => l(session, event, data));
+  }
+}
+
+export const forgeEngine = new ForgeEngine();
+
+// filepath: e:\Qodstaks\services\forge-backend\src\services\project-manager.ts
+// ============================================
+// PROJECT MANAGER — CRUD + project lifecycle
+// ============================================
+
+import { nanoid } from 'nanoid';
+import { getSupabaseAdmin } from '../config/database.js';
+import { logger } from '../middleware/logger.js';
+import type { Project, ProjectStatus, ProjectStack, ProjectConfig, ApiMeta } from '../types/index.js';
+
+export class ProjectManager {
+  private localProjects: Map<string, Project> = new Map();
+
+  async createProject(data: {
+    name: string;
+    description: string;
+    owner_id: string;
+    stack: ProjectStack;
+    config: ProjectConfig;
+  }): Promise<Project> {
+    const project: Project = {
+      id: nanoid(),
+      name: data.name,
+      slug: this.slugify(data.name),
+      description: data.description,
+      owner_id: data.owner_id,
+      stack: data.stack,
+      status: 'draft',
+      config: data.config,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+
+    try {
+      const supabase = getSupabaseAdmin();
+      const { error } = await supabase.from('projects').insert(project);
+      if (error) throw error;
+    } catch {
+      // Fallback to local storage
+      logger.warn('Using local project storage (Supabase unavailable)');
+      this.localProjects.set(project.id, project);
+    }
+
+    logger.info({ projectId: project.id, name: project.name }, 'Project created');
+    return project;
+  }
+
+  async getProject(id: string): Promise<Project | null> {
+    try {
+      const supabase = getSupabaseAdmin();
+      const { data, error } = await supabase.from('projects').select('*').eq('id', id).single();
+      if (error) throw error;
+      return data as Project;
+    } catch {
+      return this.localProjects.get(id) || null;
+    }
+  }
+
+  async listProjects(
+    userId: string,
+    options: { page?: number; perPage?: number; status?: ProjectStatus } = {}
+  ): Promise<{ projects: Project[]; meta: ApiMeta }> {
+    const page = options.page || 1;
+    const perPage = options.perPage || 20;
+    const offset = (page - 1) * perPage;
+
+    try {
+      const supabase = getSupabaseAdmin();
+      let query = supabase
+        .from('projects')
+        .select('*', { count: 'exact' })
+        .eq('owner_id', userId)
+        .order('updated_at', { ascending: false })
+        .range(offset, offset + perPage - 1);
+
+      if (options.status) {
+        query = query.eq('status', options.status);
+      }
+
+      const { data, error, count } = await query;
+      if (error) throw error;
+
+      return {
+        projects: (data || []) as Project[],
+        meta: {
+          page,
+          per_page: perPage,
+          total: count || 0,
+          total_pages: Math.ceil((count || 0) / perPage),
+        },
+      };
+    } catch {
+      const allProjects = Array.from(this.localProjects.values())
+        .filter(p => p.owner_id === userId)
+        .filter(p => !options.status || p.status === options.status);
+
+      return {
+        projects: allProjects.slice(offset, offset + perPage),
+        meta: {
+          page,
+          per_page: perPage,
+          total: allProjects.length,
+          total_pages: Math.ceil(allProjects.length / perPage),
+        },
+      };
+    }
+  }
+
+  async updateProject(id: string, updates: Partial<Pick<Project, 'name' | 'description' | 'stack' | 'config' | 'status'>>): Promise<Project | null> {
+    const updateData = { ...updates, updated_at: new Date().toISOString() };
+
+    try {
+      const supabase = getSupabaseAdmin();
+      const { data, error } = await supabase
+        .from('projects')
+        .update(updateData)
+        .eq('id', id)
+        .select()
+        .single();
+      if (error) throw error;
+      return data as Project;
+    } catch {
+      const project = this.localProjects.get(id);
+      if (!project) return null;
+      Object.assign(project, updateData);
+      return project;
+    }
+  }
+
+  async deleteProject(id: string): Promise<boolean> {
+    try {
+      const supabase = getSupabaseAdmin();
+      const { error } = await supabase.from('projects').delete().eq('id', id);
+      if (error) throw error;
+      return true;
+    } catch {
+      return this.localProjects.delete(id);
+    }
+  }
+
+  async updateStatus(id: string, status: ProjectStatus): Promise<boolean> {
+    const result = await this.updateProject(id, { status });
+    return result !== null;
+  }
+
+  private slugify(name: string): string {
+    return name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+  }
+}
+
+export const projectManager = new ProjectManager();
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\services\skill-resolver.ts
+// ============================================
+// SKILL RESOLVER — Load and resolve skills
+// ============================================
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { config } from '../config/index.js';
+import { logger } from '../middleware/logger.js';
+import type { Skill, SkillCategory } from '../types/index.js';
+
+export class SkillResolver {
+  private skills: Map<string, Skill> = new Map();
+  private loaded = false;
+
+  async loadSkills(): Promise<void> {
+    if (this.loaded) return;
+
+    const skillsPath = path.resolve(config.paths.skills);
+    logger.info({ path: skillsPath }, 'Loading skills...');
+
+    try {
+      // Load from skills directory
+      await this.loadFromDirectory(skillsPath);
+
+      // Load from antigravity-skills if present
+      const antigravityPath = path.resolve('antigravity-skills-main/skills');
+      if (fs.existsSync(antigravityPath)) {
+        await this.loadFromDirectory(antigravityPath);
+      }
+
+      this.loaded = true;
+      logger.info({ count: this.skills.size }, 'Skills loaded');
+    } catch (err) {
+      logger.error({ err: (err as Error).message }, 'Failed to load skills');
+      // Load built-in fallback skills
+      this.loadBuiltinSkills();
+      this.loaded = true;
+    }
+  }
+
+  private async loadFromDirectory(dirPath: string): Promise<void> {
+    if (!fs.existsSync(dirPath)) return;
+
+    const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+    for (const entry of entries) {
+      const fullPath = path.join(dirPath, entry.name);
+
+      if (entry.isFile() && (entry.name.endsWith('.skill.json') || entry.name.endsWith('.json'))) {
+        try {
+          const content = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
+          if (content.id || content.name) {
+            const skill: Skill = {
+              id: content.id || content.slug || path.basename(entry.name, '.json'),
+              name: content.name || entry.name,
+              slug: content.slug || path.basename(entry.name, '.skill.json'),
+              description: content.description || '',
+              category: content.category || 'custom',
+              version: content.version || '1.0.0',
+              author: content.author || 'qodstaks',
+              input_schema: content.input_schema || content.input || {},
+              output_schema: content.output_schema || content.output || {},
+              prompt_template: content.prompt_template || content.prompt || '',
+              dependencies: content.dependencies || [],
+              tags: content.tags || [],
+              enabled: content.enabled !== false,
+            };
+            this.skills.set(skill.id, skill);
+          }
+        } catch (err) {
+          logger.warn({ file: fullPath }, `Failed to parse skill file: ${(err as Error).message}`);
+        }
+      } else if (entry.isDirectory()) {
+        await this.loadFromDirectory(fullPath);
+      }
+    }
+  }
+
+  private loadBuiltinSkills(): void {
+    const builtins: Skill[] = [
+      {
+        id: 'project-init',
+        name: 'Project Initialization',
+        slug: 'project-init',
+        description: 'Initialize a new project with the given stack',
+        category: 'core',
+        version: '1.0.0',
+        author: 'qodstaks',
+        input_schema: { project_name: 'string', stack: 'object' },
+        output_schema: { files: 'array', config: 'object' },
+        prompt_template: 'Initialize a new {stack.framework} project named "{project_name}" with {stack.styling} styling. Generate package.json, tsconfig, and core config files.',
+        dependencies: [],
+        tags: ['core', 'init'],
+        enabled: true,
+      },
+      {
+        id: 'component-generate',
+        name: 'Generate Component',
+        slug: 'component-generate',
+        description: 'Generate a UI component based on spec',
+        category: 'frontend',
+        version: '1.0.0',
+        author: 'qodstaks',
+        input_schema: { component_spec: 'object', stack: 'object' },
+        output_schema: { code: 'string', path: 'string' },
+        prompt_template: 'Generate a {stack.framework} component based on this specification:\n{component_spec}\nUse {stack.styling} for styling.',
+        dependencies: [],
+        tags: ['frontend', 'component'],
+        enabled: true,
+      },
+      {
+        id: 'page-generate',
+        name: 'Generate Page',
+        slug: 'page-generate',
+        description: 'Generate a full page/screen',
+        category: 'frontend',
+        version: '1.0.0',
+        author: 'qodstaks',
+        input_schema: { screen_spec: 'object', components: 'array', stack: 'object' },
+        output_schema: { code: 'string', path: 'string' },
+        prompt_template: 'Generate a complete {stack.framework} page for: {screen_spec.name}\nDescription: {screen_spec.description}\nSections: {screen_spec.sections}\nUse these components: {components}',
+        dependencies: ['component-generate'],
+        tags: ['frontend', 'page'],
+        enabled: true,
+      },
+      {
+        id: 'api-route-generate',
+        name: 'Generate API Route',
+        slug: 'api-route-generate',
+        description: 'Generate an API endpoint',
+        category: 'backend',
+        version: '1.0.0',
+        author: 'qodstaks',
+        input_schema: { endpoint: 'object', models: 'array' },
+        output_schema: { code: 'string', path: 'string' },
+        prompt_template: 'Generate a REST API route for: {endpoint.method} {endpoint.path}\nModels: {models}\nInclude validation, error handling, and proper responses.',
+        dependencies: [],
+        tags: ['backend', 'api'],
+        enabled: true,
+      },
+      {
+        id: 'test-generate',
+        name: 'Generate Tests',
+        slug: 'test-generate',
+        description: 'Generate unit + integration tests',
+        category: 'testing',
+        version: '1.0.0',
+        author: 'qodstaks',
+        input_schema: { source_code: 'string', test_framework: 'string' },
+        output_schema: { test_code: 'string', path: 'string' },
+        prompt_template: 'Generate comprehensive tests for:\n{source_code}\nUsing {test_framework}. Include unit tests, edge cases, and integration tests.',
+        dependencies: [],
+        tags: ['testing'],
+        enabled: true,
+      },
+    ];
+
+    for (const skill of builtins) {
+      this.skills.set(skill.id, skill);
+    }
+    logger.info({ count: builtins.length }, 'Loaded builtin skills');
+  }
+
+  async resolveSkill(skillId: string): Promise<Skill | null> {
+    await this.loadSkills();
+    return this.skills.get(skillId) || null;
+  }
+
+  async listSkills(category?: SkillCategory): Promise<Skill[]> {
+    await this.loadSkills();
+    const all = Array.from(this.skills.values()).filter(s => s.enabled);
+    if (category) return all.filter(s => s.category === category);
+    return all;
+  }
+
+  async searchSkills(query: string): Promise<Skill[]> {
+    await this.loadSkills();
+    const q = query.toLowerCase();
+    return Array.from(this.skills.values()).filter(s =>
+      s.name.toLowerCase().includes(q) ||
+      s.description.toLowerCase().includes(q) ||
+      s.tags.some(t => t.toLowerCase().includes(q))
+    );
+  }
+}
+
+export const skillResolver = new SkillResolver();
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\services\sop-executor.ts
+// ============================================
+// SOP EXECUTOR — Execute Standard Operating Procedures
+// ============================================
+
+import { nanoid } from 'nanoid';
+import fs from 'node:fs';
+import path from 'node:path';
+import { config } from '../config/index.js';
+import { logger } from '../middleware/logger.js';
+import type { SOP, SOPStep } from '../types/index.js';
+
+export class SOPExecutor {
+  private sops: Map<string, SOP> = new Map();
+
+  async loadSOPs(): Promise<void> {
+    // Load from projects/SOPgenerateur and SOPgenerateur directories
+    const sopDirs = [
+      path.resolve('SOPgenerateur'),
+      path.resolve('projects/SOPgenerateur'),
+    ];
+
+    for (const dir of sopDirs) {
+      if (!fs.existsSync(dir)) continue;
+      const files = fs.readdirSync(dir, { recursive: true }) as string[];
+      for (const file of files) {
+        if (typeof file === 'string' && file.endsWith('.json')) {
+          try {
+            const content = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf-8'));
+            if (content.id && content.steps) {
+              this.sops.set(content.id, content as SOP);
+            }
+          } catch {
+            // Skip invalid
+          }
+        }
+      }
+    }
+
+    // Load built-in SOPs
+    this.loadBuiltinSOPs();
+    logger.info({ count: this.sops.size }, 'SOPs loaded');
+  }
+
+  private loadBuiltinSOPs(): void {
+    const builtins: SOP[] = [
+      {
+        id: 'sop-web-app',
+        name: 'Web Application SOP',
+        description: 'Standard procedure for building a web application',
+        version: '1.0.0',
+        project_type: 'web-app',
+        stack_requirements: [],
+        steps: [
+          {
+            id: 's1', order: 1, name: 'Project Setup',
+            description: 'Initialize project, install dependencies, setup config',
+            skill_id: 'project-init',
+            input_mapping: {}, output_mapping: {},
+            retry: 1, timeout: 60000,
+          },
+          {
+            id: 's2', order: 2, name: 'Design Tokens',
+            description: 'Create theme tokens (colors, typography, spacing)',
+            skill_id: 'component-generate',
+            input_mapping: { type: 'tokens' }, output_mapping: {},
+            retry: 1, timeout: 30000,
+          },
+          {
+            id: 's3', order: 3, name: 'Atomic Components',
+            description: 'Generate Button, Input, Badge, Text, Icon components',
+            skill_id: 'component-generate',
+            input_mapping: { level: 'atoms' }, output_mapping: {},
+            retry: 1, timeout: 60000,
+          },
+          {
+            id: 's4', order: 4, name: 'Molecule Components',
+            description: 'Generate SearchBar, Cards, NavItems, FormFields',
+            skill_id: 'component-generate',
+            input_mapping: { level: 'molecules' }, output_mapping: {},
+            retry: 1, timeout: 60000,
+          },
+          {
+            id: 's5', order: 5, name: 'Organism Components',
+            description: 'Generate Header, Sidebar, DataTable, Forms',
+            skill_id: 'component-generate',
+            input_mapping: { level: 'organisms' }, output_mapping: {},
+            retry: 1, timeout: 60000,
+          },
+          {
+            id: 's6', order: 6, name: 'Layout Shell',
+            description: 'Generate app shell (sidebar layout, header, etc)',
+            skill_id: 'component-generate',
+            input_mapping: { level: 'layout' }, output_mapping: {},
+            retry: 1, timeout: 30000,
+          },
+          {
+            id: 's7', order: 7, name: 'Pages',
+            description: 'Generate all pages/screens with full composition',
+            skill_id: 'page-generate',
+            input_mapping: {}, output_mapping: {},
+            retry: 1, timeout: 120000,
+          },
+          {
+            id: 's8', order: 8, name: 'Routing',
+            description: 'Setup navigation and routing',
+            skill_id: 'page-generate',
+            input_mapping: { type: 'routing' }, output_mapping: {},
+            retry: 1, timeout: 30000,
+          },
+          {
+            id: 's9', order: 9, name: 'State Management',
+            description: 'Create stores for app state',
+            skill_id: 'component-generate',
+            input_mapping: { type: 'stores' }, output_mapping: {},
+            retry: 1, timeout: 30000,
+          },
+          {
+            id: 's10', order: 10, name: 'API Integration',
+            description: 'Generate API service layer and mock data',
+            skill_id: 'api-route-generate',
+            input_mapping: {}, output_mapping: {},
+            retry: 1, timeout: 60000,
+          },
+        ],
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      {
+        id: 'sop-api-service',
+        name: 'API Service SOP',
+        description: 'Standard procedure for building a REST API service',
+        version: '1.0.0',
+        project_type: 'api',
+        stack_requirements: [],
+        steps: [
+          { id: 'a1', order: 1, name: 'Project Setup', description: 'Init API project', skill_id: 'project-init', input_mapping: {}, output_mapping: {}, retry: 1, timeout: 30000 },
+          { id: 'a2', order: 2, name: 'Database Models', description: 'Generate DB models/schemas', skill_id: 'api-route-generate', input_mapping: { type: 'models' }, output_mapping: {}, retry: 1, timeout: 60000 },
+          { id: 'a3', order: 3, name: 'API Routes', description: 'Generate all CRUD routes', skill_id: 'api-route-generate', input_mapping: { type: 'routes' }, output_mapping: {}, retry: 1, timeout: 60000 },
+          { id: 'a4', order: 4, name: 'Middleware', description: 'Auth, validation, error handling', skill_id: 'api-route-generate', input_mapping: { type: 'middleware' }, output_mapping: {}, retry: 1, timeout: 30000 },
+          { id: 'a5', order: 5, name: 'Tests', description: 'Generate test suite', skill_id: 'test-generate', input_mapping: {}, output_mapping: {}, retry: 1, timeout: 60000 },
+        ],
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+    ];
+
+    for (const sop of builtins) {
+      if (!this.sops.has(sop.id)) {
+        this.sops.set(sop.id, sop);
+      }
+    }
+  }
+
+  async getSOP(id: string): Promise<SOP | null> {
+    if (this.sops.size === 0) await this.loadSOPs();
+    return this.sops.get(id) || null;
+  }
+
+  async listSOPs(): Promise<SOP[]> {
+    if (this.sops.size === 0) await this.loadSOPs();
+    return Array.from(this.sops.values());
+  }
+
+  async createSOP(sop: Omit<SOP, 'id' | 'created_at' | 'updated_at'>): Promise<SOP> {
+    const newSOP: SOP = {
+      ...sop,
+      id: `sop-${nanoid(8)}`,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+    this.sops.set(newSOP.id, newSOP);
+    return newSOP;
+  }
+
+  selectSOPForProject(projectType: string, stack: string[]): SOP | null {
+    for (const sop of this.sops.values()) {
+      if (sop.project_type === projectType) return sop;
+    }
+    // Default to web-app SOP
+    return this.sops.get('sop-web-app') || null;
+  }
+}
+
+export const sopExecutor = new SOPExecutor();
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\routes\auth.routes.ts
+// ============================================
+// AUTH ROUTES
+// ============================================
+
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { zValidator } from '@hono/zod-validator';
+import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
+import { nanoid } from 'nanoid';
+import { config } from '../config/index.js';
+import { getSupabase } from '../config/database.js';
+import { authMiddleware } from '../middleware/auth.middleware.js';
+import { logger } from '../middleware/logger.js';
+import type { ApiResponse, AuthTokens, User } from '../types/index.js';
+
+const authRoutes = new Hono();
+
+// ── Schemas ──
+const loginSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(6),
+});
+
+const registerSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(8),
+  full_name: z.string().min(2),
+});
+
+// ── Helper ──
+function generateTokens(user: { id: string; email: string; role: string }): AuthTokens {
+  const access_token = jwt.sign(
+    { userId: user.id, email: user.email, role: user.role },
+    config.jwt.secret,
+    { expiresIn: config.jwt.expiresIn }
+  );
+  const refresh_token = jwt.sign(
+    { userId: user.id, type: 'refresh' },
+    config.jwt.secret,
+    { expiresIn: config.jwt.refreshExpiresIn }
+  );
+  return { access_token, refresh_token, expires_in: 86400 };
+}
+
+// ── Routes ──
+
+// POST /auth/login
+authRoutes.post('/login', zValidator('json', loginSchema), async (c) => {
+  const { email, password } = c.req.valid('json');
+
+  try {
+    // Try Supabase auth
+    if (config.supabase.url) {
+      const supabase = getSupabase();
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (data.session && !error) {
+        const response: ApiResponse<AuthTokens> = {
+          success: true,
+          data: {
+            access_token: data.session.access_token,
+            refresh_token: data.session.refresh_token,
+            expires_in: data.session.expires_in || 3600,
+          },
+        };
+        return c.json(response);
+      }
+    }
+
+    // Fallback: generate JWT directly (dev mode)
+    logger.warn('Using fallback JWT auth (Supabase unavailable)');
+    const tokens = generateTokens({ id: nanoid(), email, role: 'developer' });
+    const response: ApiResponse<AuthTokens> = { success: true, data: tokens };
+    return c.json(response);
+
+  } catch (err) {
+    const response: ApiResponse = {
+      success: false,
+      error: { code: 'AUTH_FAILED', message: 'Invalid email or password' },
+    };
+    return c.json(response, 401);
+  }
+});
+
+// POST /auth/register
+authRoutes.post('/register', zValidator('json', registerSchema), async (c) => {
+  const { email, password, full_name } = c.req.valid('json');
+
+  try {
+    if (config.supabase.url) {
+      const supabase = getSupabase();
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name, role: 'developer' } },
+      });
+      if (error) throw error;
+
+      const tokens = data.session
+        ? {
+            access_token: data.session.access_token,
+            refresh_token: data.session.refresh_token,
+            expires_in: data.session.expires_in || 3600,
+          }
+        : generateTokens({ id: data.user?.id || nanoid(), email, role: 'developer' });
+
+      const response: ApiResponse<AuthTokens> = { success: true, data: tokens };
+      return c.json(response, 201);
+    }
+
+    // Fallback
+    const tokens = generateTokens({ id: nanoid(), email, role: 'developer' });
+    return c.json({ success: true, data: tokens } as ApiResponse<AuthTokens>, 201);
+
+  } catch (err) {
+    return c.json({
+      success: false,
+      error: { code: 'REGISTER_FAILED', message: (err as Error).message },
+    } as ApiResponse, 400);
+  }
+});
+
+// POST /auth/refresh
+authRoutes.post('/refresh', async (c) => {
+  const body = await c.req.json();
+  const refreshToken = body.refresh_token;
+  if (!refreshToken) {
+    return c.json({ success: false, error: { code: 'MISSING_TOKEN', message: 'refresh_token required' } }, 400);
+  }
+
+  try {
+    const decoded = jwt.verify(refreshToken, config.jwt.secret) as any;
+    const tokens = generateTokens({ id: decoded.userId, email: '', role: 'developer' });
+    return c.json({ success: true, data: tokens } as ApiResponse<AuthTokens>);
+  } catch {
+    return c.json({ success: false, error: { code: 'INVALID_TOKEN', message: 'Invalid refresh token' } }, 401);
+  }
+});
+
+// GET /auth/me
+authRoutes.get('/me', authMiddleware, async (c) => {
+  const user = c.get('user');
+  return c.json({ success: true, data: user } as ApiResponse<User>);
+});
+
+// POST /auth/logout
+authRoutes.post('/logout', authMiddleware, async (c) => {
+  try {
+    if (config.supabase.url) {
+      const supabase = getSupabase();
+      await supabase.auth.signOut();
+    }
+  } catch { /* ignore */ }
+  return c.json({ success: true, data: { message: 'Logged out' } } as ApiResponse);
+});
+
+export { authRoutes };
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\routes\projects.routes.ts
+// ============================================
+// PROJECTS ROUTES
+// ============================================
+
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { zValidator } from '@hono/zod-validator';
+import { authMiddleware } from '../middleware/auth.middleware.js';
+import { projectManager } from '../services/project-manager.js';
+import type { ApiResponse, Project } from '../types/index.js';
+
+const projectRoutes = new Hono();
+
+projectRoutes.use('*', authMiddleware);
+
+// Schemas
+const createProjectSchema = z.object({
+  name: z.string().min(1).max(100),
+  description: z.string().max(500).default(''),
+  stack: z.object({
+    framework: z.string(),
+    language: z.string().default('typescript'),
+    styling: z.string().default('tailwindcss'),
+    database: z.string().optional(),
+    auth: z.string().optional(),
+    deployment: z.string().optional(),
+  }),
+  config: z.object({
+    features: z.array(z.string()).default([]),
+    screens: z.array(z.object({
+      id: z.string(),
+      name: z.string(),
+      description: z.string().default(''),
+      route: z.string().default('/'),
+      layout: z.string().default('default'),
+      sections: z.array(z.any()).default([]),
+      guard: z.string().optional(),
+    })).default([]),
+    theme: z.object({
+      mode: z.enum(['dark', 'light', 'auto']).default('dark'),
+      primary_color: z.string().default('#6C5CE7'),
+      font_family: z.string().optional(),
+      radius: z.string().optional(),
+    }).default({ mode: 'dark', primary_color: '#6C5CE7' }),
+    sop_id: z.string().optional(),
+  }).default({ features: [], screens: [], theme: { mode: 'dark', primary_color: '#6C5CE7' } }),
+});
+
+const updateProjectSchema = createProjectSchema.partial();
+
+// GET /projects
+projectRoutes.get('/', async (c) => {
+  const userId = c.get('userId');
+  const page = parseInt(c.req.query('page') || '1');
+  const perPage = parseInt(c.req.query('per_page') || '20');
+  const status = c.req.query('status') as any;
+
+  const result = await projectManager.listProjects(userId, { page, perPage, status });
+
+  const response: ApiResponse<Project[]> = {
+    success: true,
+    data: result.projects,
+    meta: result.meta,
+  };
+  return c.json(response);
+});
+
+// GET /projects/:id
+projectRoutes.get('/:id', async (c) => {
+  const project = await projectManager.getProject(c.req.param('id'));
+  if (!project) {
+    return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Project not found' } }, 404);
+  }
+  return c.json({ success: true, data: project } as ApiResponse<Project>);
+});
+
+// POST /projects
+projectRoutes.post('/', zValidator('json', createProjectSchema), async (c) => {
+  const userId = c.get('userId');
+  const body = c.req.valid('json');
+
+  const project = await projectManager.createProject({
+    name: body.name,
+    description: body.description || '',
+    owner_id: userId,
+    stack: body.stack,
+    config: body.config,
+  });
+
+  return c.json({ success: true, data: project } as ApiResponse<Project>, 201);
+});
+
+// PATCH /projects/:id
+projectRoutes.patch('/:id', zValidator('json', updateProjectSchema), async (c) => {
+  const body = c.req.valid('json');
+  const project = await projectManager.updateProject(c.req.param('id'), body);
+
+  if (!project) {
+    return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Project not found' } }, 404);
+  }
+  return c.json({ success: true, data: project } as ApiResponse<Project>);
+});
+
+// DELETE /projects/:id
+projectRoutes.delete('/:id', async (c) => {
+  const deleted = await projectManager.deleteProject(c.req.param('id'));
+  if (!deleted) {
+    return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Project not found' } }, 404);
+  }
+  return c.json({ success: true, data: { message: 'Project deleted' } });
+});
+
+export { projectRoutes };
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\routes\forge.routes.ts
+// ============================================
+// FORGE ROUTES — Session management
+// ============================================
+
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { zValidator } from '@hono/zod-validator';
+import { authMiddleware } from '../middleware/auth.middleware.js';
+import { rateLimiter } from '../middleware/rate-limiter.js';
+import { forgeEngine } from '../services/forge-engine.js';
+import { projectManager } from '../services/project-manager.js';
+import { sopExecutor } from '../services/sop-executor.js';
+import { config } from '../config/index.js';
+import type { ApiResponse, ForgeSession } from '../types/index.js';
+
+const forgeRoutes = new Hono();
+
+forgeRoutes.use('*', authMiddleware);
+
+// POST /forge/start
+forgeRoutes.post(
+  '/start',
+  rateLimiter(config.rateLimit.forgeMax),
+  zValidator('json', z.object({
+    project_id: z.string(),
+    sop_id: z.string().optional(),
+  })),
+  async (c) => {
+    const userId = c.get('userId');
+    const { project_id, sop_id } = c.req.valid('json');
+
+    const project = await projectManager.getProject(project_id);
+    if (!project) {
+      return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Project not found' } }, 404);
+    }
+
+    // Get SOP
+    const sopIdToUse = sop_id || project.config.sop_id || 'sop-web-app';
+    const sop = await sopExecutor.getSOP(sopIdToUse);
+    if (!sop) {
+      return c.json({
+        success: false,
+        error: { code: 'SOP_NOT_FOUND', message: `SOP '${sopIdToUse}' not found` },
+      }, 404);
+    }
+
+    // Update project status
+    await projectManager.updateStatus(project_id, 'building');
+
+    // Start forge session
+    const session = await forgeEngine.startSession(project, sop, userId);
+
+    return c.json({
+      success: true,
+      data: session,
+    } as ApiResponse<ForgeSession>, 201);
+  }
+);
+
+// GET /forge/sessions
+forgeRoutes.get('/sessions', async (c) => {
+  const userId = c.get('userId');
+  const sessions = forgeEngine.getUserSessions(userId);
+  return c.json({ success: true, data: sessions } as ApiResponse<ForgeSession[]>);
+});
+
+// GET /forge/sessions/:id
+forgeRoutes.get('/sessions/:id', async (c) => {
+  const session = forgeEngine.getSession(c.req.param('id'));
+  if (!session) {
+    return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Session not found' } }, 404);
+  }
+  return c.json({ success: true, data: session } as ApiResponse<ForgeSession>);
+});
+
+// POST /forge/sessions/:id/pause
+forgeRoutes.post('/sessions/:id/pause', async (c) => {
+  const ok = forgeEngine.pauseSession(c.req.param('id'));
+  if (!ok) return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Session not found' } }, 404);
+  return c.json({ success: true, data: { message: 'Session paused' } });
+});
+
+// POST /forge/sessions/:id/resume
+forgeRoutes.post('/sessions/:id/resume', async (c) => {
+  const ok = forgeEngine.resumeSession(c.req.param('id'));
+  if (!ok) return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Session not found' } }, 404);
+  return c.json({ success: true, data: { message: 'Session resumed' } });
+});
+
+// POST /forge/sessions/:id/cancel
+forgeRoutes.post('/sessions/:id/cancel', async (c) => {
+  const ok = forgeEngine.cancelSession(c.req.param('id'));
+  if (!ok) return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Session not found' } }, 404);
+  return c.json({ success: true, data: { message: 'Session cancelled' } });
+});
+
+// GET /forge/sessions/:id/logs
+forgeRoutes.get('/sessions/:id/logs', async (c) => {
+  const session = forgeEngine.getSession(c.req.param('id'));
+  if (!session) {
+    return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Session not found' } }, 404);
+  }
+  return c.json({ success: true, data: session.logs });
+});
+
+export { forgeRoutes };
+
+// filepath: e:\Qodstaks\services\forge-backend\src\routes\skills.routes.ts
+// ============================================
+// SKILLS ROUTES
+// ============================================
+
+import { Hono } from 'hono';
+import { authMiddleware } from '../middleware/auth.middleware.js';
+import { skillResolver } from '../services/skill-resolver.js';
+import type { ApiResponse, Skill, SkillCategory } from '../types/index.js';
+
+const skillRoutes = new Hono();
+
+skillRoutes.use('*', authMiddleware);
+
+// GET /skills
+skillRoutes.get('/', async (c) => {
+  const category = c.req.query('category') as SkillCategory | undefined;
+  const search = c.req.query('search');
+
+  let skills: Skill[];
+  if (search) {
+    skills = await skillResolver.searchSkills(search);
+  } else {
+    skills = await skillResolver.listSkills(category);
+  }
+
+  return c.json({ success: true, data: skills, meta: { total: skills.length } } as ApiResponse<Skill[]>);
+});
+
+// GET /skills/:id
+skillRoutes.get('/:id', async (c) => {
+  const skill = await skillResolver.resolveSkill(c.req.param('id'));
+  if (!skill) {
+    return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Skill not found' } }, 404);
+  }
+  return c.json({ success: true, data: skill } as ApiResponse<Skill>);
+});
+
+export { skillRoutes };
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\routes\agents.routes.ts
+// ============================================
+// AGENTS ROUTES
+// ============================================
+
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { zValidator } from '@hono/zod-validator';
+import { nanoid } from 'nanoid';
+import { authMiddleware } from '../middleware/auth.middleware.js';
+import { aiOrchestrator } from '../services/ai-orchestrator.js';
+import type { ApiResponse, Agent } from '../types/index.js';
+
+const agentRoutes = new Hono();
+agentRoutes.use('*', authMiddleware);
+
+// In-memory store for agents
+const agents: Map<string, Agent> = new Map();
+
+// Initialize default agents
+const defaultAgents: Agent[] = [
+  {
+    id: 'agent-forge',
+    name: 'Forge Agent',
+    type: 'forge',
+    description: 'Main code generation agent',
+    config: {
+      model: 'claude-sonnet-4-20250514',
+      temperature: 0.3,
+      max_tokens: 8192,
+      system_prompt: 'You are Qodstaks Forge, an expert code generator. Generate clean, production-ready code.',
+      tools: ['project-init', 'component-generate', 'page-generate'],
+    },
+    status: 'idle',
+    skills: ['project-init', 'component-generate', 'page-generate', 'api-route-generate'],
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: 'agent-review',
+    name: 'Review Agent',
+    type: 'review',
+    description: 'Code review and quality check agent',
+    config: {
+      model: 'gpt-4o',
+      temperature: 0.1,
+      max_tokens: 4096,
+      system_prompt: 'You are a senior code reviewer. Analyze code for bugs, performance, security, and best practices.',
+      tools: [],
+    },
+    status: 'idle',
+    skills: ['test-generate'],
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: 'agent-test',
+    name: 'Test Agent',
+    type: 'test',
+    description: 'Test generation and execution agent',
+    config: {
+      model: 'claude-sonnet-4-20250514',
+      temperature: 0.2,
+      max_tokens: 4096,
+      system_prompt: 'You are an expert test engineer. Generate comprehensive test suites.',
+      tools: [],
+    },
+    status: 'idle',
+    skills: ['test-generate'],
+    created_at: new Date().toISOString(),
+  },
+];
+defaultAgents.forEach(a => agents.set(a.id, a));
+
+// GET /agents
+agentRoutes.get('/', async (c) => {
+  const all = Array.from(agents.values());
+  return c.json({ success: true, data: all } as ApiResponse<Agent[]>);
+});
+
+// GET /agents/:id
+agentRoutes.get('/:id', async (c) => {
+  const agent = agents.get(c.req.param('id'));
+  if (!agent) return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Agent not found' } }, 404);
+  return c.json({ success: true, data: agent } as ApiResponse<Agent>);
+});
+
+// POST /agents/:id/execute
+agentRoutes.post(
+  '/:id/execute',
+  zValidator('json', z.object({
+    prompt: z.string().min(1),
+    context: z.record(z.unknown()).optional(),
+  })),
+  async (c) => {
+    const agent = agents.get(c.req.param('id'));
+    if (!agent) return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Agent not found' } }, 404);
+
+    const { prompt, context } = c.req.valid('json');
+
+    agent.status = 'busy';
+
+    try {
+      const result = await aiOrchestrator.complete({
+        prompt: context ? `Context:\n${JSON.stringify(context, null, 2)}\n\nTask:\n${prompt}` : prompt,
+        systemPrompt: agent.config.system_prompt,
+        maxTokens: agent.config.max_tokens,
+        temperature: agent.config.temperature,
+      });
+
+      agent.status = 'idle';
+
+      return c.json({
+        success: true,
+        data: {
+          agent_id: agent.id,
+          response: result.content,
+          model: result.model,
+          provider: result.provider,
+          duration_ms: result.duration_ms,
+        },
+      });
+    } catch (err) {
+      agent.status = 'error';
+      return c.json({
+        success: false,
+        error: { code: 'AGENT_ERROR', message: (err as Error).message },
+      }, 500);
+    }
+  }
+);
+
+// GET /agents/providers
+agentRoutes.get('/meta/providers', async (c) => {
+  const providers = aiOrchestrator.getAvailableProviders();
+  return c.json({ success: true, data: providers });
+});
+
+export { agentRoutes };
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\routes\agents.routes.ts
+// ============================================
+// AGENTS ROUTES
+// ============================================
+
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { zValidator } from '@hono/zod-validator';
+import { nanoid } from 'nanoid';
+import { authMiddleware } from '../middleware/auth.middleware.js';
+import { aiOrchestrator } from '../services/ai-orchestrator.js';
+import type { ApiResponse, Agent } from '../types/index.js';
+
+const agentRoutes = new Hono();
+agentRoutes.use('*', authMiddleware);
+
+// In-memory store for agents
+const agents: Map<string, Agent> = new Map();
+
+// Initialize default agents
+const defaultAgents: Agent[] = [
+  {
+    id: 'agent-forge',
+    name: 'Forge Agent',
+    type: 'forge',
+    description: 'Main code generation agent',
+    config: {
+      model: 'claude-sonnet-4-20250514',
+      temperature: 0.3,
+      max_tokens: 8192,
+      system_prompt: 'You are Qodstaks Forge, an expert code generator. Generate clean, production-ready code.',
+      tools: ['project-init', 'component-generate', 'page-generate'],
+    },
+    status: 'idle',
+    skills: ['project-init', 'component-generate', 'page-generate', 'api-route-generate'],
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: 'agent-review',
+    name: 'Review Agent',
+    type: 'review',
+    description: 'Code review and quality check agent',
+    config: {
+      model: 'gpt-4o',
+      temperature: 0.1,
+      max_tokens: 4096,
+      system_prompt: 'You are a senior code reviewer. Analyze code for bugs, performance, security, and best practices.',
+      tools: [],
+    },
+    status: 'idle',
+    skills: ['test-generate'],
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: 'agent-test',
+    name: 'Test Agent',
+    type: 'test',
+    description: 'Test generation and execution agent',
+    config: {
+      model: 'claude-sonnet-4-20250514',
+      temperature: 0.2,
+      max_tokens: 4096,
+      system_prompt: 'You are an expert test engineer. Generate comprehensive test suites.',
+      tools: [],
+    },
+    status: 'idle',
+    skills: ['test-generate'],
+    created_at: new Date().toISOString(),
+  },
+];
+defaultAgents.forEach(a => agents.set(a.id, a));
+
+// GET /agents
+agentRoutes.get('/', async (c) => {
+  const all = Array.from(agents.values());
+  return c.json({ success: true, data: all } as ApiResponse<Agent[]>);
+});
+
+// GET /agents/:id
+agentRoutes.get('/:id', async (c) => {
+  const agent = agents.get(c.req.param('id'));
+  if (!agent) return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Agent not found' } }, 404);
+  return c.json({ success: true, data: agent } as ApiResponse<Agent>);
+});
+
+// POST /agents/:id/execute
+agentRoutes.post(
+  '/:id/execute',
+  zValidator('json', z.object({
+    prompt: z.string().min(1),
+    context: z.record(z.unknown()).optional(),
+  })),
+  async (c) => {
+    const agent = agents.get(c.req.param('id'));
+    if (!agent) return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'Agent not found' } }, 404);
+
+    const { prompt, context } = c.req.valid('json');
+
+    agent.status = 'busy';
+
+    try {
+      const result = await aiOrchestrator.complete({
+        prompt: context ? `Context:\n${JSON.stringify(context, null, 2)}\n\nTask:\n${prompt}` : prompt,
+        systemPrompt: agent.config.system_prompt,
+        maxTokens: agent.config.max_tokens,
+        temperature: agent.config.temperature,
+      });
+
+      agent.status = 'idle';
+
+      return c.json({
+        success: true,
+        data: {
+          agent_id: agent.id,
+          response: result.content,
+          model: result.model,
+          provider: result.provider,
+          duration_ms: result.duration_ms,
+        },
+      });
+    } catch (err) {
+      agent.status = 'error';
+      return c.json({
+        success: false,
+        error: { code: 'AGENT_ERROR', message: (err as Error).message },
+      }, 500);
+    }
+  }
+);
+
+// GET /agents/providers
+agentRoutes.get('/meta/providers', async (c) => {
+  const providers = aiOrchestrator.getAvailableProviders();
+  return c.json({ success: true, data: providers });
+});
+
+export { agentRoutes };
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\routes\sop.routes.ts
+// ============================================
+// SOP ROUTES
+// ============================================
+
+import { Hono } from 'hono';
+import { z } from 'zod';
+import { zValidator } from '@hono/zod-validator';
+import { authMiddleware } from '../middleware/auth.middleware.js';
+import { sopExecutor } from '../services/sop-executor.js';
+import type { ApiResponse, SOP } from '../types/index.js';
+
+const sopRoutes = new Hono();
+sopRoutes.use('*', authMiddleware);
+
+// GET /sops
+sopRoutes.get('/', async (c) => {
+  const sops = await sopExecutor.listSOPs();
+  return c.json({ success: true, data: sops, meta: { total: sops.length } } as ApiResponse<SOP[]>);
+});
+
+// GET /sops/:id
+sopRoutes.get('/:id', async (c) => {
+  const sop = await sopExecutor.getSOP(c.req.param('id'));
+  if (!sop) return c.json({ success: false, error: { code: 'NOT_FOUND', message: 'SOP not found' } }, 404);
+  return c.json({ success: true, data: sop } as ApiResponse<SOP>);
+});
+
+// POST /sops
+sopRoutes.post(
+  '/',
+  zValidator('json', z.object({
+    name: z.string(),
+    description: z.string(),
+    version: z.string().default('1.0.0'),
+    project_type: z.string(),
+    stack_requirements: z.array(z.string()).default([]),
+    steps: z.array(z.object({
+      id: z.string(),
+      order: z.number(),
+      name: z.string(),
+      description: z.string(),
+      skill_id: z.string(),
+      input_mapping: z.record(z.string()).default({}),
+      output_mapping: z.record(z.string()).default({}),
+      conditions: z.array(z.any()).optional(),
+      retry: z.number().default(1),
+      timeout: z.number().default(60000),
+      rollback_step_id: z.string().optional(),
+    })),
+  })),
+  async (c) => {
+    const body = c.req.valid('json');
+    const sop = await sopExecutor.createSOP(body);
+    return c.json({ success: true, data: sop } as ApiResponse<SOP>, 201);
+  }
+);
+
+// POST /sops/recommend
+sopRoutes.post(
+  '/recommend',
+  zValidator('json', z.object({
+    project_type: z.string(),
+    stack: z.array(z.string()).default([]),
+  })),
+  async (c) => {
+    const { project_type, stack } = c.req.valid('json');
+    const sop = sopExecutor.selectSOPForProject(project_type, stack);
+    if (!sop) return c.json({ success: false, error: { code: 'NO_SOP', message: 'No SOP found for this configuration' } }, 404);
+    return c.json({ success: true, data: sop } as ApiResponse<SOP>);
+  }
+);
+
+export { sopRoutes };
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\routes\index.ts
+// ============================================
+// ROUTE AGGREGATOR
+// ============================================
+
+import { Hono } from 'hono';
+import { authRoutes } from './auth.routes.js';
+import { projectRoutes } from './projects.routes.js';
+import { forgeRoutes } from './forge.routes.js';
+import { skillRoutes } from './skills.routes.js';
+import { agentRoutes } from './agents.routes.js';
+import { sopRoutes } from './sop.routes.js';
+
+export function registerRoutes(app: Hono): void {
+  // Health check
+  app.get('/health', (c) => c.json({
+    status: 'ok',
+    service: 'forge-backend',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+  }));
+
+  // API v1 routes
+  const v1 = new Hono();
+  v1.route('/auth', authRoutes);
+  v1.route('/projects', projectRoutes);
+  v1.route('/forge', forgeRoutes);
+  v1.route('/skills', skillRoutes);
+  v1.route('/agents', agentRoutes);
+  v1.route('/sops', sopRoutes);
+
+  app.route('/api/v1', v1);
+}
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\websocket\events.ts
+// ============================================
+// WEBSOCKET EVENT TYPES
+// ============================================
+
+export const WS_EVENTS = {
+  // Client → Server
+  FORGE_START: 'forge:start',
+  FORGE_CANCEL: 'forge:cancel',
+  FORGE_PAUSE: 'forge:pause',
+  FORGE_RESUME: 'forge:resume',
+  SUBSCRIBE_SESSION: 'session:subscribe',
+  UNSUBSCRIBE_SESSION: 'session:unsubscribe',
+  PING: 'ping',
+
+  // Server → Client
+  FORGE_STEP_START: 'forge:step:start',
+  FORGE_STEP_COMPLETE: 'forge:step:complete',
+  FORGE_STEP_ERROR: 'forge:step:error',
+  FORGE_LOG: 'forge:log',
+  FORGE_COMPLETE: 'forge:complete',
+  FORGE_FAILED: 'forge:failed',
+  AGENT_STATUS: 'agent:status',
+  AGENT_MESSAGE: 'agent:message',
+  PONG: 'pong',
+  ERROR: 'error',
+} as const;
+
+export type WSEventType = typeof WS_EVENTS[keyof typeof WS_EVENTS];
+
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\websocket\forge-stream.ts
+// ============================================
+// FORGE STREAM — WebSocket event bridge
+// ============================================
+
+import type { ForgeSession } from '../types/index.js';
+import { forgeEngine } from '../services/forge-engine.js';
+import { WS_EVENTS } from './events.js';
+import { logger } from '../middleware/logger.js';
+
+type WSClient = {
+  send: (data: string) => void;
+  readyState: number;
+};
+
+export class ForgeStream {
+  private subscriptions: Map<string, Set<WSClient>> = new Map();
+
+  subscribeToSession(sessionId: string, client: WSClient): void {
+    let clients = this.subscriptions.get(sessionId);
+    if (!clients) {
+      clients = new Set();
+      this.subscriptions.set(sessionId, clients);
+
+      // Register listener on forge engine
+      forgeEngine.on(sessionId, (session, event, data) => {
+        this.broadcast(sessionId, event, { session_id: sessionId, ...data });
+      });
+    }
+    clients.add(client);
+    logger.debug({ sessionId }, 'Client subscribed to forge session');
+  }
+
+  unsubscribeFromSession(sessionId: string, client: WSClient): void {
+    const clients = this.subscriptions.get(sessionId);
+    if (clients) {
+      clients.delete(client);
+      if (clients.size === 0) {
+        this.subscriptions.delete(sessionId);
+      }
+    }
+  }
+
+  unsubscribeAll(client: WSClient): void {
+    for (const [sessionId, clients] of this.subscriptions) {
+      clients.delete(client);
+      if (clients.size === 0) {
+        this.subscriptions.delete(sessionId);
+      }
+    }
+  }
+
+  private broadcast(sessionId: string, event: string, data: any): void {
+    const clients = this.subscriptions.get(sessionId);
+    if (!clients) return;
+
+    const message = JSON.stringify({
+      type: event,
+      payload: data,
+      timestamp: new Date().toISOString(),
+    });
+
+    for (const client of clients) {
+      if (client.readyState === 1) { // OPEN
+        try {
+          client.send(message);
+        } catch (err) {
+          logger.warn('Failed to send WS message, removing client');
+          clients.delete(client);
+        }
+      }
+    }
+  }
+}
+
+export const forgeStream = new ForgeStream();
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\websocket\ws-server.ts
+// ============================================
+// WEBSOCKET SERVER
+// ============================================
+
+import { WebSocketServer, WebSocket } from 'ws';
+import { config } from '../config/index.js';
+import { logger } from '../middleware/logger.js';
+import { forgeStream } from './forge-stream.js';
+import { forgeEngine } from '../services/forge-engine.js';
+import { WS_EVENTS } from './events.js';
+
+export function createWSServer(): WebSocketServer {
+  const wss = new WebSocketServer({ port: config.ws.port });
+
+  logger.info({ port: config.ws.port }, '🔌 WebSocket server started');
+
+  wss.on('connection', (ws: WebSocket) => {
+    logger.info('New WebSocket client connected');
+
+    // Heartbeat
+    let alive = true;
+    ws.on('pong', () => { alive = true; });
+
+    const heartbeat = setInterval(() => {
+      if (!alive) {
+        logger.warn('WebSocket client unresponsive, terminating');
+        forgeStream.unsubscribeAll(ws as any);
+        return ws.terminate();
+      }
+      alive = false;
+      ws.ping();
+    }, config.ws.heartbeatInterval);
+
+    // Handle messages
+    ws.on('message', (raw: Buffer) => {
+      try {
+        const message = JSON.parse(raw.toString());
+        handleMessage(ws, message);
+      } catch (err) {
+        ws.send(JSON.stringify({
+          type: WS_EVENTS.ERROR,
+          payload: { message: 'Invalid message format' },
+          timestamp: new Date().toISOString(),
+        }));
+      }
+    });
+
+    // Handle close
+    ws.on('close', () => {
+      clearInterval(heartbeat);
+      forgeStream.unsubscribeAll(ws as any);
+      logger.info('WebSocket client disconnected');
+    });
+
+    // Send welcome
+    ws.send(JSON.stringify({
+      type: 'connected',
+      payload: { message: 'Connected to Qodstaks Forge WebSocket', version: '1.0.0' },
+      timestamp: new Date().toISOString(),
+    }));
+  });
+
+  return wss;
+}
+
+function handleMessage(ws: WebSocket, message: any): void {
+  const { type, payload } = message;
+
+  switch (type) {
+    case WS_EVENTS.PING:
+      ws.send(JSON.stringify({ type: WS_EVENTS.PONG, payload: {}, timestamp: new Date().toISOString() }));
+      break;
+
+    case WS_EVENTS.SUBSCRIBE_SESSION:
+      if (payload?.session_id) {
+        forgeStream.subscribeToSession(payload.session_id, ws as any);
+        ws.send(JSON.stringify({
+          type: 'session:subscribed',
+          payload: { session_id: payload.session_id },
+          timestamp: new Date().toISOString(),
+        }));
+      }
+      break;
+
+    case WS_EVENTS.UNSUBSCRIBE_SESSION:
+      if (payload?.session_id) {
+        forgeStream.unsubscribeFromSession(payload.session_id, ws as any);
+      }
+      break;
+
+    case WS_EVENTS.FORGE_PAUSE:
+      if (payload?.session_id) {
+        forgeEngine.pauseSession(payload.session_id);
+      }
+      break;
+
+    case WS_EVENTS.FORGE_RESUME:
+      if (payload?.session_id) {
+        forgeEngine.resumeSession(payload.session_id);
+      }
+      break;
+
+    case WS_EVENTS.FORGE_CANCEL:
+      if (payload?.session_id) {
+        forgeEngine.cancelSession(payload.session_id);
+      }
+      break;
+
+    default:
+      logger.warn({ type }, 'Unknown WS message type');
+  }
+}
+
+
+// filepath: e:\Qodstaks\services\forge-backend\src\server.ts
+// ============================================
+// HONO SERVER FACTORY
+// ============================================
+
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { secureHeaders } from 'hono/secure-headers';
+import { registerRoutes } from './routes/index.js';
+import { loggerMiddleware } from './middleware/logger.js';
+import { errorHandler } from './middleware/error-handler.js';
+import { rateLimiter } from './middleware/rate-limiter.js';
+
+export function createApp(): Hono {
+  const app = new Hono();
+
+  // ── Global Middleware ──
+  app.use('*', cors({
+    origin: ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:5173'],
+    allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowHeaders: ['Content-Type', 'Authorization'],
+    credentials: true,
+  }));
+
+  app.use('*', secureHeaders());
+  app.use('*', loggerMiddleware);
+  app.use('*', rateLimiter());
+
+  // ── Routes ──
+  registerRoutes(app);
+
+  // ── Error Handler ──
+  app.onError(errorHandler);
+
+  // ── 404 ──
+  app.notFound((c) => {
+    return c.json({
+      success: false,
+      error: { code: 'NOT_FOUND', message: `Route ${c.req.method} ${c.req.path} not found` },
+    }, 404);
+  });
+
+  return app;
+}
+
+// filepath: e:\Qodstaks\services\forge-backend\src\index.ts
+// ============================================
+// QODSTAKS FORGE BACKEND — ENTRY POINT
+// ============================================
+
+import { serve } from '@hono/node-server';
+import { createApp } from './server.js';
+import { createWSServer } from './websocket/ws-server.js';
+import { config } from './config/index.js';
+import { logger } from './middleware/logger.js';
+import { skillResolver } from './services/skill-resolver.js';
+import { sopExecutor } from './services/sop-executor.js';
+
+async function main() {
+  logger.info('🚀 Starting Qodstaks Forge Backend...');
+
+  // Pre-load data
+  await Promise.all([
+    skillResolver.loadSkills(),
+    sopExecutor.loadSOPs(),
+  ]);
+
+  // Create HTTP server
+  const app = createApp();
+  serve({
+    fetch: app.fetch,
+    port: config.port,
+    hostname: config.host,
+  }, (info) => {
+    logger.info(`⚡ Forge Backend running at http://${info.address}:${info.port}`);
+    logger.info(`📡 API: http://localhost:${config.port}/api/v1`);
+    logger.info(`❤️  Health: http://localhost:${config.port}/health`);
+  });
+
+  // Create WebSocket server
+  createWSServer();
+
+  // Graceful shutdown
+  const shutdown = () => {
+    logger.info('Shutting down...');
+    process.exit(0);
+  };
+  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', shutdown);
+}
+
+main().catch((err) => {
+  logger.fatal({ err }, 'Failed to start Forge Backend');
+  process.exit(1);
+});
+
+
+// filepath: e:\Qodstaks\services\gateway\package.json
+{
+  "name": "@qodstaks/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup src/index.ts --format esm --dts",
+    "start": "node dist/index.js",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "@hono/node-server": "^1.13.0",
+    "pino": "^9.5.0",
+    "pino-pretty": "^11.3.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0"
+  }
+}
+
+// filepath: e:\Qodstaks\services\gateway\tsconfig.json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true,
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
+
+// filepath: e:\Qodstaks\services\gateway\src\types\index.ts
+export interface ProxyTarget {
+  name: string;
+  url: string;
+  healthPath: string;
+  timeout: number;
+}
+
+export interface APIKeyEntry {
+  key: string;
+  provider: string;
+  label: string;
+  active: boolean;
+  usage_count: number;
+  last_used?: string;
+  rate_limit: number;
+}
+
+export interface CircuitState {
+  failures: number;
+  lastFailure: number;
+  state: 'closed' | 'open' | 'half-open';
+}
+
+// filepath: e:\Qodstaks\services\gateway\src\config\index.ts
+import 'dotenv/config';
+
+export const config = {
+  port: parseInt(process.env.GATEWAY_PORT || '4100'),
+  host: process.env.GATEWAY_HOST || '0.0.0.0',
+
+  targets: {
+    forge: {
+      name: 'forge-backend',
+      url: process.env.FORGE_BACKEND_URL || 'http://localhost:4200',
+      healthPath: '/health',
+      timeout: 30000,
+    },
+    tiger: {
+      name: 'tiger-server',
+      url: process.env.TIGER_SERVER_URL || 'http://localhost:4300',
+      healthPath: '/health',
+      timeout: 15000,
+    },
+  },
+
+  rateLimit: {
+    windowMs: 60000,
+    max: 200,
+  },
+
+  circuitBreaker: {
+    threshold: 5,
+    resetTimeout: 30000,
+  },
+
+  log: {
+    level: process.env.LOG_LEVEL || 'info',
+    pretty: process.env.NODE_ENV !== 'production',
+  },
+} as const;
+
+
+// filepath: e:\Qodstaks\services\gateway\src\services\circuit-breaker.ts
+import { config } from '../config/index.js';
+import type { CircuitState } from '../types/index.js';
+
+const circuits: Map<string, CircuitState> = new Map();
+
+export function getCircuitState(service: string): CircuitState {
+  let state = circuits.get(service);
+  if (!state) {
+    state = { failures: 0, lastFailure: 0, state: 'closed' };
+    circuits.set(service, state);
+  }
+
+  // Check if should transition from open to half-open
+  if (state.state === 'open') {
+    const elapsed = Date.now() - state.lastFailure;
+    if (elapsed >= config.circuitBreaker.resetTimeout) {
+      state.state = 'half-open';
+    }
+  }
+
+  return state;
+}
+
+export function recordSuccess(service: string): void {
+  const state = getCircuitState(service);
+  state.failures = 0;
+  state.state = 'closed';
+}
+
+export function recordFailure(service: string): void {
+  const state = getCircuitState(service);
+  state.failures++;
+  state.lastFailure = Date.now();
+
+  if (state.failures >= config.circuitBreaker.threshold) {
+    state.state = 'open';
+  }
+}
+
+export function isCircuitOpen(service: string): boolean {
+  const state = getCircuitState(service);
+  return state.state === 'open';
+}
+
+
+
+// filepath: e:\Qodstaks\services\gateway\src\services\load-balancer.ts
+import type { ProxyTarget } from '../types/index.js';
+
+// Simple round-robin for future multi-instance support
+const counters: Map<string, number> = new Map();
+
+export function selectTarget(targets: ProxyTarget[]): ProxyTarget {
+  if (targets.length === 0) throw new Error('No targets available');
+  if (targets.length === 1) return targets[0];
+
+  const key = targets.map(t => t.name).join(',');
+  const current = counters.get(key) || 0;
+  const target = targets[current % targets.length];
+  counters.set(key, current + 1);
+  return target;
+}
+
+
+// filepath: e:\Qodstaks\services\gateway\src\middleware\request-logger.ts
+import pino from 'pino';
+import { config } from '../config/index.js';
+import type { Context, Next } from 'hono';
+
+export const logger = pino({
+  level: config.log.level,
+  transport: config.log.pretty
+    ? { target: 'pino-pretty', options: { colorize: true, translateTime: 'HH:MM:ss' } }
+    : undefined,
+});
+
+export async function requestLogger(c: Context, next: Next) {
+  const start = Date.now();
+  await next();
+  const duration = Date.now() - start;
+  const status = c.res.status;
+  logger.info({
+    method: c.req.method,
+    path: c.req.path,
+    status,
+    duration: `${duration}ms`,
+    target: c.req.header('x-proxy-target') || 'direct',
+  }, `${c.req.method} ${c.req.path} → ${status} (${duration}ms)`);
+}
+
+
+// filepath: e:\Qodstaks\services\gateway\src\routes\proxy.routes.ts
+import { Hono } from 'hono';
+import { config } from '../config/index.js';
+import { logger } from '../middleware/request-logger.js';
+import { isCircuitOpen, recordSuccess, recordFailure } from '../services/circuit-breaker.js';
+
+const proxyRoutes = new Hono();
+
+// Proxy to forge-backend
+proxyRoutes.all('/api/*', async (c) => {
+  const target = config.targets.forge;
+
+  if (isCircuitOpen(target.name)) {
+    return c.json({
+      success: false,
+      error: { code: 'SERVICE_UNAVAILABLE', message: `${target.name} is temporarily unavailable` },
+    }, 503);
+  }
+
+  try {
+    const url = `${target.url}${c.req.path}`;
+    const headers = new Headers();
+    
+    // Forward relevant headers
+    const authHeader = c.req.header('Authorization');
+    if (authHeader) headers.set('Authorization', authHeader);
+    headers.set('Content-Type', c.req.header('Content-Type') || 'application/json');
+    headers.set('X-Forwarded-For', c.req.header('x-forwarded-for') || 'unknown');
+    headers.set('X-Gateway', 'qodstaks-gateway');
+
+    const init: RequestInit = {
+      method: c.req.method,
+      headers,
+      signal: AbortSignal.timeout(target.timeout),
+    };
+
+    if (['POST', 'PUT', 'PATCH'].includes(c.req.method)) {
+      init.body = await c.req.text();
+    }
+
+    const response = await fetch(url, init);
+    recordSuccess(target.name);
+
+    const body = await response.text();
+    return new Response(body, {
+      status: response.status,
+      headers: {
+        'Content-Type': response.headers.get('Content-Type') || 'application/json',
+        'X-Proxy-Target': target.name,
+      },
+    });
+  } catch (err) {
+    recordFailure(target.name);
+    logger.error({ target: target.name, err: (err as Error).message }, 'Proxy request failed');
+
+    return c.json({
+      success: false,
+      error: { code: 'PROXY_ERROR', message: `Failed to reach ${target.name}` },
+    }, 502);
+  }
+});
+
+// Proxy to tiger-server
+proxyRoutes.all('/tiger/*', async (c) => {
+  const target = config.targets.tiger;
+
+  if (isCircuitOpen(target.name)) {
+    return c.json({ success: false, error: { code: 'SERVICE_UNAVAILABLE', message: 'Tiger server unavailable' } }, 503);
+  }
+
+  try {
+    const targetPath = c.req.path.replace('/tiger', '');
+    const url = `${target.url}${targetPath}`;
+    const headers = new Headers();
+    headers.set('Content-Type', c.req.header('Content-Type') || 'application/json');
+
+    const init: RequestInit = {
+      method: c.req.method,
+      headers,
+      signal: AbortSignal.timeout(target.timeout),
+    };
+
+    if (['POST', 'PUT', 'PATCH'].includes(c.req.method)) {
+      init.body = await c.req.text();
+    }
+
+    const response = await fetch(url, init);
+    recordSuccess(target.name);
+
+    const body = await response.text();
+    return new Response(body, {
+      status: response.status,
+      headers: { 'Content-Type': 'application/json', 'X-Proxy-Target': target.name },
+    });
+  } catch (err) {
+    recordFailure(target.name);
+    return c.json({ success: false, error: { code: 'PROXY_ERROR', message: 'Tiger server unreachable' } }, 502);
+  }
+});
+
+export { proxyRoutes };
+
+
+// filepath: e:\Qodstaks\services\gateway\src\routes\health.routes.ts
+import { Hono } from 'hono';
+import { config } from '../config/index.js';
+import { getCircuitState } from '../services/circuit-breaker.js';
+
+const healthRoutes = new Hono();
+
+healthRoutes.get('/health', async (c) => {
+  const services: Record<string, any> = {};
+
+  for (const [key, target] of Object.entries(config.targets)) {
+    const circuit = getCircuitState(target.name);
+    let status = 'unknown';
+
+    try {
+      const res = await fetch(`${target.url}${target.healthPath}`, {
+        signal: AbortSignal.timeout(5000),
+      });
+      status = res.ok ? 'healthy' : 'degraded';
+    } catch {
+      status = 'unhealthy';
+    }
+
+    services[key] = {
+      name: target.name,
+      url: target.url,
+      status,
+      circuit: circuit.state,
+      failures: circuit.failures,
+    };
+  }
+
+  const overallHealthy = Object.values(services).every((s: any) => s.status === 'healthy');
+
+  return c.json({
+    status: overallHealthy ? 'ok' : 'degraded',
+    service: 'gateway',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    services,
+  });
+});
+
+
+// filepath: e:\Qodstaks\services\gateway\src\index.ts
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { serve } from '@hono/node-server';
+import { config } from './config/index.js';
+import { requestLogger, logger } from './middleware/request-logger.js';
+import { proxyRoutes } from './routes/proxy.routes.js';
+import { healthRoutes } from './routes/health.routes.js';
+
+const app = new Hono();
+
+// Global middleware
+app.use('*', cors({ origin: '*', allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'] }));
+app.use('*', requestLogger);
+
+// Routes
+app.route('/', healthRoutes);
+app.route('/', proxyRoutes);
+
+// 404
+app.notFound((c) => c.json({
+  success: false,
+  error: { code: 'NOT_FOUND', message: `${c.req.method} ${c.req.path} not found` },
+}, 404));
+
+// Start
+serve({ fetch: app.fetch, port: config.port, hostname: config.host }, (info) => {
+  logger.info(`🌐 Gateway running at http://${info.address}:${info.port}`);
+});
+
+// filepath: e:\Qodstaks\services\tiger-server\package.json
+{
+  "name": "@qodstaks/tiger-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup src/index.ts --format esm --dts",
+    "start": "node dist/index.js",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "@hono/node-server": "^1.13.0",
+    "ws": "^8.18.0",
+    "nanoid": "^5.0.0",
+    "pino": "^9.5.0",
+    "pino-pretty": "^11.3.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.0"
+  }
+}
+
+
+
+// filepath: e:\Qodstaks\services\tiger-server\tsconfig.json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true,
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
+
+
+// filepath: e:\Qodstaks\services\tiger-server\src\types\index.ts
+export interface Mission {
+  id: string;
+  name: string;
+  description: string;
+  status: MissionStatus;
+  priority: 'critical' | 'high' | 'medium' | 'low';
+  tasks: Task[];
+  created_at: string;
+  updated_at: string;
+  completed_at?: string;
+}
+
+export type MissionStatus = 'pending' | 'in_progress' | 'completed' | 'failed' | 'cancelled';
+
+export interface Task {
+  id: string;
+  mission_id: string;
+  name: string;
+  description: string;
+  type: TaskType;
+  status: 'pending' | 'running' | 'completed' | 'failed' | 'skipped';
+  agent_id?: string;
+  input?: Record<string, unknown>;
+  output?: Record<string, unknown>;
+  error?: string;
+  depends_on: string[];
+  created_at: string;
+  started_at?: string;
+  completed_at?: string;
+}
+
+export type TaskType = 'code_gen' | 'review' | 'test' | 'deploy' | 'analyze' | 'custom';
+
+export interface Instruction {
+  id: string;
+  type: 'mission' | 'task' | 'query' | 'control';
+  payload: Record<string, unknown>;
+  source: string;
+  timestamp: string;
+}
+
+// filepath: e:\Qodstaks\services\tiger-server\src\config\index.ts
+import 'dotenv/config';
+
+export const config = {
+  port: parseInt(process.env.TIGER_PORT || '4300'),
+  host: process.env.TIGER_HOST || '0.0.0.0',
+  wsPort: parseInt(process.env.TIGER_WS_PORT || '4301'),
+
+  forgeBackendUrl: process.env.FORGE_BACKEND_URL || 'http://localhost:4200',
+
+  maxConcurrentTasks: parseInt(process.env.MAX_CONCURRENT_TASKS || '5'),
+  taskTimeout: parseInt(process.env.TASK_TIMEOUT || '120000'),
+
+  log: {
+    level: process.env.LOG_LEVEL || 'info',
+    pretty: process.env.NODE_ENV !== 'production',
+  },
+} as const;
+
+// filepath: e:\Qodstaks\services\tiger-server\src\services\mission-queue.ts
+import { nanoid } from 'nanoid';
+import type { Mission, Task, MissionStatus } from '../types/index.js';
+
+export class MissionQueue {
+  private missions: Map<string, Mission> = new Map();
+
+  createMission(data: { name: string; description: string; priority: Mission['priority']; tasks: Omit<Task, 'id' | 'mission_id' | 'created_at'>[] }): Mission {
+    const missionId = `mission-${nanoid(8)}`;
+    const now = new Date().toISOString();
+
+    const tasks: Task[] = data.tasks.map((t, i) => ({
+      ...t,
+      id: `task-${nanoid(8)}`,
+      mission_id: missionId,
+      created_at: now,
+    }));
+
+    const mission: Mission = {
+      id: missionId,
+      name: data.name,
+      description: data.description,
+      status: 'pending',
+      priority: data.priority,
+      tasks,
+      created_at: now,
+      updated_at: now,
+    };
+
+    this.missions.set(missionId, mission);
+    return mission;
+  }
+
+  getMission(id: string): Mission | undefined {
+    return this.missions.get(id);
+  }
+
+  listMissions(status?: MissionStatus): Mission[] {
+    const all = Array.from(this.missions.values());
+    if (status) return all.filter(m => m.status === status);
+    return all.sort((a, b) => {
+      const pri…
+
+

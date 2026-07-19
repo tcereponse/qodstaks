@@ -1,0 +1,78 @@
+{
+    "agents": {
+        "defaults": {
+            "model": {
+                "primary": "google/gemini-2.0-flash-exp"
+            }
+        },
+        "multiLLM": {
+            "enabled": true,
+            "autoRouting": true,
+            "models": {
+                "architecture": {
+                    "primary": "deepseek/deepseek-chat",
+                    "fallback": "google/gemini-2.0-flash-thinking-exp"
+                },
+                "code": {
+                    "primary": "deepseek/deepseek-chat",
+                    "fallback": "google/gemini-2.0-flash-exp"
+                },
+                "frontend": {
+                    "primary": "deepseek/deepseek-chat",
+                    "fallback": "openai/gpt-4o"
+                },
+                "general": {
+                    "primary": "deepseek/deepseek-chat",
+                    "fallback": "google/gemini-2.0-flash-exp"
+                }
+            },
+            "keywords": {
+                "architecture": [
+                    "architecture",
+                    "design",
+                    "planning"
+                ],
+                "code": [
+                    "code",
+                    "function",
+                    "debug"
+                ],
+                "frontend": [
+                    "ui",
+                    "interface",
+                    "css"
+                ]
+            }
+        }
+    },
+    "skills": {
+        "entries": {
+            "validate_project": {
+                "enabled": true
+            },
+            "deploy_project": {
+                "enabled": true
+            }
+        }
+    },
+    "mcpServers": {
+        "mock-server": {
+            "command": "node",
+            "args": [
+                "services/forge-backend/src/mock-mcp-server.js"
+            ]
+        },
+        "web-extractor": {
+            "command": "node",
+            "args": [
+                "services/forge-backend/src/web-extractor-server.js"
+            ]
+        },
+        "project-analysis": {
+            "command": "node",
+            "args": [
+                "services/forge-backend/src/project-analysis-server.js"
+            ]
+        }
+    }
+}

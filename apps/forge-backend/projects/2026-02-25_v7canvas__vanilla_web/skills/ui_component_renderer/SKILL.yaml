@@ -1,0 +1,77 @@
+name: ui_component_renderer
+description: Renders Canvas components with pixel-perfect fidelity using NextUI components and glassmorphism effects
+version: "1.0.0"
+last_tested: "2026-02-25"
+compatibility: ["React 18+", "NextUI 2.x", "framer-motion 10.x", "lucide-react 0.3.x"]
+inputs:
+  - name: component_config
+    type: object
+    description: Component configuration from CanvasParser
+    required: true
+  - name: style_mapping
+    type: object
+    description: Style mapping from StyleMapper
+    required: true
+  - name: interaction_handlers
+    type: object
+    description: Interaction handlers from InteractionBinder
+    required: false
+outputs:
+  - name: rendered_component
+    type: ReactElement
+    description: Fully rendered React component with styles and interactions
+  - name: component_ref
+    type: RefObject
+    description: React ref for component instance
+  - name: animation_controls
+    type: object
+    description: Framer-motion animation controls
+behavior:
+  - step: Determine component type
+    action: Route to appropriate component renderer based on component_config.type
+    file: src/components/CanvasRenderer.js
+  - step: Apply style mappings
+    action: Merge Canvas styles with NextUI component props
+    file: src/components/CanvasRenderer.js
+  - step: Apply glassmorphism effects
+    action: Add backdrop-filter and background properties for glass effect
+    file: src/components/GlassCard.js
+  - step: Bind interaction handlers
+    action: Attach onClick, onMouseEnter handlers from interaction_handlers
+    file: src/components/CanvasButton.js
+  - step: Add animations
+    action: Apply framer-motion animations for mount/unmount
+    file: src/components/CanvasRenderer.js
+  - type: mcp_tool_call
+    tool: mcp__browser__screenshot
+    params:
+      selector: "[data-component-id='{{component_config.id}}']"
+      filename: "component-render-{{timestamp}}.png"
+test_scenarios:
+  - scenario: Render Button component
+    input:
+      component_config: {"type": "Button", "props": {"children": "Submit"}, "styles": {"backgroundColor": "#0070f3"}}
+      style_mapping: {"backgroundColor": "#0070f3", "color": "white"}
+    expected_output: NextUI Button with correct styles
+  - scenario: Render Card with glassmorphism
+    input:
+      component_config: {"type": "Card", "styles": {"backdropFilter": "blur(10px)", "background": "rgba(255,255,255,0.1)"}}
+      style_mapping: {"backdropFilter": "blur(10px)", "background": "rgba(255,255,255,0.1)"}
+    expected_output: GlassCard component with blur effect
+  - scenario: Render component with onClick interaction
+    input:
+      component_config: {"type": "Button", "interactions": [{"trigger": "onClick"}]}
+      interaction_handlers: {"onClick": () => console.log("clicked")}
+    expected_output: Button with onClick handler attached
+error_handling:
+  unknown_component_type:
+    recovery_action: Render fallback div with warning styles
+  style_application_error:
+    recovery_action: Apply default styles, log warning
+  interaction_binding_error:
+    recovery_action: Render component without interactions, notify in console
+safety_guidelines:
+  - Validate all style properties to prevent CSS injection
+  - Use React.memo for performance optimization on static components
+  - Implement error boundaries around component rendering
+  - Limit animation complexity to prevent performance issues

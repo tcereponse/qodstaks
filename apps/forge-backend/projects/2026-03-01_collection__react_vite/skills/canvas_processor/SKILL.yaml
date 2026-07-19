@@ -1,0 +1,47 @@
+name: canvas_processor
+description: Parses Canvas JSON specifications, validates structure, and maps interaction bindings to executable business logic. Serves as the bridge between design definitions and functional application behavior.
+version: "1.0.0"
+last_tested: "2026-03-01"
+compatibility: ["react", "react-native", "@standard-nuclear/core"]
+inputs:
+  - name: canvas_json
+    type: string
+    description: Raw Canvas JSON specification string
+    required: true
+  - name: context_store
+    type: object
+    description: Current application state/context for binding resolution
+    required: false
+outputs:
+  - name: render_tree
+    type: object
+    description: Processed component tree ready for UI rendering
+  - name: interaction_map
+    type: object
+    description: Map of component IDs to their resolved interaction handlers
+behavior:
+  - step: Validate input JSON structure against Canvas schema
+    action: Validate the provided canvas_json string for basic JSON integrity and required top-level fields (version, components, interactions).
+    file: src/Level3_Substation/CanvasProcessor.ts
+  - step: Parse and normalize component definitions
+    action: Traverse the component tree, resolving inheritance, merging styles, and assigning unique internal IDs.
+    file: src/Level3_Substation/CanvasProcessor.ts
+  - step: Resolve interaction bindings
+    action: For each interaction defined in the Canvas spec, map triggers (onClick, onSubmit) to concrete actions (navigate, updateStore). Uses the InteractionMapper.
+    file: src/Level3_Substation/InteractionMapper.ts
+  - type: mcp_tool_call
+    tool: mcp__validation_server__validate_schema
+    params:
+      schema_path: "/schemas/canvas_spec_v2.json"
+      data_path: "./temp/canvas_input.json"
+  - step: Generate final render tree and interaction map
+    action: Compile the normalized components and resolved interactions into the final structures consumed by the UI renderer.
+    file: src/Level3_Substation/CanvasProcessor.ts
+test_scenarios:
+  - happy_path: Valid Canvas JSON with all interaction types produces a complete render tree and interaction map.
+  - edge_case: Canvas JSON with circular component references is detected and an error is thrown.
+  - error_case: Malformed JSON input results in a descriptive validation error.
+error_handling:
+  SchemaValidationError: Log error, return a user-friendly error message, and provide a link to schema documentation.
+  BindingResolutionError: Fall back to a default no-op handler for the specific component, log warning, and allow rendering to proceed.
+safety_guidelines: Ensure all resolved interaction handlers are sanitized to prevent code injection. Do not execute arbitrary code from the Canvas JSON.

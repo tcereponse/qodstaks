@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      target: development
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./app:/app/app
+      - ./components:/app/components
+      - ./lib:/app/lib
+      - ./convex:/app/convex
+      - ./next.config.js:/app/next.config.js
+      - ./package.json:/app/package.json
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./tailwind.config.ts:/app/tailwind.config.ts
+      - ./postcss.config.js:/app/postcss.config.js
+    environment:
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+      - NEXT_TELEMETRY_DISABLED=1
+    command: npm run dev
+    ports:
+      - "3000:3000"
+      - "24678:24678"  # For Vite HMR
+    stdin_open: true
+    tty: true
+
+  db:
+    environment:
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    volumes:
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d
+
+  cache:
+    command: redis-server --appendonly yes
+
+volumes:
+  postgres_data:
+  redis_data:
+  app_node_modules:
+
+networks:
+  saas-convex-network:
+    driver: bridge

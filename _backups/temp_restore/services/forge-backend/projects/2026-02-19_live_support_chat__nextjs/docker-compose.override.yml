@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      target: development
+    environment:
+      - NODE_ENV=development
+      - NEXT_TELEMETRY_DISABLED=1
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./next.config.js:/app/next.config.js
+      - ./package.json:/app/package.json
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./tailwind.config.js:/app/tailwind.config.js
+      - ./postcss.config.js:/app/postcss.config.js
+      - ./convex:/app/convex
+      - ./lib:/app/lib
+      - ./components:/app/components
+      - ./hooks:/app/hooks
+      - ./types:/app/types
+      - ./app:/app/app
+    command: npm run dev
+    ports:
+      - "3000:3000"
+      - "24678:24678"  # For Vite HMR
+    env_file:
+      - .env.local
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+        - action: rebuild
+          path: ./package.json
+
+  db:
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_MULTIPLE_DATABASES=live_support_chat,test_db
+
+  cache:
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
+  redis_data:

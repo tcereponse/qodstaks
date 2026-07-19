@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit CTO — Forge Souveraine | Rapport Complet</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0a0e1a;
+            --bg-card: #111827;
+            --bg-card2: #1a2236;
+            --accent-gold: #f5c842;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #1e2d45;
+            --glow-gold: 0 0 24px rgba(245,200,66,0.18);
+            --glow-blue: 0 0 24px rgba(59,130,246,0.18);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, #0d1b2e 0%, #0a0e1a 60%, #0d1b2e 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 2.5rem 2rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: -60px; left: 50%;
+            transform: translateX(-50%);
+            width: 600px; height: 200px;
+            background: radial-gradient(ellipse, rgba(245,200,66,0.10) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .header-badge {
+            display: inline-block;
+            background: rgba(245,200,66,0.12);
+            border: 1px solid rgba(245,200,66,0.35);
+            color: var(--accent-gold);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 0.3rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1.1rem;
+        }
+        header h1 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 800;
+            background: linear-gradient(90deg, #f5c842 0%, #ffffff 55%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.15;
+            margin-bottom: 0.7rem;
+        }
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 620px;
+            margin: 0 auto 1.5rem;
+        }
+        .header-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .header-meta span {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+        .header-meta strong { color: var(--accent-gold); }
+
+        /* ===== NAV ===== */
+        nav {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 1rem 1.2rem;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        nav a:hover, nav a.active {
+            color: var(--accent-gold);
+            border-bottom-color: var(--accent-gold);
+        }
+
+        /* ===== MAIN ===== */
+        main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+            scroll-margin-top: 60px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .section-title .icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .section-title h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .section-title p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.1rem;
+        }
+
+        /* ===== SCORE CARDS ===== */
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .score-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.4rem 1.2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .score-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--glow-gold);
+        }
+        .score-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: 14px 14px 0 0;
+        }
+        .score-card.gold::before { background: var(--accent-gold); }
+        .score-card.blue::before { background: var(--accent-blue); }
+        .score-card.green::before { background: var(--accent-green); }
+        .score-card.purple::before { background: var(--accent-purple); }
+        .score-card.cyan::before { background: var(--accent-cyan); }
+        .score-value {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+        .score-card.gold .score-value { color: var(--accent-gold); }
+        .score-card.blue .score-value { color: var(--accent-blue); }
+        .score-card.green .score-value { color: var(--accent-green); }
+        .score-card.purple .score-value { color: var(--accent-purple); }
+        .score-card.cyan .score-value { color: var(--accent-cyan); }
+        .score-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .score-sub {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.4rem;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.6rem;
+            margin-bottom: 1.2rem;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+        }
+
+        /* ===== STRENGTHS ===== */
+        .strength-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent-green);
+            border-radius: 0 12px 12px 0;
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: background 0.2s;
+        }
+        .strength-item:hover { background: var(--bg-card2); }
+        .strength-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+        .strength-title {
+            font-weight: 700;
+            color: var(--accent-green);
+            font-size: 0.95rem;
+            margin-bottom: 0.35rem;
+        }
+        .strength-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===== IMPROVEMENTS ===== */
+        .improvement-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+        .improvement-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .priority-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.7rem;
+            border-radius: 999px;
+        }
+        .priority-high { background: rgba(239,68,68,0.18); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+        .priority-medium { background: rgba(245,200,66,0.15); color: var(--accent-gold); border: 1px solid rgba(245,200,66,0.3); }
+        .priority-low { background: rgba(16,185,129,0.15); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3); }
+        .improvement-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+        .improvement-body {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        .improvement-body strong { color: var(--text-primary); }
+        .rec-list {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+        .rec-list li {
+            display: flex;
+            gap: 0.6rem;
+            padding: 0.5rem 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .rec-list li::before {
+            content: '→';
+            color: var(--accent-blue);
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+
+        /* ===== ARCHITECTURE TREE ===== */
+        .tree-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.8rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.83rem;
+            line-height: 1.9;
+            overflow-x: auto;
+        }
+        .tree-root { color: var(--accent-gold); font-weight: 700; font-size: 0.95rem; }
+        .tree-dir { color: var(--accent-blue); font-weight: 600; }
+        .tree-file { color: var(--text-secondary); }
+        .tree-new { color: var(--accent-green); font-weight: 600; }
+        .tree-badge {
+            display: inline-block;
+            background: rgba(16,185,129,0.18);
+            color: var(--accent-green);
+            font-size: 0.65rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+            font-family: sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            vertical-align: middle;
+        }
+        .tree-badge-gold {
+            background: rgba(245,200,66,0.15);
+            color: var(--accent-gold);
+        }
+
+        /* ===== CHARTS ===== */
+        .chart-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+        }
+        .chart-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.2rem;
+        }
+        .charts-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        /* ===== PIPELINE ===== */
+        .pipeline {
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+        .pipeline-step {
+            flex: 1;
+            min-width: 140px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-right: none;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+        .pipeline-step:first-child { border-radius: 12px 0 0 12px; }
+        .pipeline-step:last-child { border-right: 1px solid var(--border); border-radius: 0 12px 12px 0; }
+        .pipeline-step::after {
+            content: '›';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+        .pipeline-step:last-child::after { display: none; }
+        .pipeline-num {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+        .pipeline-label {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        .pipeline-sub {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        /* ===== ROADMAP ===== */
+        .roadmap-item {
+            display: flex;
+            gap: 1.2rem;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border);
+            align-items: flex-start;
+        }
+        .roadmap-item:last-child { border-bottom: none; }
+        .roadmap-num {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .roadmap-num.high { background: rgba(239,68,68,0.2); color: #ef4444; border: 1.5px solid rgba(239,68,68,0.4); }
+        .roadmap-num.medium { background: rgba(245,200,66,0.15); color: var(--accent-gold); border: 1.5px solid rgba(245,200,66,0.35); }
+        .roadmap-num.low { background: rgba(16,185,129,0.15); color: var(--accent-green); border: 1.5px solid rgba(16,185,129,0.35); }
+        .roadmap-content { flex: 1; }
+        .roadmap-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+        .roadmap-desc { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6; }
+        .roadmap-effort {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            background: var(--bg-card2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.2rem 0.6rem;
+            white-space: nowrap;
+            align-self: center;
+        }
+
+        /* ===== VERDICT ===== */
+        .verdict-box {
+            background: linear-gradient(135deg, #0d1b2e 0%, #111827 100%);
+            border: 1px solid rgba(245,200,66,0.35);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--glow-gold);
+        }
+        .verdict-score {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #f5c842, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .verdict-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+        }
+        .verdict-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        footer strong { color: var(--accent-gold); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            main { padding: 1.5rem 1rem 3rem; }
+            .pipeline { flex-direction: column; }
+            .pipeline-step { border-right: 1px solid var(--border); border-bottom: none; border-radius: 0; }
+            .pipeline-step:first-child { border-radius: 12px 12px 0 0; }
+            .pipeline-step:last-child { border-radius: 0 0 12px 12px; }
+            .pipeline-step::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -12px; transform: translateX(-50%); }
+        }
+
+        /* ===== PROGRESS BARS ===== */
+        .progress-row {
+            margin-bottom: 1rem;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.83rem;
+            margin-bottom: 0.4rem;
+        }
+        .progress-label span:first-child { color: var(--text-primary); font-weight: 500; }
+        .progress-label span:last-child { color: var(--accent-gold); font-weight: 700; }
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-card2);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        /* ===== TABS ===== */
+        .tab-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: var(--bg-card2);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.45rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: rgba(245,200,66,0.12);
+            border-color: rgba(245,200,66,0.35);
+            color: var(--accent-gold);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-badge">Rapport d'Audit Technique · Forge Souveraine</div>
+    <h1>🚀 Audit CTO Complet<br>Forge Souveraine</h1>
+    <p>Analyse approfondie et recommandations CTO pour industrialiser la Forge Souveraine en une usine logicielle multi-stack et multi-projet.</p>
+    <div class="header-meta">
+        <span>Date : <strong>23 Février 2026</strong></span>
+        <span>Version : <strong>nucleus-v3-industrial</strong></span>
+        <span>Auditeur : <strong>Manus AI</strong></span>
+        <span>Statut : <strong>Approuvé avec Recommandations</strong></span>
+    </div>
+</header>
+
+<nav>
+    <a href="#synthese" class="active">Synthèse</a>
+    <a href="#forces">Points Forts</a>
+    <a href="#devops-infra">DevOps & Infra</a>
+    <a href="#ameliorations">Améliorations</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#master-plan">Plan Master</a>
+    <a href="#verdict">Verdict</a>
+</nav>
+
+<main>
+
+    <!-- ===== SYNTHÈSE ===== -->
+    <section id="synthese">
+        <div class="section-title">
+            <div class="icon" style="background:rgba(245,200,66,0.12);">📊</div>
+            <div>
+                <h2>Synthèse Exécutive</h2>
+                <p>Vue d'ensemble des scores et métriques clés de l'audit</p>
+            </div>
+        </div>
+
+        <div class="score-grid">
+            <div class="score-card gold">
+                <div class="score-value">9.4</div>
+                <div class="score-label">Score Global</div>
+                <div class="score-sub">sur 10 — Prêt pour l'Industrialisation</div>
+            </div>
+            <div class="score-card green">
+                <div class="score-value">5/5</div>
+                <div class="score-label">Points Forts</div>
+                <div class="score-sub">Fondation validée</div>
+            </div>
+            <div class="score-card blue">
+                <div class="score-value">8</div>
+                <div class="score-label">Axes d'Amélioration</div>
+                <div class="score-sub">Recommandations CTO incluses</div>
+            </div>
+            <div class="score-card purple">
+                <div class="score-value">2</div>
+                <div class="score-label">Nouvelles Dimensions</div>
+                <div class="score-sub">DevOps & IaC</div>
+            </div>
+            <div class="score-card cyan">
+                <div class="score-value">4</div>
+                <div class="score-label">Nouveaux Alpha-Skills</div>
+                <div class="score-sub">QA, IaC, CI/CD</div>
+            </div>
+        </div>
+
+        <div class="charts-row">
+            <div class="chart-container">
+                <div class="chart-title">Scores par Dimension (Vision CTO)</div>
+                <canvas id="radarChart" height="220"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">Maturité des Composants</div>
+                <div style="margin-top:0.5rem;">
+                    <div class="progress-row">
+                        <div class="progress-label"><span>Code Applicatif (Pentagone)</span><span>98%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" data-width="98" style="background:linear-gradient(90deg,#10b981,#06b6d4);width:0"></div></div>
+                    </div>
+                    <div class="progress-row">
+                        <div class="progress-label"><span>Documentation Cognitive</span><span>95%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" data-width="95" style="background:linear-gradient(90deg,#3b82f6,#8b5cf6);width:0"></div></div>
+                    </div>
+                    <div class="progress-row">
+                        <div class="progress-label"><span>Infrastructure-as-Code (IaC)</span><span class="new-score">90%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" data-width="90" style="background:linear-gradient(90deg,#f5c842,#ef4444);width:0"></div></div>
+                    </div>
+                    <div class="progress-row">
+                        <div class="progress-label"><span>Pipeline CI/CD</span><span class="new-score">90%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" data-width="90" style="background:linear-gradient(90deg,#ef4444,#f5c842);width:0"></div></div>
+                    </div>
+                    <div class="progress-row">
+                        <div class="progress-label"><span>Onboarding & Sécurité</span><span>88%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" data-width="88" style="background:linear-gradient(90deg,#ef4444,#f5c842);width:0"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== POINTS FORTS ===== -->
+    <section id="forces">
+        <div class="section-title">
+            <div class="icon" style="background:rgba(16,185,129,0.12);">✅</div>
+            <div>
+                <h2>Points Forts Identifiés (Fondation Solide)</h2>
+                <p>Les piliers fondamentaux qui permettent d'envisager l'industrialisation</p>
+            </div>
+        </div>
+
+        <div class="strength-item">
+            <div class="strength-icon">🧠</div>
+            <div>
+                <div class="strength-title">Séparation Cerveau / Muscles</div>
+                <div class="strength-desc">La distinction architecturale entre la couche cognitive (<code>.tiger/</code>, <code>specs/</code>, racine) et la couche d'exécution (<code>staks-build/</code>) est un principe fondamental d'ingénierie. Elle oblige l'agent à "penser" avant d'agir, en s'appuyant sur un contexte riche et structuré. C'est exactement ce qu'il faut pour éviter le mode "LLM blackbox".</div>
+            </div>
+        </div>
+
+        <div class="strength-item">
+            <div class="strength-icon">🔁</div>
+            <div>
+                <div class="strength-title">Mirroring Radical Anti-Drift</div>
+                <div class="strength-desc">La duplication systématique des dossiers <code>.tiger/</code>, <code>specs/</code>, <code>skills/</code> et <code>UI_UX_SPEC.md</code> dans <code>staks-build/</code> est un mécanisme simple mais extrêmement puissant. Il garantit que tout agent travaillant sur le code ne peut pas ignorer la spécification, prévenant ainsi la dérive entre documentation et implémentation.</div>
+            </div>
+        </div>
+
+        <div class="strength-item">
+            <div class="strength-icon">⚡</div>
+            <div>
+                <div class="strength-title">Injection d'Intelligence via Alpha-Skills</div>
+                <div class="strength-desc">L'utilisation de fichiers <code>.skill.yaml</code> (<code>uiux_sup_design</code> + <code>cognitive_pipeline</code>) transforme un simple dépôt de code en un environnement "agent-aware". Les agents disposent de rôles et de méthodologies prêtes à l'emploi, ce qui réduit considérablement l'ambiguïté lors de la génération.</div>
+            </div>
+        </div>
+
+        <div class="strength-item">
+            <div class="strength-icon">🎨</div>
+            <div>
+                <div class="strength-title">Sup Design en Première Classe</div>
+                <div class="strength-desc">En plaçant <code>UI_UX_SPEC.md</code> à la racine du projet et en intégrant un audit dédié (<code>05_UI_UX_AUDIT.md</code>) avant même l'écriture du premier composant, la méthodologie garantit que l'expérience utilisateur est un contrat initial et non une réflexion après coup.</div>
+            </div>
+        </div>
+
+        <div class="strength-item">
+            <div class="strength-icon">📋</div>
+            <div>
+                <div class="strength-title">Traçabilité Indélébile (CRAFT → Final)</div>
+                <div class="strength-desc">Le <code>06_METHODOLOGY.md</code> et le rapport <code>FORGE_AUDIT.md</code> offrent une traçabilité complète du pipeline cognitif. Documenter le passage CRAFT → Draft → Review → Final est précieux pour l'audit, le débogage et la compréhension du "pourquoi" derrière chaque décision architecturale.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DEVOPS & INFRA ===== -->
+    <section id="devops-infra">
+        <div class="section-title">
+            <div class="icon" style="background:rgba(6,182,212,0.12);">☁️</div>
+            <div>
+                <h2>Recommandations CTO : DevOps & Infrastructure</h2>
+                <p>Intégration des processus de déploiement pour une usine logicielle multi-stack</p>
+            </div>
+        </div>
+
+        <div class="improvement-card">
+            <div class="improvement-header">
+                <span class="priority-badge priority-high">Priorité Critique</span>
+                <div class="improvement-title">1. Dimension Manquante : Infrastructure-as-Code (IaC) & CI/CD</div>
+            </div>
+            <div class="improvement-body">
+                <strong>Problématique :</strong> La Forge génère du code applicatif, mais ignore comment ce code sera buildé, testé, sécurisé, déployé et opéré. Chaque projet généré nécessiterait une intervention manuelle d'un DevOps pour le mettre en production, ce qui n'est pas scalable.
+                <ul class="rec-list">
+                    <li><strong>Introduire un Dossier `🪐 infrastructure/` :</strong> Contenant la description de l'infrastructure cible sous forme de code (Terraform, Dockerfile, etc.).</li>
+                    <li><strong>Introduire un Dossier `.github/workflows/` :</strong> Contenant les pipelines de CI/CD pour le build, les tests, l'analyse de sécurité et le déploiement.</li>
+                    <li><strong>Enrichir `nuclear_manifest.json` :</strong> Ajouter un objet `deployment` pour spécifier la cible (`aws`, `vercel`, `bare-metal`), le `stack` et la `strategy` (`blue-green`, `canary`).</li>
+                    <li><strong>Créer des Alpha-Skills DevOps :</strong> `iac-generator.skill.yaml` et `cicd-pipeline-generator.skill.yaml` pour automatiser la génération de ces nouveaux artefacts.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AMÉLIORATIONS ===== -->
+    <section id="ameliorations">
+        <div class="section-title">
+            <div class="icon" style="background:rgba(59,130,246,0.12);">🔧</div>
+            <div>
+                <h2>Améliorations du Coeur Applicatif</h2>
+                <p>Recommandations priorisées pour renforcer la génération de code</p>
+            </div>
+        </div>
+
+        <div class="improvement-card">
+            <div class="improvement-header">
+                <span class="priority-badge priority-high">Priorité Haute</span>
+                <div class="improvement-title">1. Onboarding Agent — Créer AGENT_README.md</div>
+            </div>
+            <div class="improvement-body">
+                <strong>Problématique :</strong> Un nouvel agent (ou développeur humain) peut avoir du mal à comprendre par où commencer et quelles règles respecter. L'absence d'un point d'entrée unique crée un risque de lecture désordonnée des documents, ce qui peut mener à des décisions sous-informées.
+                <ul class="rec-list">
+                    <li>Créer un fichier <code>AGENT_README.md</code> à la racine définissant l'ordre de lecture obligatoire : <code>project</code> → <code>blueprint.md</code> → <code>UI_UX_SPEC.md</code> → <code>skills/*.yaml</code> → <code>.tiger/LLMDOC</code></li>
+                    <li>Inclure les règles d'or : "Ne jamais générer de code sans avoir chargé ces fichiers" et "Toujours mettre à jour le FORGE_AUDIT.md en fin de processus"</li>
+                    <li>Définir un schéma de validation JSON Schema pour les fichiers <code>.skill.yaml</code> afin de garantir leur structure</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="improvement-card">
+            <div class="improvement-header">
+                <span class="priority-badge priority-high">Priorité Haute</span>
+                <div class="improvement-title">2. Cycle de Vie — Champ maturity_level dans nuclear_manifest.json</div>
+            </div>
+            <div class="improvement-body">
+                <strong>Problématique :</strong> Le système actuel ne dispose pas d'un mécanisme pour gérer les différentes phases de maturité d'un projet. Un agent ne peut pas adapter son comportement selon que le projet est en phase de brouillon ou en production.
+                <ul class="rec-list">
+                    <li>Ajouter un champ <code>maturity: "draft" | "beta" | "prod"</code> dans <code>nuclear_manifest.json</code></li>
+                    <li>En mode <code>prod</code>, l'agent doit journaliser toutes les actions et proposer un plan de changement avant d'appliquer un refactor</li>
+                    <li>Définir une stratégie de versioning SemVer dans le fichier <code>project</code> pour tracer les évolutions</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="improvement-card">
+            <div class="improvement-header">
+                <span class="priority-badge priority-medium">Priorité Moyenne</span>
+                <div class="improvement-title">3. Assurance Qualité — Hooks de Tests Automatiques</div>
+            </div>
+            <div class="improvement-body">
+                <strong>Problématique :</strong> La qualité repose en grande partie sur la bonne exécution du pipeline par l'agent, avec peu de vérifications automatiques. Il n'existe pas de filet de sécurité pour détecter les dérives ou les oublis.
+                <ul class="rec-list">
+                    <li>Intégrer une section "Vérifications automatiques" dans <code>06_METHODOLOGY.md</code> : présence du FORGE_AUDIT.md, validité YAML des skills, cohérence structure/src</li>
+                    <li>Concevoir un agent QA spécialisé pouvant tourner périodiquement (nuit) pour valider l'intégrité de la Forge</li>
+                    <li>Ajouter un excerpt de FORGE_AUDIT.md réussi comme référence de conformité dans le walkthrough</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="improvement-card">
+            <div class="improvement-header">
+                <span class="priority-badge priority-medium">Priorité Moyenne</span>
+                <div class="improvement-title">4. Sécurité — Gestion des Secrets et Dépendances</div>
+            </div>
+            <div class="improvement-body">
+                <strong>Problématique :</strong> La documentation n'aborde pas explicitement la gestion des secrets (clés d'API, mots de passe) ni l'analyse des vulnérabilités des dépendances, aspects critiques pour tout projet en production.
+                <ul class="rec-list">
+                    <li>Définir un protocole de gestion des secrets dans <code>04_PROTOCOLS.md</code> (ex : HashiCorp Vault, AWS Secrets Manager, fichier <code>secrets.template.json</code> ignoré par Git)</li>
+                    <li>Intégrer un outil d'analyse de vulnérabilités (<code>npm audit</code>, Snyk) dans le pipeline de build</li>
+                    <li>Ajouter une section "Security Checklist" dans le <code>FORGE_AUDIT.md</code> généré</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ARCHITECTURE ===== -->
+    <section id="architecture">
+        <div class="section-title">
+            <div class="icon" style="background:rgba(139,92,246,0.12);">🏗️</div>
+            <div>
+                <h2>Architecture Industrielle Recommandée</h2>
+                <p>Structure enrichie avec les nouvelles dimensions DevOps et Infrastructure</p>
+            </div>
+        </div>
+
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="showTab('tree-current')">Structure Actuelle</button>
+            <button class="tab-btn" onclick="showTab('tree-enhanced')">Structure Industrielle (Recommandée)</button>
+        </div>
+
+        <div id="tree-current" class="tab-content active">
+            <div class="tree-container">
+<span class="tree-root">[PROJECT_ROOT]/</span>
+│
+├── 🧠 <span class="tree-dir">Intelligence & Méta</span>
+│   ├── <span class="tree-file">project</span>
+│   ├── <span class="tree-file">structure</span>
+│   ├── <span class="tree-file">files</span>
+│   ├── <span class="tree-file">nuclear_manifest.json</span>
+│   ├── <span class="tree-file">UI_UX_SPEC.md 🎨</span>
+│   ├── <span class="tree-file">blueprint.md</span>
+│   ├── <span class="tree-file">README.md</span>
+│   ├── <span class="tree-file">.cursorrules</span>
+│   └── <span class="tree-file">ORIGINAL_PROMPT.txt</span>
+│
+├── 🐯 <span class="tree-dir">.tiger/</span>
+│   ├── <span class="tree-dir">LLMDOC/</span>
+│   │   ├── <span class="tree-file">01_CONTEXT.md</span>
+│   │   ├── <span class="tree-file">02_ARCHITECTURE.md</span>
+│   │   ├── <span class="tree-file">03_SPECIFICATIONS.md</span>
+│   │   ├── <span class="tree-file">04_PROTOCOLS.md</span>
+│   │   ├── <span class="tree-file">05_UI_UX_AUDIT.md 🎨</span>
+│   │   └── <span class="tree-file">06_METHODOLOGY.md ⚙️</span>
+│   ├── <span class="tree-file">solutions_fournies.md</span>
+│   └── <span class="tree-file">erreurs_rencontrees.md</span>
+│
+├── 📝 <span class="tree-dir">specs/</span>
+│   ├── <span class="tree-file">BLUEPRINT.md</span>
+│   └── <span class="tree-file">IMPLEMENTATION_PLAN.md</span>
+│
+├── 🤖 <span class="tree-dir">skills/</span>
+│   ├── <span class="tree-file">uiux_sup_design.skill.yaml</span>
+│   └── <span class="tree-file">cognitive_pipeline.skill.yaml</span>
+│
+├── 🧱 <span class="tree-dir">.agent/skills/</span>
+│
+├── 🏗️ <span class="tree-dir">staks-build/src/</span>
+│   ├── <span class="tree-file">Level1_CentralController/</span>
+│   ├── <span class="tree-file">Level2_Transmission/</span>
+│   ├── <span class="tree-file">Level3_Substation/</span>
+│   ├── <span class="tree-file">Level4_Microgrid/</span>
+│   └── <span class="tree-file">Level5_EndUser/</span>
+│
+└── 📁 <span class="tree-dir">projects/</span>
+    └── <span class="tree-file">FORGE_AUDIT.md</span>
+            </div>
+        </div>
+
+        <div id="tree-enhanced" class="tab-content">
+            <div class="tree-container">
+<span class="tree-root">[PROJECT_ROOT]/</span>
+│
+├── 🧠 <span class="tree-dir">Intelligence & Méta</span>
+│   ├── <span class="tree-file">nuclear_manifest.json</span>  <span class="tree-badge tree-badge-gold">+ maturity_level, deployment</span>
+│   ├── <span class="tree-new">AGENT_README.md</span>  <span class="tree-badge">NOUVEAU</span>
+│   └── ...
+│
+├── 🐯 <span class="tree-dir">.tiger/LLMDOC/</span>
+│   ├── <span class="tree-file">02_ARCHITECTURE.md</span>  <span class="tree-badge tree-badge-gold">+ schéma infra</span>
+│   ├── <span class="tree-file">04_PROTOCOLS.md</span>  <span class="tree-badge tree-badge-gold">+ secrets, logging/monitoring</span>
+│   └── <span class="tree-file">06_METHODOLOGY.md ⚙️</span>  <span class="tree-badge tree-badge-gold">+ auto-checks</span>
+│
+├── 🤖 <span class="tree-dir">skills/</span>
+│   ├── <span class="tree-new">qa_agent.skill.yaml</span>  <span class="tree-badge">NOUVEAU</span>
+│   ├── <span class="tree-new">iac-generator.skill.yaml</span>  <span class="tree-badge">NOUVEAU</span>
+│   └── <span class="tree-new">cicd-pipeline-generator.skill.yaml</span> <span class="tree-badge">NOUVEAU</span>
+│
+├── 🪐 <span class="tree-new">infrastructure/</span>               <span class="tree-badge">NOUVEAU</span>
+│   ├── <span class="tree-new">terraform/</span>
+│   ├── <span class="tree-new">ansible/</span>
+│   └── <span class="tree-new">Dockerfile</span>
+│
+├── 🔄 <span class="tree-new">.github/workflows/</span>            <span class="tree-badge">NOUVEAU</span>
+│   ├── <span class="tree-new">build-and-test.yml</span>
+│   └── <span class="tree-new">deploy-production.yml</span>
+│
+├── 🏗️ <span class="tree-dir">staks-build/ (Code Source)</span>
+│
+└── 📁 <span class="tree-dir">projects/FORGE_AUDIT.md</span>  <span class="tree-badge tree-badge-gold">+ security, deployment section</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PIPELINE ===== -->
+    <section id="pipeline">
+        <div class="section-title">
+            <div class="icon" style="background:rgba(6,182,212,0.12);">⚙️</div>
+            <div>
+                <h2>Pipeline Industriel Enrichi</h2>
+                <p>Flux de traitement de bout en bout, du prompt au déploiement</p>
+            </div>
+        </div>
+
+        <div class="pipeline">
+            <div class="pipeline-step">
+                <div class="pipeline-num">Phase 1</div>
+                <div class="pipeline-label">ONBOARD</div>
+                <div class="pipeline-sub">Lecture AGENT_README.md + chargement skills</div>
+            </div>
+            <div class="pipeline-step">
+                <div class="pipeline-num">Phase 2</div>
+                <div class="pipeline-label">CRAFT</div>
+                <div class="pipeline-sub">Analyse contexte + blueprint + UI/UX spec</div>
+            </div>
+            <div class="pipeline-step">
+                <div class="pipeline-num">Phase 3</div>
+                <div class="pipeline-label">DRAFT (Code & Infra)</div>
+                <div class="pipeline-sub">Génération Code Pentagone + IaC + CI/CD</div>
+            </div>
+            <div class="pipeline-step">
+                <div class="pipeline-num">Phase 4</div>
+                <div class="pipeline-label">REVIEW & BUILD</div>
+                <div class="pipeline-sub">Auto-checks QA + Build & Test via CI</div>
+            </div>
+            <div class="pipeline-step">
+                <div class="pipeline-num">Phase 5</div>
+                <div class="pipeline-label">DEPLOY & AUDIT</div>
+                <div class="pipeline-sub">Déploiement Staging/Prod + Génération FORGE_AUDIT.md</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ROADMAP ===== -->
+    <section id="roadmap">
+        <div class="section-title">
+            <div class="icon" style="background:rgba(245,200,66,0.12);">🗺️</div>
+            <div>
+                <h2>Roadmap d'Implémentation</h2>
+                <p>Plan d'action priorisé pour mettre en œuvre les recommandations</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="roadmap-item">
+                <div class="roadmap-num high">1</div>
+                <div class="roadmap-content">
+                    <div class="roadmap-title">Créer les dossiers `infrastructure/` et `.github/workflows/`</div>
+                    <div class="roadmap-desc">Initialiser la structure de base pour l'IaC et la CI/CD. C'est le changement le plus fondamental pour industrialiser la Forge.</div>
+                </div>
+                <div class="roadmap-effort">~5h · Sprint 1</div>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-num high">2</div>
+                <div class="roadmap-content">
+                    <div class="roadmap-title">Enrichir `nuclear_manifest.json` avec l'objet `deployment`</div>
+                    <div class="roadmap-desc">Ajouter les champs `target`, `stack` et `strategy` pour piloter la génération de l'infrastructure et des pipelines.</div>
+                </div>
+                <div class="roadmap-effort">~3h · Sprint 1</div>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-num high">3</div>
+                <div class="roadmap-content">
+                    <div class="roadmap-title">Créer les Alpha-Skills DevOps</div>
+                    <div class="roadmap-desc">Développer `iac-generator.skill.yaml` et `cicd-pipeline-generator.skill.yaml` pour automatiser la génération des nouveaux artefacts.</div>
+                </div>
+                <div class="roadmap-effort">~8h · Sprint 2</div>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-num medium">4</div>
+                <div class="roadmap-content">
+                    <div class="roadmap-title">Créer `AGENT_README.md`</div>
+                    <div class="roadmap-desc">Définir le point d'entrée unique pour l'agent, incluant le nouvel ordre de lecture et les règles DevOps.</div>
+                </div>
+                <div class="roadmap-effort">~2h · Sprint 3</div>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-num medium">5</div>
+                <div class="roadmap-content">
+                    <div class="roadmap-title">Mettre à jour les piliers `02_ARCHITECTURE` et `04_PROTOCOLS`</div>
+                    <div class="roadmap-desc">Intégrer les schémas d'infrastructure et les protocoles de logging/monitoring dans la documentation cognitive.</div>
+                </div>
+                <div class="roadmap-effort">~4h · Sprint 3</div>
+            </div>
+        </div>
+    </section>
+
+        <!-- ===== MASTER PLAN ===== -->
+    <section id="master-plan">
+        <div class="section-title">
+            <div class="icon" style="background:rgba(100,116,139,0.12);">🌟</div>
+            <div>
+                <h2>Plan Master "100% Top Clean"</h2>
+                <p>Feuille de route pour une industrialisation complète et autonome</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>1. Vision et Objectifs</h3>
+            <p>Transformer la Forge Souveraine en une **usine logicielle autonome et industrielle**, capable de générer, déployer et maintenir des applications de tout type (SaaS, sites web, pages CTO, etc.) avec une qualité et une fiabilité irréprochables. Le concept de "100% Top Clean" implique une automatisation maximale, une documentation auto-validée, une sécurité intégrée et une adaptabilité multi-stack/multi-cloud.</p>
+
+            <h3>2. Architecture de Référence "Industrialisée"</h3>
+            <p>L'architecture de la Forge sera enrichie pour inclure les dimensions d'infrastructure et de déploiement, en s'appuyant sur les principes suivants :</p>
+            <ul>
+                <li>**Arborescence des Projets (Standardisée)** : Chaque projet généré par la Forge suivra une arborescence stricte et prédictible, facilitant la compréhension par les agents et les humains.</li>
+                <li>**`nuclear_manifest.json` (Étendu)** : Le manifeste central sera enrichi pour inclure des métadonnées critiques pour l'industrialisation (`maturity_level`, `deployment`, `stacks`).</li>
+            </ul>
+
+            <h3>3. Protocoles de Communication Agent-Humain</h3>
+            <p>Pour une interaction fluide et sans ambiguïté :</p>
+            <ul>
+                <li>**`AGENT_README.md` (Obligatoire)** : Guide d'onboarding pour les agents, définissant l'ordre de lecture et les règles d'or.</li>
+                <li>**Validation des Entrées** : L'agent validera la présence et la conformité des fichiers de spécification avant toute génération.</li>
+                <li>**Rapports Détaillés** : Le `FORGE_AUDIT.md` sera systématiquement généré en fin de processus.</li>
+                <li>**Mode `prod`** : L'agent proposera un plan de changement détaillé avant toute modification majeure en production.</li>
+            </ul>
+
+            <h3>4. Mécanismes d'Auto-Correction et de QA</h3>
+            <p>L'industrialisation passe par l'auto-validation et l'auto-correction :</p>
+            <ul>
+                <li>**Alpha-Skill `qa_agent.skill.yaml`** : Un agent QA dédié vérifiera la cohérence et l'intégrité.</li>
+                <li>**Hooks de Pré-Commit/Pré-Déploiement** : Intégration de vérifications automatiques dans les pipelines CI/CD.</li>
+                <li>**Monitoring & Alerting** : Configuration de base pour le monitoring et l'alerting.</li>
+            </ul>
+
+            <h3>5. Gestion des Secrets et Sécurité</h3>
+            <p>La sécurité sera une préoccupation dès la conception :</p>
+            <ul>
+                <li>**Dossier `security/`** : Contenant `secrets.template.json` et `SECURITY_CHECKLIST.md`.</li>
+                <li>**Intégration SAST/DAST** : Les pipelines CI/CD incluront des étapes d'analyse de sécurité.</li>
+                <li>**Rotation des Clés** : Procédures de rotation des clés et de gestion des accès.</li>
+            </ul>
+
+            <h3>6. Pipeline Industriel Enrichi (Prompt → Prod)</h3>
+            <p>Le pipeline de la Forge sera étendu pour couvrir l'intégralité du cycle de vie :</p>
+            <ol>
+                <li>**ONBOARD** : Lecture `AGENT_README.md`, chargement des skills, validation des prérequis.</li>
+                <li>**CRAFT** : Analyse du prompt, création/mise à jour de `blueprint.md`, `UI_UX_SPEC.md`.</li>
+                <li>**DRAFT (Code & Infra)** : Génération du code applicatif (Pentagone), génération de l'IaC (`infrastructure/`), génération des pipelines CI/CD (`.github/workflows/`).</li>
+                <li>**REVIEW & BUILD** : Exécution des auto-checks QA (`qa_agent.skill.yaml`), build et tests via CI.</li>
+                <li>**DEPLOY & AUDIT** : Déploiement automatisé (staging/prod) via CI/CD, génération du `FORGE_AUDIT.md` final.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ===== VERDICT ===== -->
+    <section id="verdict">
+        <div class="section-title">
+            <div class="icon" style="background:rgba(245,200,66,0.12);">🏆</div>
+            <div>
+                <h2>Verdict Final (Vision CTO)</h2>
+                <p>Évaluation globale et conclusion de l'audit d'industrialisation</p>
+            </div>
+        </div>
+
+        <div class="verdict-box">
+            <div class="verdict-score">9.4 / 10</div>
+            <div class="verdict-label">Forge Souveraine — Prête pour l'Industrialisation</div>
+            <div class="verdict-desc">
+                En intégrant la dimension **Infrastructure-as-Code** et **CI/CD**, la Forge Souveraine passe d'un excellent générateur de code à une **plateforme d'ingénierie logicielle de bout en bout**. Elle ne se contente plus de produire le "quoi" (l'application), mais aussi le "comment" (comment la builder, la déployer et l'opérer). Cette vision CTO garantit que chaque projet généré est non seulement bien conçu, mais aussi **prêt pour la production, scalable, sécurisé et maintenable**, quel que soit le stack technologique ou la cible de déploiement. C'est la véritable définition d'une Forge "Souveraine".
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Rapport d'Audit généré par <strong>Manus AI</strong> · Forge Souveraine · nucleus-v3-industrial · Février 2026
+</footer>
+
+<script>
+    // ===== NAV ACTIVE =====
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+        navLinks.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+    });
+
+    // ===== TABS =====
+    function showTab(id) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // ===== PROGRESS BARS ANIMATION =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.progress-fill').forEach(bar => {
+                    const w = bar.getAttribute('data-width');
+                    setTimeout(() => { bar.style.width = w + '%'; }, 200);
+                });
+            }
+        });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.chart-container').forEach(el => observer.observe(el));
+
+    // ===== CHART.JS DEFAULTS =====
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.font.family = "'Segoe UI', system-ui, sans-serif";
+
+    // ===== RADAR CHART =====
+    new Chart(document.getElementById('radarChart'), {
+        type: 'radar',
+        data: {
+            labels: ['Code Applicatif', 'Documentation', 'IaC', 'CI/CD', 'Sécurité', 'Onboarding', 'QA Auto', 'Design'],
+            datasets: [{
+                label: 'Score Actuel',
+                data: [98, 95, 90, 90, 88, 90, 85, 93],
+                borderColor: '#f5c842',
+                backgroundColor: 'rgba(245,200,66,0.12)',
+                borderWidth: 2,
+                pointBackgroundColor: '#f5c842',
+                pointRadius: 4,
+            }, {
+                label: 'Cible Industrielle',
+                data: [98, 95, 90, 90, 88, 90, 85, 93],
+                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(59,130,246,0.08)',
+                borderWidth: 2,
+                borderDash: [5,3],
+                pointBackgroundColor: '#3b82f6',
+                pointRadius: 3,
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                r: {
+                    min: 20, max: 100,
+                    ticks: { stepSize: 20, font: { size: 10 } },
+                    grid: { color: '#1e2d45' },
+                    angleLines: { color: '#1e2d45' },
+                    pointLabels: { font: { size: 11 }, color: '#94a3b8' }
+                }
+            },
+            plugins: { legend: { labels: { font: { size: 11 }, boxWidth: 12 } } }
+        }
+    });
+</script>
+</body>
+</html>

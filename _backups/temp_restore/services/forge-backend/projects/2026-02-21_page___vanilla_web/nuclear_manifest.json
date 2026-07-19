@@ -1,0 +1,44 @@
+{
+  "version": "nucleus-v2",
+  "forgeVersion": "2.0.0",
+  "generatedAt": "2026-02-21T00:33:59.923Z",
+  "projectName": "page_",
+  "sourcePromptPreview": "cree une page de bienvenur tiger \n\n--- FULL PROJECT SCOPE ---\nProject Name: page\nBusiness & Technical Objective: Deliver a production-ready implementation for page on stack vanilla-web. Primary directive: cree une page de bienvenur tiger\nExternal Documentation:\n- none\n\nIMPORTANT: Generate the COMPLETE product as described above. Do NOT limit to a foundation or MVP only. Cover ALL features explicitly mentioned: UI, backend, integrations, auth, payments, notifications, SDK/widget, audio, etc.",
+  "targetEngine": "vanilla-web",
+  "stackLabel": "HTML/CSS/JS",
+  "isComplex": false,
+  "canonicalStructure": {
+    "monorepo": false,
+    "apps": [],
+    "packages": [],
+    "services": [],
+    "rootFiles": [
+      "index.html",
+      "style.css",
+      "script.js"
+    ],
+    "dbEngine": "none",
+    "authStrategy": "none"
+  },
+  "meta": {
+    "tokensUsed": 60620
+  },
+  "artifactRoots": {
+    "specs": "specs/",
+    "tiger": ".tiger/",
+    "skills": "skills/",
+    "buildOutput": "e:/Qodstaks/staks-build/page___vanilla_web"
+  },
+  "requiredArtifacts": [
+    "specs/BLUEPRINT.md",
+    "specs/IMPLEMENTATION_PLAN.md",
+    "blueprint.md",
+    "implementation_plan.md",
+    "nuclear_manifest.json",
+    "README.md",
+    ".tiger/LLMDOC/01_CONTEXT.md",
+    ".tiger/LLMDOC/02_ARCHITECTURE.md",
+    ".tiger/LLMDOC/03_IMPLEMENTATION.md",
+    ".tiger/LLMDOC/04_SKILLS_ROUTING.md"
+  ]
+}

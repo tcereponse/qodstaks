@@ -1,0 +1,94 @@
+name: dynamic_ui_renderer
+description: Handles dynamic rendering of UI components, state management, and user interaction flows for the gamezz platform.
+metadata:
+  category: ui_rendering
+  complexity: high
+  execution_time: medium
+version: "1.0.0"
+last_tested: "2026-02-21"
+compatibility:
+  - vanilla_web
+  - html5
+  - css3
+  - es6+
+inputs:
+  - name: view_name
+    type: string
+    description: Name of the view/template to render (game_list, game_detail, collection_view, search_results)
+    required: true
+  - name: data
+    type: object
+    description: Data to populate the view
+    required: true
+  - name: container_id
+    type: string
+    description: DOM element ID where to render the view
+    required: true
+  - name: options
+    type: object
+    description: Rendering options and configuration
+    required: false
+outputs:
+  - name: rendered_element
+    type: HTMLElement
+    description: The rendered DOM element
+  - name: event_listeners
+    type: array
+    description: Array of attached event listeners for cleanup
+behavior:
+  - step: Validate rendering parameters
+    action: Check container exists and data is valid
+    file: assets/js/ui-controller.js
+  - step: Clear target container
+    action: Remove existing content from container
+    file: assets/js/ui-controller.js
+  - step: Select appropriate template
+    action: Choose template based on view_name
+    file: assets/js/ui-controller.js
+  - step: Render template with data
+    action: Inject data into template and create DOM elements
+    file: assets/js/ui-controller.js
+  - step: Apply dynamic styling
+    action: Add CSS classes and inline styles based on data
+    file: assets/css/components.css
+  - step: Attach event listeners
+    action: Bind interactive behaviors to rendered elements
+    file: assets/js/ui-controller.js
+  - step: Update UI state
+    action: Record current view in state manager
+    file: assets/js/ui-state.js
+  - step: Trigger animation/transition
+    action: Apply entrance animations if enabled
+    file: assets/css/animations.css
+test_scenarios:
+  happy_path:
+    - Render game list with 50+ items
+    - Render game detail view with complete data
+    - Render search results with filters applied
+    - Render empty state for no results
+  edge_cases:
+    - Render with incomplete data (missing images)
+    - Render in mobile viewport
+    - Render with high contrast accessibility mode
+    - Render with user preference for dark/light theme
+  error_cases:
+    - Invalid container ID
+    - Malformed data object
+    - Template not found
+    - Memory limit exceeded for large datasets
+error_handling:
+  render_error:
+    recovery_action: Show error fallback UI, log details
+    retry: false
+  memory_error:
+    recovery_action: Implement virtual scrolling, batch rendering
+    retry: true
+  template_error:
+    recovery_action: Fallback to basic template, notify developer
+    retry: false
+safety_guidelines:
+  - Escape all dynamic content to prevent XSS
+  - Implement DOM sanitization for user-generated content
+  - Use CSS containment for performance
+  - Implement loading states for slow renders
+  - Add ARIA attributes for accessibility

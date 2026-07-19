@@ -1,0 +1,292 @@
+pour un tel projet avec ces document comment je pourrai avoir tous les module pertinant . voici ce que je souhaite realiser donc 
+crer moi tout tous descritif et audit pour que je le mete en place rapidementje veut que ce soit bein ecrit comme un dev senior engeenrrig .
+
+ le “plan nucléaire” dans tes documents, donc la question devient : comment découper ce plan en builds séparés pour ne plus exploser les 8192 tokens, tout en respectant ton blueprint + implementation_plan.
+
+Je te propose un découpage concret, aligné sur tes phases v9canvas.
+
+1. Principe de découpe pour Qodstaks
+Idée centrale : un Build Protocol modulaire, où chaque lancement ne demande qu’un “morceau” du plan, jamais tout à la fois.
+
+À partir de tes docs :
+
+blueprint.md = vision + Pentagon (Levels 1–5) + contracts + data models + tech stack.
+​
+
+implementation_plan.md = Phases 1 → 8 (monorepo, backend, canvas engine, realtime, payments, mobile app, admin, advanced features) avec fichiers précis.
+​
+
+Tu peux en déduire 4 build modules :
+
+Foundation & Infra
+
+Canvas Engine & Interaction
+
+Product Apps (Mobile + Admin)
+
+Advanced Features & SDK
+
+Chaque module est lui‑même découpé en sous‑étapes “LLM‑friendly”.
+
+2. Mapping précis Blueprint ↔ Modules de build
+Module 1 – Foundation & Infra
+Couvre Implementation Plan Phases 1 & 2, et Blueprint Levels 1–4.
+
+Contenu :
+
+Phase 1 – Monorepo + shared packages + docs .tigerLLM*.
+​
+
+Phase 2 – Backend infra :
+
+DB multi‑tenant (Prisma schema + RLS).
+
+Auth (Clerk).
+
+Hono API gateway + routes de base.
+
+Cache Redis, storage R2/S3.
+
+Dans Qodstaks :
+
+Build Module : foundation_infra
+
+Étapes internes (ce que l’agent fait) :
+
+Générer monorepo + tooling (Turbo, pnpm, tsconfig, eslint).
+​
+
+Générer packages/shared (types, constants, utils, architecture types Level1–Level5).
+
+Générer DB + auth + API skeleton (sans logique métier lourde).
+​
+
+Chaque étape = 1 ou plusieurs appels LLM par groupe de fichiers, pas tout d’un coup.
+
+Module 2 – Canvas Engine & Interaction
+Couvre Implementation Plan Phase 3 + partie Substation/Microgrid du blueprint.
+
+Contenu :
+
+Phase 3 – Canvas Engine + Interaction Engine + Multi‑Tenant management :
+
+packages/canvas-parser (CanvasSpec → компоненты pour web/RN).
+​
+
+packages/interaction-engine (bindings navigate/updateStore/showNotification/openModal/openUrl, etc.).
+
+Services multi‑tenant (tenant manager, usage tracker).
+​
+
+Blueprint Level 3–4 Substation/Microgrid (CanvasProcessor, InteractionMapper, PaymentService, MultiTenantManager…).
+​
+
+Build Module : canvas_engine
+
+Étapes :
+
+Canvas Parser
+
+générer types CanvasSpec, parser, component mapper, générateurs React Native/Web.
+
+Interaction Engine
+
+générer mappers pour bindings (navigate, openUrl, showNotification, updateStore, openModal…), runtime, conditions.
+
+Multi‑tenant Services
+
+générer services MultiTenantManager, tenant guard, tenant settings.
+
+Chaque étape génère ses fichiers dans packages/* et services/gateway/* en plusieurs appels si nécessaire.
+
+Module 3 – Product Apps (Mobile + Admin)
+Couvre Phases 6 & 7 + Level 5 EndUser du blueprint.
+
+Contenu :
+
+Phase 6 – Mobile app (Expo RN + NextUI) :
+
+layout, navigation, theme, dashboard, canvas editor, preview, Zustand stores, offline.
+​
+
+CanvasRenderer & InteractionMapper déjà décrits dans le blueprint.
+​
+
+Phase 7 – Admin app (Expo ou web) :
+
+admin layout, tenants/users/billing/monitoring dashboards.
+​
+
+Build Module : apps_ui
+
+Sous‑modules internes :
+
+Mobile Core
+
+layout, theme, providers, navigation (files applayout.tsx, tabs/layout.tsx, ThemeProvider).
+
+Mobile Screens
+
+Dashboard, Canvas Editor, Preview, plus composants associés, en un appel par écran.
+
+Mobile State & Offline
+
+stores Zustand, offline queue/sync, hooks.
+​
+
+Admin App
+
+Admin layout + navigation + tenants/users/monitoring/billing UI, en plusieurs appels par groupe de pages (users, tenants, monitoring…).
+​
+
+Module 4 – Advanced Features & SDK
+Couvre Phases 4, 5, 8 du plan + parties Notification/Media/Stripe/SDK du blueprint.
+
+Contenu :
+
+Phase 4 – Real-time + notifications (WebSocket + Expo Push + multi‑channels).
+
+Phase 5 – Stripe payments + billing UI.
+
+Phase 8 – AI media (transcription/optimization) + widget SDK.
+
+Build Module : advanced_features
+
+Sous‑modules :
+
+Realtime (WebSocket server + collaboration engine).
+
+Notifications (Expo, email, Telegram, Discord).
+
+Payments & Billing (Stripe backend + UI).
+
+Media & SDK (transcription, optimize, packages/sdk).
+
+3. Comment découper côté “Build Protocol” Qodstaks
+Tu peux définir un type :
+
+ts
+type BuildModule = 'foundation_infra' | 'canvas_engine' | 'apps_ui' | 'advanced_features';
+Et exposer ça dans ton modal Start Build Protocol :
+
+L’utilisateur coche un ou plusieurs modules.
+
+Qodstaks crée un BuildJob par module.
+
+Chaque BuildJob exécute une mini‑machine d’état qui suit tes phases.
+
+Exemple pour apps_ui :
+
+ts
+enum AppsUiStep {
+  PlanMobile,
+  GenerateMobileLayout,
+  GenerateMobileScreens,
+  GenerateMobileState,
+  PlanAdmin,
+  GenerateAdminLayout,
+  GenerateAdminScreens,
+}
+Pour éviter les 8192 tokens, tu limites chaque step à :
+
+Une tâche par groupe de fichiers (par exemple “générer seulement Dashboard screen + components associés”).
+
+Si un step est trop gros (mobile + admin), tu le coupes encore (mobile d’abord, admin dans un autre job).
+
+4. Liaison avec Stitch / UI‑UX
+Tu peux intégrer Stitch dans les modules canvas_engine et apps_ui :
+
+canvas_engine :
+
+utiliser Stitch pour générer certains composants visuels (cards, buttons, sections).
+
+les transformer en templates (UI + code) puis les intégrer à packages/ui / ComponentLibrary.
+​
+
+apps_ui :
+
+pour le mobile dashboard/canvas, tu peux partir de screens Stitch et passer par ton parser CanvasSpec + CanvasRenderer décrit dans blueprint.
+​
+
+Mais le plus important pour ton problème de token, c’est que chacun de ces usages Stitch soit dans un step isolé (un écran à la fois), pas dans le big “Phase 6 + 7”.
+
+5. Résultat concret
+Avec ce découpage :
+
+Tu alignes ton Build Protocol Qodstaks sur 4 gros modules qui collent parfaitement à implementation_plan.md.
+​
+
+Chaque module est lui‑même découpé en étapes “LLM-friendly” basées sur ton blueprint, ce qui évite les sorties de 25–30k caractères.
+​
+
+L’utilisateur peut choisir dans le modal :
+
+commencer par foundation_infra + canvas_engine seulement,
+
+tester ensuite apps_ui,
+
+finir par advanced_features.
+
+Si tu veux, je peux te produire un fichier TypeScript build_protocol_v2.ts qui encode ces modules + steps comme enums/types, directement prêt à brancher sur tes agents.
+
+cree moi un document audit dans un tableau tableur et chaque resulta attendu a la decoupe des module
+Voici un document d’audit sous forme de tableau (format tableur) pour la découpe en 4 modules, avec résultats attendus à chaque étape.
+
+Vue globale des modules
+Module	Nom	Objectif principal	Dépend de
+M1	Foundation & Infra	Monorepo + shared + DB + auth + API de base	Aucun
+M2	Canvas Engine	Canvas parser + Interaction engine + multi‑tenant	M1
+M3	Apps UI	Mobile app + Admin app (UI + state)	M1, M2
+M4	Advanced Features	Realtime, notifications, paiements, médias, SDK	M1, M2, M3
+Module M1 – Foundation & Infra
+Étape	Sous‑module	Résultat attendu (audit)	Fichiers / Artefacts clés
+M1.1	Monorepo & Tooling	Monorepo TurboRepo opérationnel, commandes dev/build/test OK, lint/format partagés.	package.json racine, pnpm-workspace.yaml, turbo.json, docker-compose.yml, .env.example, tsconfig.base.json, .eslintrc.js, .prettierrc, jest.config.base.js 
+​
+M1.2	Shared Packages	Package packages/shared compilable, types/consts/utils importables depuis apps/services.	packages/shared/package.json, packages/shared/src/types/index.ts, .../constants/index.ts, .../utils/index.ts 
+​
+M1.3	Pentagon Types	Typage complet des 5 niveaux d’architecture accessible aux autres modules.	packages/shared/src/architecture/Level1CentralController/types.ts … Level5EndUser/types.ts 
+M1.4	LLM Docs Pillars	5 fichiers .tiger* présents, structurés, cohérents avec blueprint, utilisés comme contexte agents.	.tigerLLMDOCINTERFACECONTRACTS.md, .tigerLLMDOCDATASCHEMA.md, .tigerLLMDOCUIATOMICCATALOG.md, .tigerLLMDOCDECISIONLOG.md, .tigerLLMDOCVALIDATIONCHECKLIST.md 
+M1.5	DB Multi‑tenant	Prisma schema compile, migrations OK, RLS configuré, tables clé présentes.	packages/shared/prisma/schema.prisma, tables tenants, canvasprojects, interactions, policies RLS 
+M1.6	DB Client & Seed	Client DB réutilisable, script de seed fonctionnel.	packages/shared/src/db/index.ts, .../db/seed.ts 
+​
+M1.7	Auth & Permissions	Auth Clerk intégrée, flows sign‑in/up fonctionnels, RBAC basique prêt.	apps/mobile/app/(auth)/layout.tsx, sign-in.tsx, sign-up.tsx, packages/shared/src/auth/clerk.ts, .../auth/middleware.ts, .../auth/permissions.ts 
+​
+M1.8	API Gateway	Hono app démarre, routes de base disponibles et sécurisées (tenant + auth).	services/gateway/src/index.ts, middleware/auth.ts, middleware/tenant.ts, routes/canvas.ts, routes/tenant.ts, routes/user.ts 
+​
+M1.9	Cache & Storage	Redis client, R2/S3 storage configurés et testés (upload simple OK).	packages/shared/src/cache/redis.ts, .../cache/strategies.ts, services/media/src/storage/r2.ts, .../storage/s3.ts, .../optimizer/image.ts 
+​
+Module M2 – Canvas Engine & Interaction
+Étape	Sous‑module	Résultat attendu (audit)	Fichiers / Artefacts clés
+M2.1	Canvas Parser	Capable de lire un CanvasSpec JSON et de produire un arbre de composants (web + RN) sans erreur.	packages/canvas-parser/package.json, src/parser/index.ts, src/parser/component-mapper.ts, src/types/canvas-spec.ts 
+M2.2	Generators	Générateurs React Native et web outputtent des composants UI simples (UI‑only) pour un CanvasSpec de test.	packages/canvas-parser/src/generators/react-native.tsx, .../generators/web.tsx, .../utils/style-transformer.ts 
+M2.3	Interaction Mapping	Toutes les bindings (navigate, openUrl, showNotification, updateStore, openModal, etc.) sont mappés et testables.	packages/interaction-engine/src/mapper/index.ts, bindings/navigation.ts, bindings/store.ts, bindings/notification.ts 
+M2.4	Interaction Runtime	Exécution des interactions (conditions, séquences) fonctionne sur un set d’exemples (onClick, onMount, onChange).	packages/interaction-engine/src/runtime/executor.ts, .../runtime/conditions.ts 
+​
+M2.5	Multi‑tenant Services	Tenants chargés via service central, guard middleware actif sur routes sensibles, settings & quotas accessibles.	services/gateway/src/services/tenant-manager.ts, middleware/tenant-guard.ts, services/gateway/src/services/tenant-settings.ts, .../services/usage-tracker.ts 
+Module M3 – Apps UI (Mobile + Admin)
+Étape	Sous‑module	Résultat attendu (audit)	Fichiers / Artefacts clés
+M3.1	Mobile Layout & Theme	App mobile démarre, layout root + tabs fonctionnels, thème NextUI appliqué (design tokens du blueprint).	apps/mobile/app/_layout.tsx, app/(tabs)/_layout.tsx, components/navigation/TabBar.tsx, theme/index.ts, theme/glassmorphism.ts, providers/ThemeProvider.tsx 
+M3.2	Dashboard Mobile	Écran dashboard affiche projets, quick actions, data mockée.	apps/mobile/app/(tabs)/dashboard/index.tsx, components/dashboard/ProjectGrid.tsx, .../dashboard/QuickActions.tsx 
+​
+M3.3	Canvas Editor Mobile	Écran canvas rend un spec simple via CanvasRenderer, interactions de base fonctionnent.	apps/mobile/app/(tabs)/canvas/[id].tsx, components/canvas/CanvasRenderer.tsx, components/canvas/Toolbar.tsx, InteractionMapper relié. 
+M3.4	Preview & Sharing	Mode preview isolé + modal de partage opérationnelle.	apps/mobile/app/(tabs)/canvas/[id]/preview.tsx, components/canvas/ShareModal.tsx 
+​
+M3.5	Mobile State & Offline	Stores Zustand pour canvas/ui/auth + offline queue et sync fonctionnent pour quelques actions.	apps/mobile/store/canvas.store.ts, .../ui.store.ts, .../auth.store.ts, services/offline/queue.ts, .../sync.ts, hooks/useOffline.ts 
+​
+M3.6	Admin Layout	App admin démarre, layout (sidebar + header) et routing admin OK.	apps/admin/app/_layout.tsx, app/dashboard.tsx, components/layout/AdminSidebar.tsx, AdminHeader.tsx, hooks/useAdminAuth.ts 
+​
+M3.7	Admin Tenants & Users	CRUD basique sur tenants et users (liste + detail) fonctionnel (mock ou vraie API).	apps/admin/app/tenants/index.tsx, .../tenants/[id].tsx, components/tenants/TenantTable.tsx, app/users/index.tsx, .../users/[id].tsx 
+​
+M3.8	Admin Monitoring & Billing	Dashboard monitoring + charts usage et revenue affichent data (mock ou réelle).	apps/admin/app/monitoring/index.tsx, components/monitoring/HealthStatus.tsx, .../UsageCharts.tsx, app/billing/index.tsx, components/billing/RevenueChart.tsx 
+​
+Module M4 – Advanced Features & SDK
+Étape	Sous‑module	Résultat attendu (audit)	Fichiers / Artefacts clés
+M4.1	WebSocket Core	Serveur realtime tourne, channels canvas + notifications fonctionnent avec un client de test.	services/realtime/src/socket-server.ts, channels/canvas.ts, channels/notification.ts, sync-engine.ts, cursor-manager.ts, conflict-resolution.ts 
+M4.2	Push Notifications	Expo push fonctionne (token enregistrés, envoi d’une notif test), UI préférences utilisable.	apps/mobile/services/notifications/expo.ts, hooks/usePushNotifications.ts, app/notifications.tsx, services/notification/src/dispatchers/push.ts, .../email.ts, .../telegram.ts, .../discord.ts, app/(tabs)/profile/notifications.tsx, services/notifications/preferences.ts 
+​
+M4.3	Stripe Backend	Webhooks Stripe + création de checkout session fonctionnent pour un tenant de test.	services/payment/src/stripeclient.ts, .../stripewebhooks.ts, .../stripesubscriptions.ts, services/gateway/src/routes/payment.ts, .../services/payment-service.ts, shared/src/constants/plans.ts, services/payment/src/stripeproducts.ts 
+M4.4	Billing UI	UI billing mobile affiche status, plans, invoices (mock ou réel).	apps/mobile/app/(tabs)/profile/billing.tsx, components/billing/PlanCard.tsx, .../InvoiceList.tsx, components/billing/CheckoutButton.tsx, SubscriptionStatus.tsx, hooks/useSubscription.ts 
+​
+M4.5	Media Services	Transcription (Whisper/AssemblyAI) testée avec un fichier, optimisation vidéo et compression fonctionnelles sur un sample.	services/media/src/transcription/whisper.ts, .../transcription/assemblyai.ts, components/media/AudioTranscriber.tsx, .../optimizer/video.ts, .../optimizer/compression.ts 
+M4.6	Widget SDK	Package SDK buildable, exporte au moins un CanvasEmbed réutilisable.	packages/sdk/package.json, src/index.ts, src/CanvasEmbed.tsx 
+Tu 
